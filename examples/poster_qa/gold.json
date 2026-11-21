@@ -1,0 +1,9 @@
+{
+  "question_id": "q001",
+  "question": "海报什么时候提交？每组展示几分钟？",
+  "answerable": true,
+  "expected_points": [
+    {"label": "海报提交时间", "answer_fragment": "12 月 17 日 17:00", "passage_ids": ["P01"]},
+    {"label": "每组展示时长", "answer_fragment": "4 分钟", "passage_ids": ["P02"]}
+  ]
+}
