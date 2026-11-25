@@ -224,5 +224,6 @@
 ## 10. 待确认
 
 1. **语料投票**：四个候选已实测，选项与成本见 [docs/A-corpus-candidates.md](A-corpus-candidates.md) §5。组内选定后在 Issue 里写明并冻结，之后不再就地修改 `corpus/v1`。
-2. 本地 `CSC5051/` 不是 git 仓库、远端也还没有这些文件。要不要我把它初始化成 `zzzpcAxel/D10-Agentic-RAG` 的克隆并推一条 `feat/a-corpus-baseline` 分支？
+2. 本地仓库已就绪（`feat/a-corpus-baseline`，4 个提交，基于 `origin/main`），**尚未 push**。确认后再推。
 3. `dev-10` 的词面差异修复是否放在本轮（改 `rag/text.py` 的术语表 + 剥离 section 全库公共前缀，约 20 行），还是等语料定稿后再动基线。
+4. **路径不一致**：计划书 §0 让人跑 `python -B -m prototype.run`，但仓库里的雏形在 `examples/poster_qa/`（README 用的是新路径）。本地 `prototype/` 是旧路径副本，已写进 `.gitignore` 不入库。建议把计划书 §0 的命令改成 `python -B -m examples.poster_qa.run`，否则 B/C 照计划书跑会直接报模块不存在。
