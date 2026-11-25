@@ -1,6 +1,6 @@
 {
   "handoff": "A -> B/C",
-  "generated_at": "2026-11-25T20:38:07+00:00",
+  "generated_at": "2026-11-25T20:59:58+00:00",
   "question_id": "dev-03",
   "question": "When is the poster due, and when is the final report due?",
   "corpus_version": "csc5051-guide-v1",
@@ -16,6 +16,7 @@
     "per_query_k": 5,
     "fusion": "rrf",
     "merge": "rrf",
+    "reserve_per_group": 1,
     "retriever_weights": [],
     "keep_global_query": true
   },
@@ -24,9 +25,9 @@
   "retrieved_ids": [
     "P023",
     "P022",
-    "P355",
+    "P282",
     "P291",
-    "P024"
+    "P355"
   ],
   "evidence": [
     {
@@ -36,7 +37,7 @@
       "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#schedule",
       "corpus_version": "csc5051-guide-v1",
       "section": "Final Project Guide & Challenge Tracks > 2 Schedule, deliverables and grading",
-      "score": 18.422066,
+      "score": 32.625053,
       "retriever_ranks": {
         "q0:bm25": 1
       },
@@ -52,7 +53,7 @@
       "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#schedule",
       "corpus_version": "csc5051-guide-v1",
       "section": "Final Project Guide & Challenge Tracks > 2 Schedule, deliverables and grading",
-      "score": 16.559287,
+      "score": 30.994936,
       "retriever_ranks": {
         "q0:bm25": 2
       },
@@ -63,19 +64,19 @@
     },
     {
       "rank": 3,
-      "passage_id": "P355",
-      "text": "Optional, one page, due with team formation on Nov. 20. Submit through the channel announced by the teaching team.",
-      "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#playbook",
+      "passage_id": "P282",
+      "text": "A competition project uses a contest task, dataset or simulator to answer a course research question. You may enter an open competition or run an archived task locally; both count as final projects and use the course poster and report requirements. The leaderboard is a bonus result, not the grade: what we assess is the controlled comparison you ran on a local held-out split. A contest whose final deadline falls after Dec. 25 is fine, as long as the course deliverables are on time. Register a course plan. Identify the contest, track, task, official metric, and the change you will test. Note the model, data, runtime and submission rules (offline notebooks, allowed models, API bans).",
+      "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#trackG",
       "corpus_version": "csc5051-guide-v1",
-      "section": "Final Project Guide & Challenge Tracks > 5 Research playbook > Proposal template",
-      "score": 12.746092,
+      "section": "Final Project Guide & Challenge Tracks > G Competitions: a formal final-project option",
+      "score": 23.78044,
       "retriever_ranks": {
         "q0:bm25": 3
       },
-      "text_sha256": "bcef95034e1448ad3ca02a98cc0ab8f2f52b2170cdf256b993dcb30b1ba8a4fc",
+      "text_sha256": "f1b6097c1134afc3a5acfeebf44c206c53c657d792dfd1a9e1c2c5fb73482a79",
       "raw_file": "corpus/raw/final-project.html",
       "raw_snapshot_sha256": "e94d963732c54a1110d047f0902c29263ca94b1be1bf74d59d33455a4c0610c0",
-      "offset_in_snapshot_text": 177063
+      "offset_in_snapshot_text": 145193
     },
     {
       "rank": 4,
@@ -84,7 +85,7 @@
       "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#trackG",
       "corpus_version": "csc5051-guide-v1",
       "section": "Final Project Guide & Challenge Tracks > G Competitions: a formal final-project option > Kaggle, NeurIPS 2026 and other international competitions",
-      "score": 8.235655,
+      "score": 14.8105,
       "retriever_ranks": {
         "q0:bm25": 4
       },
@@ -95,19 +96,19 @@
     },
     {
       "rank": 5,
-      "passage_id": "P024",
-      "text": "State the question, baseline, main result and one limitation. A live demo or a recorded replay can illustrate the result. Use the sample poster template and look at the poster samples. Poster quality 1 · oral presentation 4 · overall assessment 5. Rated by other groups and TAs.",
-      "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#schedule",
+      "passage_id": "P355",
+      "text": "Optional, one page, due with team formation on Nov. 20. Submit through the channel announced by the teaching team.",
+      "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#playbook",
       "corpus_version": "csc5051-guide-v1",
-      "section": "Final Project Guide & Challenge Tracks > 2 Schedule, deliverables and grading > Deliverables > 📋 Poster and presentation (10)",
-      "score": 6.569639,
+      "section": "Final Project Guide & Challenge Tracks > 5 Research playbook > Proposal template",
+      "score": 13.196781,
       "retriever_ranks": {
         "q0:bm25": 5
       },
-      "text_sha256": "eb3a32e7512cf1f40b6924e769eb55d33aeb0fedd7d92fd5470cb7cf93bc338e",
+      "text_sha256": "bcef95034e1448ad3ca02a98cc0ab8f2f52b2170cdf256b993dcb30b1ba8a4fc",
       "raw_file": "corpus/raw/final-project.html",
       "raw_snapshot_sha256": "e94d963732c54a1110d047f0902c29263ca94b1be1bf74d59d33455a4c0610c0",
-      "offset_in_snapshot_text": 10071
+      "offset_in_snapshot_text": 177063
     }
   ],
   "subqueries": [
@@ -118,9 +119,9 @@
       "weight": 1.0
     }
   ],
-  "latency_ms": 0.482,
+  "latency_ms": 0.21,
   "retrieval_calls": 1,
   "docs_scored": 367,
-  "trace_id": "2ea8bc14bcc6",
+  "trace_id": "6a39d40e1c05",
   "reproduce": "python -B -m rag.cli --question \"When is the poster due, and when is the final report due?\" --config v0 --json"
 }

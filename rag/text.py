@@ -198,6 +198,34 @@ GLOSSARY: dict[str, tuple[str, ...]] = {
 
 _GLOSSARY_MAX_PHRASE = max(len(k) for k in GLOSSARY)
 
+# English -> English paraphrase expansion (query side only).
+#
+# The guide answers in its own register; questions ask in another.  "What must
+# the report *contain*" meets "At most six pages ... motivation, related work";
+# "where must the code be *published*" meets "Code *on GitHub*".  No amount of
+# tuning closes that: the words simply do not overlap.
+#
+# This table is a deliberate, documented limitation, not a model.  It is small,
+# hand-written, and biased towards the course vocabulary; on a held-out corpus
+# the right answer is a semantic retriever, not a longer list.  Expansion only
+# ever *adds* terms, so a wrong entry costs a little noise rather than an empty
+# result.
+EN_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "publish": ("public", "release", "github"),
+    "contain": ("include", "list", "cover"),
+    "due": ("deadline", "submission"),
+    "deliver": ("deliverable", "deliverables"),
+    "compare": ("baseline", "ablation"),
+}
+
+
+def _synonyms(tokens: list[str]) -> list[str]:
+    out: list[str] = []
+    for token in tokens:
+        for term in EN_SYNONYMS.get(token, ()):
+            out.extend(tokenize(term))
+    return out
+
 
 def expand_query_tokens(tokens: list[str], text: str) -> list[str]:
     """Append glossary translations for Chinese terms present in ``text``."""
@@ -207,6 +235,7 @@ def expand_query_tokens(tokens: list[str], text: str) -> list[str]:
         if zh in lowered:
             for term in terms:
                 expanded.extend(tokenize(term))
+    expanded.extend(_synonyms(expanded))
     return expanded
 
 

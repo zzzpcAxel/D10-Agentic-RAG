@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from rag.types import Passage
@@ -36,6 +36,7 @@ class Corpus:
     passages: list[Passage]
     manifest: dict
     by_id: dict[str, Passage]
+    root_title: str = ""       # document title shared by every section path
 
     def __len__(self) -> int:
         return len(self.passages)
@@ -56,6 +57,7 @@ class Corpus:
             "n_passages": len(self.passages),
             "total_chars": stats.get("total_chars"),
             "sources": [s["url"] for s in self.manifest.get("sources", [])],
+            "root_title": self.root_title,
         }
 
 
@@ -137,4 +139,23 @@ def load_corpus(version: str | None = None, *, verify: bool = True) -> Corpus:
     by_id = {p.passage_id: p for p in passages}
     if len(by_id) != len(passages):
         raise CorpusError("duplicate passage_id in corpus")
-    return Corpus(version=version, passages=passages, manifest=manifest, by_id=by_id)
+
+    root = common_root_title(passages)
+    if root:
+        # Only strip a title that *every* passage shares -- otherwise the first
+        # path segment is a real topic and must stay in the index.
+        passages = [replace(p, heading_topic=strip_root(p.section, root)) for p in passages]
+        by_id = {p.passage_id: p for p in passages}
+    return Corpus(version=version, passages=passages, manifest=manifest, by_id=by_id,
+                  root_title=root)
+
+
+def common_root_title(passages: list[Passage]) -> str:
+    """The first path segment shared by all passages, or ``""`` if there is none."""
+    roots = {p.section.split(" > ", 1)[0] for p in passages if p.section}
+    return roots.pop() if len(roots) == 1 else ""
+
+
+def strip_root(section: str, root: str) -> str:
+    prefix = f"{root} > "
+    return section[len(prefix):] if section.startswith(prefix) else section

@@ -180,7 +180,8 @@ class Pipeline:
                 ]
             else:
                 fused = merge_evidence(runs, k=self.config.rrf_k, top_k=self.config.top_k,
-                                       strategy=self.config.merge)
+                                       strategy=self.config.merge,
+                                       per_group=self.config.reserve_per_group)
                 evidence = [
                     Evidence(
                         passage_id=item.passage_id,

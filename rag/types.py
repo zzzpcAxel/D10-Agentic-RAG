@@ -22,12 +22,21 @@ class Passage:
     source_id: str = ""
     char_count: int = 0
     text_sha256: str = ""
+    heading_topic: str = ""      # section path minus the document title
 
     @property
     def index_text(self) -> str:
         """What the lexical index sees: the heading path gives the passage
-        topic words its own sentence may not repeat."""
-        return f"{self.section} {self.text}" if self.section else self.text
+        topic words its own sentence may not repeat.
+
+        The document title is *excluded* (``heading_topic``): it is identical for
+        every passage, so indexing it injects "final / project / guide" into all
+        367 documents.  Those terms then look like universal matches, inflate
+        every document's length, and let an unrelated passage that happens to
+        share one query verb outrank the passage that actually answers.
+        """
+        heading = self.heading_topic or self.section
+        return f"{heading} {self.text}" if heading else self.text
 
     def to_evidence(self, score: float, **extra) -> "Evidence":
         return Evidence(
@@ -160,6 +169,7 @@ class PipelineConfig:
     per_query_k: int = 5
     fusion: str = "rrf"
     merge: str = "coverage"              # how sub-query result lists are merged
+    reserve_per_group: int = 1           # slots a sub-query may claim in coverage merge
     retriever_weights: tuple[float, ...] = ()   # per retriever, default 1.0
     rrf_k: int = 60
     keep_global_query: bool = True
@@ -176,6 +186,7 @@ class PipelineConfig:
             "per_query_k": self.per_query_k,
             "fusion": self.fusion,
             "merge": self.merge,
+            "reserve_per_group": self.reserve_per_group,
             "retriever_weights": list(self.retriever_weights),
             "keep_global_query": self.keep_global_query,
         }

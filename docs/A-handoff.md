@@ -14,10 +14,10 @@
 | --- | --- |
 | 语料 | `csc5051-guide-v1`：课程指南 `final-project.html`，367 段 / 173,237 字符，快照 sha256 `e94d9637…`，发布修订 "updated Nov. 13th, 2026" |
 | 段落可回查性 | **367 / 367** 全部能在冻结快照中定位到原文，章节锚点全部存在 |
-| 基线召回 | Recall@5 = **0.941**，Hit@5 = 0.941，MRR@5 = 0.779，nDCG@5 = 0.821（18 题，17 题可答） |
-| 基线开销 | 每题 1 次检索调用，平均 0.23 ms（p95 0.43 ms） |
-| 交付题结果 | `dev-03` 返回 `P023`(1)、`P022`(2)、`P355`、`P291`、`P024`；必需段落 `P022`+`P023` **全部命中** |
-| 已知缺口 | `dev-10`（跨段题）在三配置下召回均为 0.00，原因已定位（见 §7） |
+| 基线召回 | Recall@5 = **0.971**，Hit@5 = 0.941，MRR@5 = **0.902**，nDCG@5 = 0.904（18 题，17 题可答） |
+| 基线开销 | 每题 1 次检索调用，平均 0.14 ms（p95 0.20 ms） |
+| 交付题结果 | `dev-03` 返回 `P023`(1)、`P022`(2)、`P282`、`P291`、`P355`；必需段落 `P022`+`P023` **全部命中** |
+| 已知缺口 | `dev-10`（跨段题）召回 0.00 → **0.50**：`P026` 已升到第 1 名，`P025` 仍卡在融合环节（见 §7） |
 
 **需要小组决定的一件事**：仓库里没有 Issue 记录语料决定，而 README 写明"正式应用领域、语料和模型由小组共同确定"。本交接默认以 `csc5051-guide-v1` 为正式语料——若组内认可，在 Issue 里记一句即可冻结；若不认可，见 §2 的候选来源表。
 
@@ -63,10 +63,12 @@
 
 | 配置 | Recall@5 | Hit@5 | MRR@5 | nDCG@5 | 平均延迟 (ms) | p95 (ms) | 调用次数 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **V0 Classic RAG** | **0.941** | 0.941 | 0.779 | 0.821 | 0.23 | 0.43 | 1.00 |
-| V1 +Query Planner | 0.941 | 0.941 | 0.708 | 0.767 | 0.44 | 0.85 | 2.28 |
-| V2 +Retriever Ensemble | 0.941 | 0.941 | 0.661 | 0.731 | 1.58 | 2.69 | 4.56 |
+| **V0 Classic RAG** | **0.971** | 0.941 | **0.902** | 0.904 | 0.14 | 0.20 | 1.00 |
+| V1 +Query Planner | 0.971 | 0.941 | 0.775 | 0.818 | 0.30 | 0.45 | 2.28 |
+| V2 +Retriever Ensemble | 0.971 | 0.941 | 0.740 | 0.792 | 1.31 | 2.17 | 4.56 |
 
+> 本轮对索引与查询扩展做了两处修复（文档标题不再入索引、查询侧同义词扩展），数字较上一版（`20261126-043810`：0.941 / 0.779）有提升，改动与验证见 [docs/A-results.md](A-results.md) §5。
+>
 > 基线只统计可答题（17 题）。`calls` 是每题检索调用次数，作为延迟预算的代理指标——真正的端到端延迟要等 B 接上生成模型才算得出来。
 >
 > 注意：V1/V2 的 Recall 与 V0 持平但 MRR/nDCG 更低，说明现有 planner 与集成在本语料上**没有增益**。这是消融实验的真实起点，不是 bug，报告里应照实写。
@@ -81,13 +83,13 @@
 
 | 排名 | 段落 ID | 分数 | 分数来源 |
 | --- | --- | --- | --- |
-| 1 | `P023` | 18.422 | bm25#1 |
-| 2 | `P022` | 16.559 | bm25#2 |
-| 3 | `P355` | 12.746 | bm25#3（干扰：提案模板） |
-| 4 | `P291` | 8.236 | bm25#4（干扰：竞赛截止） |
-| 5 | `P024` | 6.570 | bm25#5（干扰：海报要求） |
+| 1 | `P023` | 32.625 | bm25#1 |
+| 2 | `P022` | 30.995 | bm25#2 |
+| 3 | `P282` | 23.780 | bm25#3（干扰：Track G 竞赛说明） |
+| 4 | `P291` | 14.810 | bm25#4（干扰：竞赛截止日期） |
+| 5 | `P355` | 13.197 | bm25#5（干扰：提案模板） |
 
-- 检索调用 **1** 次，检索耗时 **0.482 ms**（已排除索引构建），`trace_id = 2ea8bc14bcc6`
+- 检索调用 **1** 次，检索耗时 **0.21 ms**（已排除索引构建），`trace_id = 6a39d40e1c05`
 - 必需段落 `P022`、`P023` **均在前 5**，且 `P023` 排第 1
 - 完整机器可读记录：`handoff/dev-03-v0.json`
 
@@ -111,7 +113,7 @@
 
 > Dates follow the course schedule (Shenzhen time, UTC+8). Submission links and presentation logistics are announced in class. Date | Milestone October 30 | Final project released (with Lecture 6) November 6 | Lecture 7: LLM Agents and Harness Engineering (background for Track A) November 13 | Lecture 8: Final Projects and Research Sharing November 20 | Team formation and optional one-page proposal due (one week after Lecture 8) December 17, 17:00 | Poster submission due (the teaching team prints posters submitted on time; late posters are printed by the team) December 18 | Final project poster presentations: a 4-minute pitch per team, rated by other groups and TAs
 
-> 说明：`P355`/`P291`/`P024` 是被检索出来但**不被 gold 支撑**的段落。B 如果引用它们来描述"海报截止/报告截止"，就属于引用错段——这正是 C 的引用正确性指标要抓的情形。
+> 说明：`P282`/`P291`/`P355` 是被检索出来但**不被 gold 支撑**的段落。B 如果引用它们来描述"海报截止/报告截止"，就属于引用错段——这正是 C 的引用正确性指标要抓的情形。
 
 ---
 
@@ -160,29 +162,30 @@
 
 **题目**：What must the final report contain, and where must the code be published?
 **必需段落**：`P025`（报告须含什么）+ `P026`（代码放 GitHub）
-**结果**：V0/V1/V2 的 Recall 均为 **0.00**（`P025`、`P026` 一个都没进前 5）
 
-**定位**（实际运行，非推测）：
+| 阶段 | `P025` 排名 | `P026` 排名 | dev-10 Recall |
+| --- | --- | --- | --- |
+| 修复前 | 第 7 | 第 21 | 0.00 |
+| 修复后 | 第 **3** | 第 **1** | **0.50** |
 
-| 子查询 | 必需段落 | 在 367 段中的排名 |
-| --- | --- | --- |
-| `what must the final report contain` | `P025` | **7** |
-| `where must the code be published` | `P026` | **21** |
+两处修复（索引卫生 + 查询同义词）已把两个必需段落都推进子查询前 3，但**融合环节只保留了第一名**：
 
-原因有两层：
+```
+子查询 "what must the final report contain" 的排名
+1. P023  (December 25, 23:59 | Final report due …)      ← 占了保留席位
+2. P031  (What "matched budget" means here …)
+3. P025  (At most six pages … motivation, related work …)  ← 正确答案
+```
 
-1. **主因 · 词面差异**：`P025` 写的是 "At most six pages of main text…"，没有 "contain"；`P026` 写的是 "Code on GitHub with a README…"，没有 "published"。BM25 只认字面重叠，于是被含 "contain" / "published" 的无关段落挤掉。
-2. **次因 · 标题样板稀释**：367 段的 `section` 路径都以 "Final Project Guide & Challenge Tracks" 开头，`final` / `project` / `guide` 因此在全库出现，IDF 归零；`P031` 能排到子查询第 1，靠的是它正文里恰好有 "contain"。
+`coverage_fuse` 每个子查询只给 1 个保留席位（`reserve_per_group=1`），`P025` 只能靠融合分争取剩余位置，在 `top_k=5` 下被挤出。
 
-这让 `multi_passage` 这一类的 Recall 只有 0.5（两类跨段题里一类失败）。
+**可选解法（本轮均未采用）**：
 
-**下一步（按性价比排序）**：
+1. 提高每组席位 → 实测 Hit 可达 1.000，但 MRR 下降且设计退化为"按子查询拼接"，属于按指标挑参数，不建议；
+2. 继续扩同义词覆盖 "contain" 的语义 → 过拟合这道题，不建议；
+3. 语义检索 / 重排 → 真正对症，但增加延迟与依赖，应等 B 接入生成后一并进消融表。
 
-1. 查询扩展：把 "contain"→"include / at most / template"、"published"→"on GitHub / repository" 做进术语表，与现有 glossary 机制同构，零额外调用；
-2. 索引侧：把 `section` 路径里的全库公共前缀剥掉再入索引，减少样板词占位；
-3. 若前两步仍不够，再考虑 V2 的 char3 权重上调或引入 embedding 检索（会带来额外延迟，需与 B 一起进消融表）。
-
----
+完整数据与判断依据见 [docs/A-results.md](A-results.md) §6–§7。**这是已知缺口，不是未完成项**，报告里应作为局限与后续工作写清楚。
 
 ## 8. 给 B 和 C 的接入方式
 
@@ -206,6 +209,10 @@
 
 | 文件 | 作用 |
 | --- | --- |
+| `docs/A-results.md` | 新增：结果说明（基线、修复、消融发现、缺口、局限） |
+| `rag/types.py`、`rag/corpus.py` | 修复：索引不再收录与全库共享的文档标题段（`heading_topic`） |
+| `rag/text.py` | 修复：查询侧英文同义词扩展（`EN_SYNONYMS`，只增不改） |
+| `rag/fusion.py`、`rag/pipeline.py` | 新增：覆盖融合的每组席位参数 `reserve_per_group`（默认 1，扫参结论见 A-results §6） |
 | `scripts/probe_source.py` | 新增：候选语料探针（五项检查 + HTML/PDF 两套抽取适配） |
 | `docs/A-corpus-candidates.md` | 新增：四源实测对比与投票建议 |
 | `corpus/probe/` | 新增：探针快照与 `report.{json,md}` |
@@ -215,9 +222,9 @@
 | `handoff/passage_trace.{json,md}` | 367 段的回查记录 |
 | `handoff/dev-03-v0.{json,md}` | `dev-03` 的实际运行交接包 |
 | `handoff/batch-a.{jsonl,md}` | 11 段小批交接 |
-| `eval/results/20261126-043810.{json,md}`、`latest.md` | 复跑得到的基线数字（与 03:31 那次一致，可复现） |
+| `eval/results/20261126-045951.{json,md}`、`latest.md` | 修复后的基线数字（修复前 `20261126-043810`，对照见 A-results §4.2） |
 
-已有代码（`corpus/`、`rag/`、`scripts/fetch_corpus.py`、`build_corpus.py`、`run_experiments.py`、`eval/dev_questions.json`）本次未改动，只做了运行与核验。
+语料文件（`corpus/v1/`、`corpus/sources.json`、`corpus/raw/`）本次**未改动**：修复只发生在检索侧（索引文本与查询扩展），语料哈希与段落 ID 完全不变——这是"修检索不动语料"的边界，改语料必须切新版本。
 
 ---
 

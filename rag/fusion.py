@@ -81,6 +81,7 @@ def coverage_fuse(
     *,
     k: int = DEFAULT_RRF_K,
     top_k: int | None = None,
+    per_group: int = 1,
 ) -> list[FusedItem]:
     """RRF, but every sub-query keeps one guaranteed slot.
 
@@ -93,6 +94,11 @@ def coverage_fuse(
 
     A ``run.reserve=False`` group (the global fallback query) cannot reserve a
     slot -- it is a safety net, not an ask.
+
+    ``per_group`` decides how many slots a sub-query may claim.  One is enough
+    when each sub-query has one answer; a multi-aspect question ("what must the
+    report contain *and* where does the code go") needs the second-best passage
+    of its first half, which the fused score alone will not surface.
     """
     fused = rrf_fuse(runs, k=k)
     by_id = {item.passage_id: item for item in fused}
@@ -107,13 +113,15 @@ def coverage_fuse(
     seen: set[str] = set()
     for group_runs in groups.values():
         best = rrf_fuse(group_runs, k=k)
-        if not best:
-            continue
-        candidate = best[0]
-        if candidate.passage_id in seen:
-            continue
-        seen.add(candidate.passage_id)
-        reserved.append(candidate)
+        claimed = 0
+        for candidate in best:
+            if claimed >= per_group:
+                break
+            if candidate.passage_id in seen:
+                continue
+            seen.add(candidate.passage_id)
+            reserved.append(candidate)
+            claimed += 1
 
     # Order reserved slots by their global fused score: a sub-query's best
     # passage that also matches the other sub-queries should come first.
@@ -130,9 +138,10 @@ def merge_evidence(
     k: int = DEFAULT_RRF_K,
     strategy: str = "coverage",
     min_hits: int = 1,
+    per_group: int = 1,
 ) -> list[FusedItem]:
     if strategy == "rrf":
         return rrf_fuse(runs, k=k, top_k=top_k)
     if strategy == "coverage":
-        return coverage_fuse(runs, k=k, top_k=top_k)
+        return coverage_fuse(runs, k=k, top_k=top_k, per_group=per_group)
     raise ValueError(f"unknown merge strategy {strategy!r}; use 'rrf' or 'coverage'")
