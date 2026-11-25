@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# 探针快照：可用 scripts.probe_source 重新抓取，不入库（单个 PDF 6.8 MB）
+corpus/probe/*/raw.*
