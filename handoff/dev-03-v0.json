@@ -1,0 +1,126 @@
+{
+  "handoff": "A -> B/C",
+  "generated_at": "2026-11-25T20:38:07+00:00",
+  "question_id": "dev-03",
+  "question": "When is the poster due, and when is the final report due?",
+  "corpus_version": "csc5051-guide-v1",
+  "config": {
+    "name": "v0",
+    "label": "V0 Classic RAG",
+    "use_planner": false,
+    "use_ensemble": false,
+    "retrievers": [
+      "bm25"
+    ],
+    "top_k": 5,
+    "per_query_k": 5,
+    "fusion": "rrf",
+    "merge": "rrf",
+    "retriever_weights": [],
+    "keep_global_query": true
+  },
+  "top_k": 5,
+  "per_query_k": 5,
+  "retrieved_ids": [
+    "P023",
+    "P022",
+    "P355",
+    "P291",
+    "P024"
+  ],
+  "evidence": [
+    {
+      "rank": 1,
+      "passage_id": "P023",
+      "text": "December 25, 23:59 | Final report due The final project contributes 55 points to the course grade (poster 10, report 45). Bonuses: TA favourites (+2), instructor favourites (+1), early-bird submission (+2), code reproducibility (+1); a serious ethics concern costs 1 point; the project credit is capped at 55. Details are in the course grading policy.",
+      "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#schedule",
+      "corpus_version": "csc5051-guide-v1",
+      "section": "Final Project Guide & Challenge Tracks > 2 Schedule, deliverables and grading",
+      "score": 18.422066,
+      "retriever_ranks": {
+        "q0:bm25": 1
+      },
+      "text_sha256": "06b80e90c65c0116f19c234f7c9daaaed98d264ed45858e21295893214e68b71",
+      "raw_file": "corpus/raw/final-project.html",
+      "raw_snapshot_sha256": "e94d963732c54a1110d047f0902c29263ca94b1be1bf74d59d33455a4c0610c0",
+      "offset_in_snapshot_text": 9677
+    },
+    {
+      "rank": 2,
+      "passage_id": "P022",
+      "text": "Dates follow the course schedule (Shenzhen time, UTC+8). Submission links and presentation logistics are announced in class. Date | Milestone October 30 | Final project released (with Lecture 6) November 6 | Lecture 7: LLM Agents and Harness Engineering (background for Track A) November 13 | Lecture 8: Final Projects and Research Sharing November 20 | Team formation and optional one-page proposal due (one week after Lecture 8) December 17, 17:00 | Poster submission due (the teaching team prints posters submitted on time; late posters are printed by the team) December 18 | Final project poster presentations: a 4-minute pitch per team, rated by other groups and TAs",
+      "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#schedule",
+      "corpus_version": "csc5051-guide-v1",
+      "section": "Final Project Guide & Challenge Tracks > 2 Schedule, deliverables and grading",
+      "score": 16.559287,
+      "retriever_ranks": {
+        "q0:bm25": 2
+      },
+      "text_sha256": "3f096c314845e52093cc9c298e559e8bab29e1560e8c082dde661fbc6ccf86b0",
+      "raw_file": "corpus/raw/final-project.html",
+      "raw_snapshot_sha256": "e94d963732c54a1110d047f0902c29263ca94b1be1bf74d59d33455a4c0610c0",
+      "offset_in_snapshot_text": 9019
+    },
+    {
+      "rank": 3,
+      "passage_id": "P355",
+      "text": "Optional, one page, due with team formation on Nov. 20. Submit through the channel announced by the teaching team.",
+      "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#playbook",
+      "corpus_version": "csc5051-guide-v1",
+      "section": "Final Project Guide & Challenge Tracks > 5 Research playbook > Proposal template",
+      "score": 12.746092,
+      "retriever_ranks": {
+        "q0:bm25": 3
+      },
+      "text_sha256": "bcef95034e1448ad3ca02a98cc0ab8f2f52b2170cdf256b993dcb30b1ba8a4fc",
+      "raw_file": "corpus/raw/final-project.html",
+      "raw_snapshot_sha256": "e94d963732c54a1110d047f0902c29263ca94b1be1bf74d59d33455a4c0610c0",
+      "offset_in_snapshot_text": 177063
+    },
+    {
+      "rank": 4,
+      "passage_id": "P291",
+      "text": "BuildArena S02: Human–AI Engineering Challenge tracks and rules | closing soon Nov. 14, 2026 AOE (see Kaggle countdown) | Agent-only design vs. natural-language copilot guidance in a physics simulator. Only for teams with a working prototype; deliver a controller, telemetry and an interaction transcript (brief A3). | A ARC Prize 2026 Paper Track Kaggle · arcprize.org | closing soon papers due Nov. 8 (arcprize.org) / Nov. 9 (Kaggle), 2026 | A write-up documenting a real ARC-AGI-2 or ARC-AGI-3 submission; the prediction tracks closed Nov. 2. The public tasks remain available for program-search and memory studies (brief A8). | A",
+      "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#trackG",
+      "corpus_version": "csc5051-guide-v1",
+      "section": "Final Project Guide & Challenge Tracks > G Competitions: a formal final-project option > Kaggle, NeurIPS 2026 and other international competitions",
+      "score": 8.235655,
+      "retriever_ranks": {
+        "q0:bm25": 4
+      },
+      "text_sha256": "ec73f0fb00fcc31aab5dd99f4b89879e3514cfdf3467387bbc26b84683d8a8e5",
+      "raw_file": "corpus/raw/final-project.html",
+      "raw_snapshot_sha256": "e94d963732c54a1110d047f0902c29263ca94b1be1bf74d59d33455a4c0610c0",
+      "offset_in_snapshot_text": 150084
+    },
+    {
+      "rank": 5,
+      "passage_id": "P024",
+      "text": "State the question, baseline, main result and one limitation. A live demo or a recorded replay can illustrate the result. Use the sample poster template and look at the poster samples. Poster quality 1 · oral presentation 4 · overall assessment 5. Rated by other groups and TAs.",
+      "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#schedule",
+      "corpus_version": "csc5051-guide-v1",
+      "section": "Final Project Guide & Challenge Tracks > 2 Schedule, deliverables and grading > Deliverables > 📋 Poster and presentation (10)",
+      "score": 6.569639,
+      "retriever_ranks": {
+        "q0:bm25": 5
+      },
+      "text_sha256": "eb3a32e7512cf1f40b6924e769eb55d33aeb0fedd7d92fd5470cb7cf93bc338e",
+      "raw_file": "corpus/raw/final-project.html",
+      "raw_snapshot_sha256": "e94d963732c54a1110d047f0902c29263ca94b1be1bf74d59d33455a4c0610c0",
+      "offset_in_snapshot_text": 10071
+    }
+  ],
+  "subqueries": [
+    {
+      "subquery_id": "q0",
+      "text": "When is the poster due, and when is the final report due?",
+      "intent": "general",
+      "weight": 1.0
+    }
+  ],
+  "latency_ms": 0.482,
+  "retrieval_calls": 1,
+  "docs_scored": 367,
+  "trace_id": "2ea8bc14bcc6",
+  "reproduce": "python -B -m rag.cli --question \"When is the poster due, and when is the final report due?\" --config v0 --json"
+}
