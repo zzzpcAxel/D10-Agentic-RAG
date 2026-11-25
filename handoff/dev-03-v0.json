@@ -1,6 +1,6 @@
 {
   "handoff": "A -> B/C",
-  "generated_at": "2026-11-25T20:59:58+00:00",
+  "generated_at": "2026-11-25T21:04:05+00:00",
   "question_id": "dev-03",
   "question": "When is the poster due, and when is the final report due?",
   "corpus_version": "csc5051-guide-v1",
@@ -37,7 +37,7 @@
       "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#schedule",
       "corpus_version": "csc5051-guide-v1",
       "section": "Final Project Guide & Challenge Tracks > 2 Schedule, deliverables and grading",
-      "score": 32.625053,
+      "score": 32.597465,
       "retriever_ranks": {
         "q0:bm25": 1
       },
@@ -53,7 +53,7 @@
       "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#schedule",
       "corpus_version": "csc5051-guide-v1",
       "section": "Final Project Guide & Challenge Tracks > 2 Schedule, deliverables and grading",
-      "score": 30.994936,
+      "score": 30.963467,
       "retriever_ranks": {
         "q0:bm25": 2
       },
@@ -69,7 +69,7 @@
       "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#trackG",
       "corpus_version": "csc5051-guide-v1",
       "section": "Final Project Guide & Challenge Tracks > G Competitions: a formal final-project option",
-      "score": 23.78044,
+      "score": 23.747257,
       "retriever_ranks": {
         "q0:bm25": 3
       },
@@ -85,7 +85,7 @@
       "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#trackG",
       "corpus_version": "csc5051-guide-v1",
       "section": "Final Project Guide & Challenge Tracks > G Competitions: a formal final-project option > Kaggle, NeurIPS 2026 and other international competitions",
-      "score": 14.8105,
+      "score": 14.788986,
       "retriever_ranks": {
         "q0:bm25": 4
       },
@@ -101,7 +101,7 @@
       "source_url": "https://nlp-course-cuhksz.github.io/final-project.html#playbook",
       "corpus_version": "csc5051-guide-v1",
       "section": "Final Project Guide & Challenge Tracks > 5 Research playbook > Proposal template",
-      "score": 13.196781,
+      "score": 13.189868,
       "retriever_ranks": {
         "q0:bm25": 5
       },
@@ -119,9 +119,9 @@
       "weight": 1.0
     }
   ],
-  "latency_ms": 0.21,
+  "latency_ms": 0.215,
   "retrieval_calls": 1,
   "docs_scored": 367,
-  "trace_id": "6a39d40e1c05",
+  "trace_id": "fc8ccbf7111f",
   "reproduce": "python -B -m rag.cli --question \"When is the poster due, and when is the final report due?\" --config v0 --json"
 }

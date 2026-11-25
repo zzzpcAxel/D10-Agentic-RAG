@@ -51,6 +51,17 @@ should so than that the their them then there these they this those to up us was
 were what when where which who why will with would you your
 """.split())
 
+# Light verbs: grammatical glue, not topics.  "What must the report *contain*"
+# and "which statements must it *include*" carry their meaning in the nouns; the
+# verb only marks that a list is expected.  Left in the index they dominate the
+# ranking (rare enough to carry high IDF, but saying nothing about the answer),
+# which is exactly how a passage about a *budget* outranks the passage that lists
+# the report's required sections.
+LIGHT_VERBS = frozenset("""
+contain contains containing include includes including cover covers covering
+list lists listing mean means meaning say says saying describe describes described
+""".split())
+
 ZH_STOPWORDS = frozenset("""
 的 了 吗 呢 吧 啊 是 有 和 与 在 我 你 他 她 它 这 那 就 都 也 很 最 要 会 能 把 被
 一个 什么 怎么 哪些 多少 请问 一下 可以 需要 应该 是否
@@ -82,7 +93,7 @@ def tokenize(text: str) -> list[str]:
     text = normalize(text)
     tokens: list[str] = []
     for word in _LATIN_WORD.findall(text):
-        if word in EN_STOPWORDS or word.isdigit():
+        if word in EN_STOPWORDS or word in LIGHT_VERBS or word.isdigit():
             continue
         tokens.append(stem(word))
     for run in _CJK_RUN.findall(text):
