@@ -1,6 +1,6 @@
 {
   "handoff": "A -> B/C",
-  "generated_at": "2026-11-25T21:04:05+00:00",
+  "generated_at": "2026-11-25T21:08:25+00:00",
   "question_id": "dev-03",
   "question": "When is the poster due, and when is the final report due?",
   "corpus_version": "csc5051-guide-v1",
@@ -119,9 +119,41 @@
       "weight": 1.0
     }
   ],
-  "latency_ms": 0.215,
+  "latency_ms": 0.224,
   "retrieval_calls": 1,
   "docs_scored": 367,
-  "trace_id": "fc8ccbf7111f",
-  "reproduce": "python -B -m rag.cli --question \"When is the poster due, and when is the final report due?\" --config v0 --json"
+  "trace_id": "bc739084d242",
+  "reproduce": "python -B -m rag.cli --question \"When is the poster due, and when is the final report due?\" --config v0 --json",
+  "gold": {
+    "answerable": true,
+    "kind": "multi_passage",
+    "support_ids": [
+      "P022",
+      "P023"
+    ],
+    "points": [
+      {
+        "point_id": "poster_due",
+        "text": "海报提交截止 12 月 17 日 17:00",
+        "support_ids": [
+          "P022"
+        ],
+        "expect_contains": [
+          "December 17",
+          "17:00"
+        ]
+      },
+      {
+        "point_id": "report_due",
+        "text": "最终报告截止 12 月 25 日 23:59",
+        "support_ids": [
+          "P023"
+        ],
+        "expect_contains": [
+          "December 25",
+          "23:59"
+        ]
+      }
+    ]
+  }
 }

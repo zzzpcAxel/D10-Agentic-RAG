@@ -3,7 +3,7 @@
 - 问题：**When is the poster due, and when is the final report due?**
 - 语料版本：`csc5051-guide-v1`
 - 配置：V0 Classic RAG（top_k=5，retrievers=['bm25']，merge=rrf）
-- 检索调用：1 次；检索耗时：0.215 ms；trace_id：`fc8ccbf7111f`
+- 检索调用：1 次；检索耗时：0.224 ms；trace_id：`bc739084d242`
 - 复现：`python -B -m rag.cli --question "When is the poster due, and when is the final report due?" --config v0 --json`
 
 ## 返回的段落（按排名）

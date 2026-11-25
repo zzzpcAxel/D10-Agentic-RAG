@@ -69,7 +69,7 @@ def find_question(question_id: str) -> dict:
 
 
 def build_packet(question_id: str, question: str, config_name: str, top_k: int | None,
-                 corpus) -> dict:
+                 corpus, gold: dict | None = None) -> dict:
     config = get_config(config_name, **({"top_k": top_k} if top_k else {}))
     pipeline = Pipeline(corpus, config)
     pipeline.warmup()
@@ -112,6 +112,13 @@ def build_packet(question_id: str, question: str, config_name: str, top_k: int |
         "trace_id": result.trace_id,
         "reproduce": (f'python -B -m rag.cli --question "{question}" '
                       f"--config {config.name} --json"),
+        # Scoring reference for C.  Absent for ad-hoc questions, which have no gold.
+        "gold": {
+            "answerable": gold.get("answerable", True),
+            "kind": gold.get("kind", ""),
+            "support_ids": gold.get("support_ids", []),
+            "points": gold.get("points", []),
+        } if gold else None,
     }
 
 
@@ -173,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
         question_id = "adhoc"
         question = args.question
 
-    packet = build_packet(question_id, question, args.config, args.top_k, corpus)
+    packet = build_packet(question_id, question, args.config, args.top_k, corpus, gold)
     out_dir = args.out_dir if args.out_dir.is_absolute() else ROOT / args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = f"{question_id}-{args.config}"
