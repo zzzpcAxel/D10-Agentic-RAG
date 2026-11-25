@@ -35,6 +35,15 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+
+def _display(path: Path) -> str:
+    """Path for user-facing messages: relative inside the repo, absolute outside."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 from rag.corpus import load_corpus, sha256_text  # noqa: E402
 from rag.ingest import node_text, parse_dom  # noqa: E402
 
@@ -144,8 +153,8 @@ def main(argv: list[str] | None = None) -> int:
 
     (out_dir / "passage_trace.md").write_text(
         _report(payload, sources), encoding="utf-8")
-    print(f"\n-> {out_dir.relative_to(ROOT)}/passage_trace.json")
-    print(f"-> {out_dir.relative_to(ROOT)}/passage_trace.md")
+    print(f"\n-> {_display(out_dir)}/passage_trace.json")
+    print(f"-> {_display(out_dir)}/passage_trace.md")
     return 0 if not missing else 1
 
 

@@ -28,6 +28,15 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+
+def _display(path: Path) -> str:
+    """Path for user-facing messages: relative inside the repo, absolute outside."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 from rag.corpus import load_corpus  # noqa: E402
 
 OUT_DIR = ROOT / "handoff"
@@ -108,8 +117,8 @@ def main(argv: list[str] | None = None) -> int:
     for row in rows:
         print(f"  {row['passage_id']:<5} {row['section_id']:<8} "
               f"{row['char_count']:>4} chars  used by: {', '.join(row['used_by_questions']) or '—'}")
-    print(f"\n-> {out_dir.relative_to(ROOT)}/batch-a.jsonl")
-    print(f"-> {out_dir.relative_to(ROOT)}/batch-a.md")
+    print(f"\n-> {_display(out_dir)}/batch-a.jsonl")
+    print(f"-> {_display(out_dir)}/batch-a.md")
     return 0
 
 

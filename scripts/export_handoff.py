@@ -32,6 +32,15 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+
+def _display(path: Path) -> str:
+    """Path for user-facing messages: relative inside the repo, absolute outside."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 from rag.corpus import load_corpus  # noqa: E402
 from rag.obs import Tracer  # noqa: E402
 from rag.pipeline import Pipeline, get_config  # noqa: E402
@@ -181,8 +190,8 @@ def main(argv: list[str] | None = None) -> int:
         hits = [pid for pid in packet["retrieved_ids"] if pid in support]
         print(f"  support={sorted(support)}  found={hits}"
               f"  {'complete' if support and support <= set(packet['retrieved_ids']) else 'INCOMPLETE'}")
-    print(f"\n-> {out_dir.relative_to(ROOT)}/{stem}.json")
-    print(f"-> {out_dir.relative_to(ROOT)}/{stem}.md")
+    print(f"\n-> {_display(out_dir)}/{stem}.json")
+    print(f"-> {_display(out_dir)}/{stem}.md")
     return 0
 
 

@@ -37,6 +37,15 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+
+def _display(path: Path) -> str:
+    """Path for user-facing messages: relative inside the repo, absolute outside."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 from rag.corpus import load_corpus  # noqa: E402
 from rag.obs import Tracer  # noqa: E402
 from rag.pipeline import Pipeline, get_config  # noqa: E402
@@ -303,9 +312,9 @@ def main(argv: list[str] | None = None) -> int:
     (out_dir / "latest.md").write_text(report + "\n", encoding="utf-8")
 
     print_console(payload)
-    print(f"\n-> {out_dir.relative_to(ROOT)}/{stamp}.md")
-    print(f"-> {out_dir.relative_to(ROOT)}/latest.md")
-    print(f"-> log {tracer.path.relative_to(ROOT) if tracer.path else '(none)'}")
+    print(f"\n-> {_display(out_dir)}/{stamp}.md")
+    print(f"-> {_display(out_dir)}/latest.md")
+    print(f"-> log {_display(tracer.path) if tracer.path else '(none)'}")
     return 0
 
 

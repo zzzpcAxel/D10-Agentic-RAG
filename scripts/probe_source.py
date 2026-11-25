@@ -54,6 +54,15 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+
+def _display(path: Path) -> str:
+    """Path for user-facing messages: relative inside the repo, absolute outside."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 from rag.ingest import (  # noqa: E402
     Block,
     blocks_to_passages,
@@ -453,8 +462,8 @@ def main(argv: list[str] | None = None) -> int:
     (out_dir / "report.json").write_text(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (out_dir / "report.md").write_text(to_markdown(rows) + "\n", encoding="utf-8")
-    print(f"\n-> {out_dir.relative_to(ROOT)}/report.json")
-    print(f"-> {out_dir.relative_to(ROOT)}/report.md")
+    print(f"\n-> {_display(out_dir)}/report.json")
+    print(f"-> {_display(out_dir)}/report.md")
     return 0
 
 
