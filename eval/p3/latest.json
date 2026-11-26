@@ -1,0 +1,902 @@
+{
+  "stamp": "20261127-002324",
+  "prototype": [
+    {
+      "question_id": "q1",
+      "retriever": "naive",
+      "retrieved_ids": [
+        "P01",
+        "P02"
+      ],
+      "status": "pass",
+      "latency_ms": 0.16,
+      "evaluation": {
+        "question_id": "q1",
+        "status": "pass",
+        "passed": true,
+        "points": [
+          {
+            "point_id": "poster_deadline",
+            "status": "ok",
+            "detail": "引用了 P01"
+          },
+          {
+            "point_id": "pitch_duration",
+            "status": "ok",
+            "detail": "引用了 P02"
+          }
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "question_id": "q1",
+      "retriever": "improved",
+      "retrieved_ids": [
+        "P02",
+        "P01"
+      ],
+      "status": "pass",
+      "latency_ms": 0.52,
+      "evaluation": {
+        "question_id": "q1",
+        "status": "pass",
+        "passed": true,
+        "points": [
+          {
+            "point_id": "poster_deadline",
+            "status": "ok",
+            "detail": "引用了 P01"
+          },
+          {
+            "point_id": "pitch_duration",
+            "status": "ok",
+            "detail": "引用了 P02"
+          }
+        ],
+        "reasons": []
+      }
+    },
+    {
+      "question_id": "q1q",
+      "retriever": "naive",
+      "retrieved_ids": [],
+      "status": "missing_point",
+      "latency_ms": 0.01,
+      "evaluation": {
+        "question_id": "q1q",
+        "status": "missing_point",
+        "passed": false,
+        "points": [
+          {
+            "point_id": "poster_deadline",
+            "status": "missing_point",
+            "detail": "答案里没有包含 ['12 月 17 日', '17:00'] 的说法"
+          },
+          {
+            "point_id": "pitch_duration",
+            "status": "missing_point",
+            "detail": "答案里没有包含 ['4 分钟'] 的说法"
+          }
+        ],
+        "reasons": [
+          "poster_deadline: 答案里没有包含 ['12 月 17 日', '17:00'] 的说法",
+          "pitch_duration: 答案里没有包含 ['4 分钟'] 的说法"
+        ]
+      }
+    },
+    {
+      "question_id": "q1q",
+      "retriever": "improved",
+      "retrieved_ids": [
+        "P02",
+        "P01"
+      ],
+      "status": "pass",
+      "latency_ms": 0.08,
+      "evaluation": {
+        "question_id": "q1q",
+        "status": "pass",
+        "passed": true,
+        "points": [
+          {
+            "point_id": "poster_deadline",
+            "status": "ok",
+            "detail": "引用了 P01"
+          },
+          {
+            "point_id": "pitch_duration",
+            "status": "ok",
+            "detail": "引用了 P02"
+          }
+        ],
+        "reasons": []
+      }
+    }
+  ],
+  "retrieval": [
+    {
+      "config": "v0",
+      "recall@5": 0.9705882352941176,
+      "hit@5": 0.9411764705882353,
+      "latency_mean_ms": 0.06804861671601732,
+      "calls_mean": 1.0,
+      "records": [
+        {
+          "question_id": "dev-01",
+          "retrieved_ids": [
+            "P022",
+            "P023",
+            "P282",
+            "P026",
+            "P291"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.06808398757129908,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-02",
+          "retrieved_ids": [
+            "P022",
+            "P282",
+            "P026",
+            "P331",
+            "P364"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.10241707786917686,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-03",
+          "retrieved_ids": [
+            "P023",
+            "P022",
+            "P282",
+            "P291",
+            "P355"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.060333055444061756,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-04",
+          "retrieved_ids": [
+            "P025",
+            "P357",
+            "P183",
+            "P023",
+            "P028"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.0844169408082962,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-05",
+          "retrieved_ids": [
+            "P023",
+            "P001",
+            "P022",
+            "P282",
+            "P313"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.06883300375193357,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-06",
+          "retrieved_ids": [
+            "P023",
+            "P056",
+            "P011",
+            "P282",
+            "P002"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.04583294503390789,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-07",
+          "retrieved_ids": [
+            "P210",
+            "P356",
+            "P351",
+            "P002",
+            "P360"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.12529094237834215,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-08",
+          "retrieved_ids": [
+            "P210",
+            "P291",
+            "P024",
+            "P025",
+            "P026"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.06258406210690737,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-09",
+          "retrieved_ids": [
+            "P172",
+            "P209",
+            "P208",
+            "P221",
+            "P010"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.0648329732939601,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-10",
+          "retrieved_ids": [
+            "P026",
+            "P023",
+            "P292",
+            "P364",
+            "P358"
+          ],
+          "recall": 0.5,
+          "hit": false,
+          "latency_ms": 0.07587496656924486,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-11",
+          "retrieved_ids": [
+            "P027",
+            "P360",
+            "P355",
+            "P012",
+            "P022"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.060999998822808266,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-12",
+          "retrieved_ids": [
+            "P360",
+            "P022",
+            "P027",
+            "P364",
+            "P023"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.05008396692574024,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-13",
+          "retrieved_ids": [
+            "P354",
+            "P027",
+            "P355",
+            "P356",
+            "P068"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.07199996616691351,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-14",
+          "retrieved_ids": [
+            "P061",
+            "P345",
+            "P352",
+            "P043",
+            "P059"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.055625103414058685,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-15",
+          "retrieved_ids": [
+            "P023",
+            "P282",
+            "P022",
+            "P313",
+            "P025"
+          ],
+          "recall": null,
+          "hit": false,
+          "latency_ms": 0.03724999260157347,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-16",
+          "retrieved_ids": [
+            "P022",
+            "P023",
+            "P024",
+            "P058",
+            "P282"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.06062502507120371,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-17",
+          "retrieved_ids": [
+            "P025",
+            "P357",
+            "P353",
+            "P338",
+            "P063"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.06545800715684891,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-18",
+          "retrieved_ids": [
+            "P210",
+            "P206",
+            "P211",
+            "P070",
+            "P208"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.06433308590203524,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "config": "v1",
+      "recall@5": 0.9705882352941176,
+      "hit@5": 0.9411764705882353,
+      "latency_mean_ms": 0.2697663019514746,
+      "calls_mean": 2.2777777777777777,
+      "records": [
+        {
+          "question_id": "dev-01",
+          "retrieved_ids": [
+            "P022",
+            "P023",
+            "P282",
+            "P026",
+            "P291"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.2962920116260648,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-02",
+          "retrieved_ids": [
+            "P282",
+            "P331",
+            "P022",
+            "P026",
+            "P023"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.48454105854034424,
+          "calls": 3
+        },
+        {
+          "question_id": "dev-03",
+          "retrieved_ids": [
+            "P022",
+            "P023",
+            "P282",
+            "P291",
+            "P026"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.4699580604210496,
+          "calls": 3
+        },
+        {
+          "question_id": "dev-04",
+          "retrieved_ids": [
+            "P025",
+            "P027",
+            "P357",
+            "P023",
+            "P028"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.6477920105680823,
+          "calls": 3
+        },
+        {
+          "question_id": "dev-05",
+          "retrieved_ids": [
+            "P001",
+            "P023",
+            "P353",
+            "P022",
+            "P313"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.32287498470395803,
+          "calls": 4
+        },
+        {
+          "question_id": "dev-06",
+          "retrieved_ids": [
+            "P023",
+            "P112",
+            "P282",
+            "P002",
+            "P267"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.2982920268550515,
+          "calls": 3
+        },
+        {
+          "question_id": "dev-07",
+          "retrieved_ids": [
+            "P210",
+            "P274",
+            "P356",
+            "P351",
+            "P002"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.7895829621702433,
+          "calls": 3
+        },
+        {
+          "question_id": "dev-08",
+          "retrieved_ids": [
+            "P210",
+            "P291",
+            "P024",
+            "P025",
+            "P026"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.21637510508298874,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-09",
+          "retrieved_ids": [
+            "P172",
+            "P209",
+            "P208",
+            "P221",
+            "P010"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.10504201054573059,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-10",
+          "retrieved_ids": [
+            "P023",
+            "P026",
+            "P364",
+            "P292",
+            "P358"
+          ],
+          "recall": 0.5,
+          "hit": false,
+          "latency_ms": 0.23820903152227402,
+          "calls": 3
+        },
+        {
+          "question_id": "dev-11",
+          "retrieved_ids": [
+            "P027",
+            "P355",
+            "P022",
+            "P360",
+            "P012"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.1289999345317483,
+          "calls": 3
+        },
+        {
+          "question_id": "dev-12",
+          "retrieved_ids": [
+            "P360",
+            "P022",
+            "P027",
+            "P364",
+            "P023"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.07824995554983616,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-13",
+          "retrieved_ids": [
+            "P354",
+            "P027",
+            "P355",
+            "P356",
+            "P068"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.12216705363243818,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-14",
+          "retrieved_ids": [
+            "P061",
+            "P345",
+            "P352",
+            "P043",
+            "P059"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.09433308150619268,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-15",
+          "retrieved_ids": [
+            "P023",
+            "P282",
+            "P022",
+            "P313",
+            "P025"
+          ],
+          "recall": null,
+          "hit": false,
+          "latency_ms": 0.0640420475974679,
+          "calls": 1
+        },
+        {
+          "question_id": "dev-16",
+          "retrieved_ids": [
+            "P022",
+            "P024",
+            "P023",
+            "P058",
+            "P282"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.15825009904801846,
+          "calls": 3
+        },
+        {
+          "question_id": "dev-17",
+          "retrieved_ids": [
+            "P025",
+            "P028",
+            "P357",
+            "P353",
+            "P338"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.16654201317578554,
+          "calls": 3
+        },
+        {
+          "question_id": "dev-18",
+          "retrieved_ids": [
+            "P206",
+            "P210",
+            "P211",
+            "P208",
+            "P085"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.17424998804926872,
+          "calls": 3
+        }
+      ]
+    },
+    {
+      "config": "v2",
+      "recall@5": 1.0,
+      "hit@5": 1.0,
+      "latency_mean_ms": 0.7257547824540072,
+      "calls_mean": 4.555555555555555,
+      "records": [
+        {
+          "question_id": "dev-01",
+          "retrieved_ids": [
+            "P022",
+            "P023",
+            "P282",
+            "P026",
+            "P291"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.43516699224710464,
+          "calls": 2
+        },
+        {
+          "question_id": "dev-02",
+          "retrieved_ids": [
+            "P331",
+            "P022",
+            "P026",
+            "P282",
+            "P364"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 1.0863749776035547,
+          "calls": 6
+        },
+        {
+          "question_id": "dev-03",
+          "retrieved_ids": [
+            "P022",
+            "P023",
+            "P282",
+            "P291",
+            "P363"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.7102499948814511,
+          "calls": 6
+        },
+        {
+          "question_id": "dev-04",
+          "retrieved_ids": [
+            "P025",
+            "P027",
+            "P357",
+            "P023",
+            "P028"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 1.1994580272585154,
+          "calls": 6
+        },
+        {
+          "question_id": "dev-05",
+          "retrieved_ids": [
+            "P001",
+            "P364",
+            "P256",
+            "P023",
+            "P022"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 1.3614170020446181,
+          "calls": 8
+        },
+        {
+          "question_id": "dev-06",
+          "retrieved_ids": [
+            "P023",
+            "P267",
+            "P002",
+            "P282",
+            "P184"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.7587920408695936,
+          "calls": 6
+        },
+        {
+          "question_id": "dev-07",
+          "retrieved_ids": [
+            "P309",
+            "P210",
+            "P253",
+            "P356",
+            "P351"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 1.1141670402139425,
+          "calls": 6
+        },
+        {
+          "question_id": "dev-08",
+          "retrieved_ids": [
+            "P210",
+            "P024",
+            "P026",
+            "P291",
+            "P025"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.4183750133961439,
+          "calls": 2
+        },
+        {
+          "question_id": "dev-09",
+          "retrieved_ids": [
+            "P172",
+            "P209",
+            "P208",
+            "P221",
+            "P010"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.3488339716568589,
+          "calls": 2
+        },
+        {
+          "question_id": "dev-10",
+          "retrieved_ids": [
+            "P023",
+            "P026",
+            "P364",
+            "P025",
+            "P292"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.8938329992815852,
+          "calls": 6
+        },
+        {
+          "question_id": "dev-11",
+          "retrieved_ids": [
+            "P027",
+            "P360",
+            "P355",
+            "P022",
+            "P012"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.7819579914212227,
+          "calls": 6
+        },
+        {
+          "question_id": "dev-12",
+          "retrieved_ids": [
+            "P360",
+            "P022",
+            "P027",
+            "P364",
+            "P023"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.3102089976891875,
+          "calls": 2
+        },
+        {
+          "question_id": "dev-13",
+          "retrieved_ids": [
+            "P354",
+            "P355",
+            "P027",
+            "P356",
+            "P068"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.4305420443415642,
+          "calls": 2
+        },
+        {
+          "question_id": "dev-14",
+          "retrieved_ids": [
+            "P345",
+            "P061",
+            "P043",
+            "P352",
+            "P059"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.4646249581128359,
+          "calls": 2
+        },
+        {
+          "question_id": "dev-15",
+          "retrieved_ids": [
+            "P023",
+            "P282",
+            "P022",
+            "P313",
+            "P025"
+          ],
+          "recall": null,
+          "hit": false,
+          "latency_ms": 0.3154169535264373,
+          "calls": 2
+        },
+        {
+          "question_id": "dev-16",
+          "retrieved_ids": [
+            "P022",
+            "P359",
+            "P058",
+            "P023",
+            "P355"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.9059589356184006,
+          "calls": 6
+        },
+        {
+          "question_id": "dev-17",
+          "retrieved_ids": [
+            "P025",
+            "P028",
+            "P357",
+            "P063",
+            "P353"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.6789161125198007,
+          "calls": 6
+        },
+        {
+          "question_id": "dev-18",
+          "retrieved_ids": [
+            "P206",
+            "P210",
+            "P211",
+            "P208",
+            "P235"
+          ],
+          "recall": 1.0,
+          "hit": true,
+          "latency_ms": 0.8492920314893126,
+          "calls": 6
+        }
+      ]
+    }
+  ]
+}
