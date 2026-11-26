@@ -8,6 +8,8 @@ CSC5051 D10 course project: Agentic RAG with a regression suite.
 
 分工、交接字段和开工指令见 [D10 项目计划书](D10-Agentic-RAG-项目计划书.md)。
 
+正式语料已定为课程指南 `csc5051-guide-v1`：`final-project.html`，367 段，页面修订 `updated Nov. 13th, 2026`，快照哈希固定在 `corpus/sources.json`。验证方式见 [docs/A-handoff.md](docs/A-handoff.md)。
+
 当前进度与交接说明：
 
 - [docs/A-handoff.md](docs/A-handoff.md)：A 侧语料与检索，含结果、给 B/C 的接法、复现命令、局限

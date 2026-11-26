@@ -96,7 +96,7 @@ python -B -m rag.cli --question "When is the poster due?" --config v2
 4. 耗时不含生成，端到端延迟要等 B 接入后测。
 5. 未实现拒答判定，不可答题目前只记录检索结果。
 
-## 待办
+## 状态
 
-- 语料是否定为 `csc5051-guide-v1`：见[候选语料对比](A-corpus-candidates.md)。
-- 分支尚未推送。
+- 语料已定为 `csc5051-guide-v1`（组内 2026-11-27 确认），不再改动。
+- 分支 `feat/a-corpus-baseline` 尚未推送。
