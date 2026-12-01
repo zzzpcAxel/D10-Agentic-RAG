@@ -4,10 +4,9 @@
     V1  + Query Planner      question -> sub-queries -> 1 retriever -> fuse -> evidence
     V2  + Retriever Ensemble question -> sub-queries -> N retrievers -> fuse -> evidence
 
-The three arms differ by exactly one flag each, so the difference between
-adjacent arms is attributable to the module that was added.  Switching is done by
-name (``--config v1``) or by overriding a field (``--retrievers bm25,char3``),
-which is what the ablation runner uses.
+All three presets use reciprocal rank fusion (RRF). V1 adds query planning
+to the BM25 baseline, and V2 adds a second retriever to V1. Switch presets by
+name (``--config v1``) or override a field (``--retrievers bm25,char3``).
 
 Timing note: every stage is measured separately (``stages``) because the project
 must report *end-to-end* latency and also show where it went.  Retrieval here is
@@ -46,6 +45,7 @@ PRESETS: dict[str, PipelineConfig] = {
         retrievers=("bm25",),
         top_k=5,
         per_query_k=5,
+        merge="rrf",
     ),
     "v2": PipelineConfig(
         name="v2",
@@ -56,6 +56,7 @@ PRESETS: dict[str, PipelineConfig] = {
         retriever_weights=(1.0, 0.6),
         top_k=5,
         per_query_k=5,
+        merge="rrf",
     ),
 }
 

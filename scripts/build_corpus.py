@@ -34,6 +34,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from rag.corpus import sha256_text  # noqa: E402
 from rag.ingest import blocks_to_passages, parse_html  # noqa: E402
 
 DEFAULT_VERSION = "csc5051-guide-v1"
@@ -147,17 +148,32 @@ def verify(out_dir: Path) -> int:
     passages, rebuilt = build(manifest["corpus_version"])
     problems = []
 
-    disk = {}
+    disk: dict[str, str] = {}
+    invalid_hashes = []
+    duplicate_ids = []
     for line in (out_dir / "passages.jsonl").read_text(encoding="utf-8").splitlines():
         if line.strip():
             rec = json.loads(line)
-            disk[rec["passage_id"]] = rec["text_sha256"]
+            passage_id = rec["passage_id"]
+            if passage_id in disk:
+                duplicate_ids.append(passage_id)
+            actual_hash = sha256_text(rec["text"])
+            if actual_hash != rec["text_sha256"]:
+                invalid_hashes.append(passage_id)
+            disk[passage_id] = actual_hash
 
-    if disk != rebuilt["passage_hashes"]:
-        only_disk = sorted(set(disk) - set(rebuilt["passage_hashes"]))
-        only_new = sorted(set(rebuilt["passage_hashes"]) - set(disk))
-        changed = sorted(k for k in set(disk) & set(rebuilt["passage_hashes"])
-                         if disk[k] != rebuilt["passage_hashes"][k])
+    expected_hashes = rebuilt["passage_hashes"]
+    if invalid_hashes:
+        problems.append(f"stored hashes do not match passage text: {invalid_hashes[:5]}")
+    if duplicate_ids:
+        problems.append(f"duplicate passage IDs on disk: {duplicate_ids[:5]}")
+    if manifest.get("passage_hashes") != expected_hashes:
+        problems.append("manifest passage hashes differ from the rebuilt corpus")
+    if disk != expected_hashes:
+        only_disk = sorted(disk.keys() - expected_hashes.keys())
+        only_new = sorted(expected_hashes.keys() - disk.keys())
+        changed = sorted(k for k in disk.keys() & expected_hashes.keys()
+                         if disk[k] != expected_hashes[k])
         problems.append(f"passage hashes differ (only on disk: {only_disk[:5]}, "
                         f"only on rebuild: {only_new[:5]}, changed: {changed[:5]})")
 

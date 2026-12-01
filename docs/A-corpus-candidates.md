@@ -4,8 +4,6 @@
 
 决定正式语料用。同一套切段参数与检查，每个源各跑一次。
 
-复算：`python -B -m scripts.probe_source --preset`（加 `--use-cache` 不重抓）。
-
 ## 结果
 
 | 候选 | 格式 | 段数 | 可读散文 | 事实密度 | 判断 |

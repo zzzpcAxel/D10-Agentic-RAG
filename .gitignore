@@ -5,8 +5,5 @@ __pycache__/
 # macOS
 .DS_Store
 
-# 探针快照：可用 scripts.probe_source 重新抓取，不入库（单个 PDF 6.8 MB）
-corpus/probe/*/raw.*
-
-# 计划书 §0 的雏形：仓库以 examples/poster_qa/ 为准，本地旧路径副本不入库
+# 忽略历史原型的本地副本
 prototype/

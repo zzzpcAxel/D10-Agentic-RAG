@@ -113,8 +113,15 @@ def percentile(values: list[float], q: float) -> float:
 # experiment
 # --------------------------------------------------------------------------- #
 
-def load_questions(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+def load_questions(path: Path, *, corpus_version: str) -> dict:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    question_version = data.get("corpus_version")
+    if question_version != corpus_version:
+        raise ValueError(
+            f"{_display(path)} must declare corpus_version {corpus_version!r}; "
+            f"found {question_version!r}"
+        )
+    return data
 
 
 def run_config(config_name: str, questions: list[dict], corpus, *, top_k: int,
@@ -180,6 +187,17 @@ def fmt(value: float, digits: int = 3) -> str:
     if value != value:  # NaN
         return "—"
     return f"{value:.{digits}f}"
+
+
+def json_compatible(value: object) -> object:
+    """Represent undefined metrics as JSON null without changing internal arithmetic."""
+    if isinstance(value, float) and math.isnan(value):
+        return None
+    if isinstance(value, dict):
+        return {key: json_compatible(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [json_compatible(item) for item in value]
+    return value
 
 
 def markdown_report(payload: dict) -> str:
@@ -275,11 +293,11 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     questions_file = args.questions if args.questions.is_absolute() else ROOT / args.questions
-    data = load_questions(questions_file)
     corpus = load_corpus(args.corpus)
-    if data.get("corpus_version") and data["corpus_version"] != corpus.version:
-        print(f"[warn] question set targets {data['corpus_version']} but corpus is "
-              f"{corpus.version}", file=sys.stderr)
+    try:
+        data = load_questions(questions_file, corpus_version=corpus.version)
+    except ValueError as error:
+        ap.error(str(error))
 
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     log_path = Path(args.log) if args.log else ROOT / "logs" / f"experiment-{stamp}.jsonl"
@@ -304,9 +322,10 @@ def main(argv: list[str] | None = None) -> int:
     }
 
     out_dir = args.out_dir if args.out_dir.is_absolute() else ROOT / args.out_dir
+    report_json = json.dumps(json_compatible(payload), ensure_ascii=False, indent=2, allow_nan=False)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / f"{stamp}.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        report_json + "\n", encoding="utf-8")
     report = markdown_report(payload)
     (out_dir / f"{stamp}.md").write_text(report + "\n", encoding="utf-8")
     (out_dir / "latest.md").write_text(report + "\n", encoding="utf-8")

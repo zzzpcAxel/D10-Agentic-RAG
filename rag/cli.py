@@ -1,4 +1,4 @@
-"""Command line for the retrieval side of the pipeline.
+"""Command line for retrieval and optional DeepSeek generation.
 
     python -B -m rag.cli --question "When is the poster due?" --config v0
     python -B -m rag.cli --question "..." --config v2 --json --log logs/run.jsonl
@@ -6,8 +6,8 @@
     python -B -m rag.cli --demo
     python -B -m rag.cli --corpus-info
 
-``--json`` prints the full record (sub-queries, evidence with ranks, stage
-timings) which is the object B consumes and C scores.
+``--json`` prints the retrieval record. ``--generate --question-id ID`` adds
+a single model call and prints a scored-input record with an answer and citations.
 """
 
 from __future__ import annotations
@@ -15,9 +15,9 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from pathlib import Path
-
+from rag.answering import RETRIEVAL_CONFIGS, answer_question
 from rag.corpus import load_corpus
+from rag.generation import GenerationError, load_api_key
 from rag.obs import Tracer
 from rag.pipeline import PRESETS, Pipeline, get_config
 from rag.text import truncate
@@ -64,9 +64,26 @@ def render(result, *, explain: bool = False) -> str:
 
 
 def cmd_question(args) -> int:
+    if args.generate:
+        try:
+            api_key = load_api_key()
+        except GenerationError as error:
+            print(str(error), file=sys.stderr)
+            return 2
+
     corpus = load_corpus(args.corpus)
     tracer = Tracer(args.log) if args.log else None
-    pipeline = Pipeline(corpus, build_config(args), planner=args.planner, tracer=tracer)
+    mode = RETRIEVAL_CONFIGS[args.config] if args.generate else args.config
+    pipeline = Pipeline(corpus, build_config(args, mode), planner=args.planner, tracer=tracer)
+    if args.generate:
+        pipeline.warmup()
+        record = answer_question(pipeline, args.question, question_id=args.question_id,
+                                 config=args.config, api_key=api_key)
+        print(json.dumps(record, ensure_ascii=False, indent=2, allow_nan=False))
+        if record["status"] == "error":
+            print(record["error"]["message"], file=sys.stderr)
+            return 1
+        return 0
     result = pipeline.run(args.question)
     if args.json:
         print(result.to_json())
@@ -105,7 +122,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--question", help="question text")
-    ap.add_argument("--config", default="v0", choices=sorted(PRESETS))
+    ap.add_argument("--generate", action="store_true", help="generate a cited answer with DeepSeek")
+    ap.add_argument("--question-id", help="evaluation ID for --generate")
+    ap.add_argument("--config", default="v0", choices=sorted(RETRIEVAL_CONFIGS))
     ap.add_argument("--top-k", type=int, default=None, help="final evidence count")
     ap.add_argument("--per-query-k", type=int, default=None, help="docs per retrieval call")
     ap.add_argument("--planner", default="rule", choices=["rule", "none", "llm"])
@@ -117,6 +136,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--corpus-info", action="store_true", help="print corpus statistics")
     args = ap.parse_args(argv)
 
+    if args.generate and (not args.question or not args.question_id or args.demo or args.corpus_info):
+        ap.error("--generate requires --question and --question-id")
+    if not args.generate and args.config not in PRESETS:
+        ap.error(f"{args.config} requires --generate")
     if args.corpus_info:
         return cmd_corpus_info(args)
     if args.demo:
