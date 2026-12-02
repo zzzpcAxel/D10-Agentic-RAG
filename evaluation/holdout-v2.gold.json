@@ -1,0 +1,1073 @@
+{
+  "version": "holdout-v2",
+  "corpus_version": "csc5051-guide-v1",
+  "notes": "Frozen for this run by user authorization. Source: holdout-draft-v2.",
+  "questions": [
+    {
+      "question_id": "holdout-01",
+      "question": "Who prints a poster submitted after the deadline?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P022"
+      ],
+      "points": [
+        {
+          "point_id": "poster_printing",
+          "text": "late posters are printed by the team",
+          "support_ids": [
+            "P022"
+          ],
+          "expect_contains": [
+            "late posters are printed by the team"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-02",
+      "question": "What is the maximum total project credit after bonuses?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P023"
+      ],
+      "points": [
+        {
+          "point_id": "credit_cap",
+          "text": "project credit is capped at 55",
+          "support_ids": [
+            "P023"
+          ],
+          "expect_contains": [
+            "project credit is capped at 55"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-03",
+      "question": "What should the poster state, and what must the code repository include for reproducibility?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P024",
+        "P026"
+      ],
+      "points": [
+        {
+          "point_id": "poster_contents",
+          "text": "研究问题、基线、主要结果和一项局限。",
+          "support_ids": [
+            "P024"
+          ],
+          "expect_contains": [
+            "question, baseline, main result and one limitation"
+          ]
+        },
+        {
+          "point_id": "readme",
+          "text": "README。",
+          "support_ids": [
+            "P026"
+          ],
+          "expect_contains": [
+            "README"
+          ]
+        },
+        {
+          "point_id": "environment",
+          "text": "运行环境。",
+          "support_ids": [
+            "P026"
+          ],
+          "expect_contains": [
+            "environment"
+          ]
+        },
+        {
+          "point_id": "model_versions",
+          "text": "模型版本。",
+          "support_ids": [
+            "P026"
+          ],
+          "expect_contains": [
+            "model versions"
+          ]
+        },
+        {
+          "point_id": "evaluation_inputs",
+          "text": "评测输入，或获取评测输入的方法。",
+          "support_ids": [
+            "P026"
+          ],
+          "expect_contains": [
+            "evaluation inputs"
+          ]
+        },
+        {
+          "point_id": "reproduction_commands",
+          "text": "复现主要结果的命令。",
+          "support_ids": [
+            "P026"
+          ],
+          "expect_contains": [
+            "commands that reproduce the main result"
+          ]
+        }
+      ],
+      "review_status": "revised_pending_confirmation",
+      "review_note": "补全仓库要求，分开评分。"
+    },
+    {
+      "question_id": "holdout-04",
+      "question": "For the pelican bicycle task, what file must the model return, and what camera action should the harness replay?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P035",
+        "P036"
+      ],
+      "points": [
+        {
+          "point_id": "artifact",
+          "text": "single runnable HTML file",
+          "support_ids": [
+            "P035"
+          ],
+          "expect_contains": [
+            "single runnable HTML file"
+          ]
+        },
+        {
+          "point_id": "replay",
+          "text": "replay a camera interaction",
+          "support_ids": [
+            "P036"
+          ],
+          "expect_contains": [
+            "replay a camera interaction"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-05",
+      "question": "What exact dimensions in centimetres must the printed final-project poster use?",
+      "lang": "en",
+      "kind": "unanswerable",
+      "answerable": false,
+      "support_ids": [],
+      "points": [],
+      "review_status": "pending_peer_review",
+      "review_note": "Reviewed all 367 frozen passages. P024 and P352 refer to poster examples or a template, but do not state dimensions. Linked files are outside the frozen passages."
+    },
+    {
+      "question_id": "holdout-06",
+      "question": "What is the exact room number for the final-project poster session?",
+      "lang": "en",
+      "kind": "unanswerable",
+      "answerable": false,
+      "support_ids": [],
+      "points": [],
+      "review_status": "pending_peer_review",
+      "review_note": "Reviewed all 367 frozen passages. P022 states that presentation logistics are announced in class; it does not specify a room."
+    },
+    {
+      "question_id": "holdout-07",
+      "question": "What are the poster assessment points for quality, oral presentation, and overall assessment?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P024"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "海报质量 1 分，口头展示 4 分，整体评价 5 分。",
+          "support_ids": [
+            "P024"
+          ],
+          "expect_contains": [
+            "Poster quality 1 · oral presentation 4 · overall assessment 5"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-08",
+      "question": "Who evaluates the project posters?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P024"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "其他小组和助教。",
+          "support_ids": [
+            "P024"
+          ],
+          "expect_contains": [
+            "Rated by other groups and TAs"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-09",
+      "question": "When are the final-project poster presentations scheduled?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P022"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "12 月 18 日。",
+          "support_ids": [
+            "P022"
+          ],
+          "expect_contains": [
+            "December 18"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-10",
+      "question": "Which benchmark evaluates how agent-generated Godot games actually run?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P039"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "GameCraft-Bench。",
+          "support_ids": [
+            "P039"
+          ],
+          "expect_contains": [
+            "GameCraft-Bench"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-11",
+      "question": "How many task families does GameCraft-Bench cover?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P039"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "15 类。",
+          "support_ids": [
+            "P039"
+          ],
+          "expect_contains": [
+            "15 families"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-12",
+      "question": "What range of papers or systems should the related-work section discuss?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P357"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "三到六篇论文或系统。",
+          "support_ids": [
+            "P357"
+          ],
+          "expect_contains": [
+            "three to six papers or systems"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-13",
+      "question": "What two pieces of information should a public repository's README state?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P358"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "研究问题和最主要的结果数字。",
+          "support_ids": [
+            "P358"
+          ],
+          "expect_contains": [
+            "the question and the headline number"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-14",
+      "question": "What two lengths of the poster story does the guide suggest preparing?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P359"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "90 秒版和 5 分钟版。",
+          "support_ids": [
+            "P359"
+          ],
+          "expect_contains": [
+            "a 90-second version and a 5-minute version"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-15",
+      "question": "What language does the guide require for deliverables?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P361"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "英文。",
+          "support_ids": [
+            "P361"
+          ],
+          "expect_contains": [
+            "Deliverables are written in English"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-16",
+      "question": "What kind of proposal can a team submit to get early feedback?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P027"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "可选的一页提案。",
+          "support_ids": [
+            "P027"
+          ],
+          "expect_contains": [
+            "optional one-page proposal"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-17",
+      "question": "What should the browser harness record when it runs each pelican artifact?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P036"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "记录浏览器控制台错误。",
+          "support_ids": [
+            "P036"
+          ],
+          "expect_contains": [
+            "record console errors"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-18",
+      "question": "How many weekly GPU hours does the guide estimate for free Kaggle sessions?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P351"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "每周约 30 个 GPU 小时。",
+          "support_ids": [
+            "P351"
+          ],
+          "expect_contains": [
+            "about 30 GPU hours per week"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-19",
+      "question": "Where can a team host a project demo according to the compute suggestions?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P351"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "Hugging Face Spaces。",
+          "support_ids": [
+            "P351"
+          ],
+          "expect_contains": [
+            "Hugging Face Spaces for demos"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-20",
+      "question": "At what point are reports normally made public?",
+      "lang": "en",
+      "kind": "single",
+      "answerable": true,
+      "support_ids": [
+        "P364"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "海报展示结束后；如有异议可通知教学团队。",
+          "support_ids": [
+            "P364"
+          ],
+          "expect_contains": [
+            "after the poster session"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-21",
+      "question": "What should lead the poster presentation, and what four criteria are used to grade the final report?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P359",
+        "P025"
+      ],
+      "points": [
+        {
+          "point_id": "poster_opening",
+          "text": "先讲研究问题和对比图。",
+          "support_ids": [
+            "P359"
+          ],
+          "expect_contains": [
+            "the question and the comparison figure"
+          ]
+        },
+        {
+          "point_id": "excitement",
+          "text": "技术亮点。",
+          "support_ids": [
+            "P025"
+          ],
+          "expect_contains": [
+            "Technical excitement"
+          ]
+        },
+        {
+          "point_id": "soundness",
+          "text": "技术严谨性。",
+          "support_ids": [
+            "P025"
+          ],
+          "expect_contains": [
+            "technical soundness"
+          ]
+        },
+        {
+          "point_id": "clarity",
+          "text": "写作清晰度。",
+          "support_ids": [
+            "P025"
+          ],
+          "expect_contains": [
+            "writing clarity"
+          ]
+        },
+        {
+          "point_id": "contribution",
+          "text": "个人贡献。",
+          "support_ids": [
+            "P025"
+          ],
+          "expect_contains": [
+            "individual contribution"
+          ]
+        }
+      ],
+      "review_status": "revised_pending_confirmation",
+      "review_note": "后半问改查最终报告评分，避开海报评分者。"
+    },
+    {
+      "question_id": "holdout-22",
+      "question": "What must the report show about failures, and what should be ready to show at the poster?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P357",
+        "P359"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "报告解释一个具体失败案例。",
+          "support_ids": [
+            "P357"
+          ],
+          "expect_contains": [
+            "A concrete failure case with your explanation"
+          ]
+        },
+        {
+          "point_id": "point_2",
+          "text": "海报展示时也准备好展示失败案例。",
+          "support_ids": [
+            "P359"
+          ],
+          "expect_contains": [
+            "have the failure case ready to show"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-23",
+      "question": "When is the optional proposal due, and where should a team mention interest in CANN?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P355",
+        "P351"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "与组队同在 11 月 20 日截止。",
+          "support_ids": [
+            "P355"
+          ],
+          "expect_contains": [
+            "due with team formation on Nov. 20"
+          ]
+        },
+        {
+          "point_id": "point_2",
+          "text": "在提案中明确注明。",
+          "support_ids": [
+            "P351"
+          ],
+          "expect_contains": [
+            "say so in the proposal"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-24",
+      "question": "In which section of the report should the team list its random seeds, and what minimum number of seeds does the playbook require for stochastic experiments?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P357",
+        "P354"
+      ],
+      "points": [
+        {
+          "point_id": "report_section",
+          "text": "评测节。",
+          "support_ids": [
+            "P357"
+          ],
+          "expect_contains": [
+            "Evaluation"
+          ]
+        },
+        {
+          "point_id": "minimum_seeds",
+          "text": "至少两个随机种子。",
+          "support_ids": [
+            "P354"
+          ],
+          "expect_contains": [
+            "At least two seeds"
+          ]
+        }
+      ],
+      "review_status": "revised_pending_confirmation",
+      "review_note": "区分报告节名和最少种子数。"
+    },
+    {
+      "question_id": "holdout-25",
+      "question": "How should a team verify AI-generated code, and what should the AI-use statement cover?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P362",
+        "P357"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "对生成代码做测试。",
+          "support_ids": [
+            "P362"
+          ],
+          "expect_contains": [
+            "verify generated code with tests"
+          ]
+        },
+        {
+          "point_id": "point_2",
+          "text": "说明 AI 在编码、数据、评测和写作中的实质性用途。",
+          "support_ids": [
+            "P357"
+          ],
+          "expect_contains": [
+            "coding, data, evaluation and writing"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-26",
+      "question": "If the main change fails, what should the team report, and where should a fallback be planned?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P363",
+        "P356"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "报告负面结果、错误分析和可运行的备选实验。",
+          "support_ids": [
+            "P363"
+          ],
+          "expect_contains": [
+            "A clean negative result with an error analysis and a working fallback experiment"
+          ]
+        },
+        {
+          "point_id": "point_2",
+          "text": "在提案中规划备选实验。",
+          "support_ids": [
+            "P356"
+          ],
+          "expect_contains": [
+            "Fallback experiment if the main change fails"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-27",
+      "question": "Which track should a proposal for an original project name, and in which week should its held-out split be frozen?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P360",
+        "P354"
+      ],
+      "points": [
+        {
+          "point_id": "closest_track",
+          "text": "最接近的赛道。",
+          "support_ids": [
+            "P360"
+          ],
+          "expect_contains": [
+            "the closest track"
+          ]
+        },
+        {
+          "point_id": "freeze_week",
+          "text": "第 1 周。",
+          "support_ids": [
+            "P354"
+          ],
+          "expect_contains": [
+            "frozen in week 1"
+          ]
+        }
+      ],
+      "review_status": "revised_pending_confirmation",
+      "review_note": "用最接近的赛道替代可在提案模板单段答出的评分点。"
+    },
+    {
+      "question_id": "holdout-28",
+      "question": "If a contest ends after Dec. 25, what results should be reported, and what link should a competition repository add?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P363",
+        "P358"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "先报告本地留出结果，公开成绩出来后补上。",
+          "support_ids": [
+            "P363"
+          ],
+          "expect_contains": [
+            "report your local held-out results and add the public score when it exists"
+          ]
+        },
+        {
+          "point_id": "point_2",
+          "text": "仓库附带带日期的成绩或提交链接。",
+          "support_ids": [
+            "P358"
+          ],
+          "expect_contains": [
+            "the dated score or submission link"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-29",
+      "question": "What hardware alternative does the guide give for small Track B and F projects, and what should teams needing several GPUs for days do?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P360",
+        "P351"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "小规模版本可以用 Kaggle 或 Colab。",
+          "support_ids": [
+            "P360"
+          ],
+          "expect_contains": [
+            "Kaggle and Colab are enough"
+          ]
+        },
+        {
+          "point_id": "point_2",
+          "text": "尽早询问教学团队。",
+          "support_ids": [
+            "P351"
+          ],
+          "expect_contains": [
+            "Ask the teaching team early"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-30",
+      "question": "Where should anticipated API spend be planned, and what should the evaluation section report about resources?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P362",
+        "P357"
+      ],
+      "points": [
+        {
+          "point_id": "point_1",
+          "text": "在提案里规划 API 开销。",
+          "support_ids": [
+            "P362"
+          ],
+          "expect_contains": [
+            "Plan it in the proposal"
+          ]
+        },
+        {
+          "point_id": "point_2",
+          "text": "评测部分报告硬件和成本。",
+          "support_ids": [
+            "P357"
+          ],
+          "expect_contains": [
+            "hardware, cost"
+          ]
+        }
+      ],
+      "review_status": "pending_peer_review"
+    },
+    {
+      "question_id": "holdout-31",
+      "question": "In GameCraft-Bench, which parts must work together for a game to count, and what script should the repository provide for a trace-based metric?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P039",
+        "P358"
+      ],
+      "points": [
+        {
+          "point_id": "game_scripts",
+          "text": "游戏脚本。",
+          "support_ids": [
+            "P039"
+          ],
+          "expect_contains": [
+            "scripts"
+          ]
+        },
+        {
+          "point_id": "game_scenes",
+          "text": "场景。",
+          "support_ids": [
+            "P039"
+          ],
+          "expect_contains": [
+            "scenes"
+          ]
+        },
+        {
+          "point_id": "game_assets",
+          "text": "素材。",
+          "support_ids": [
+            "P039"
+          ],
+          "expect_contains": [
+            "assets"
+          ]
+        },
+        {
+          "point_id": "game_input",
+          "text": "输入。",
+          "support_ids": [
+            "P039"
+          ],
+          "expect_contains": [
+            "input"
+          ]
+        },
+        {
+          "point_id": "replay_script",
+          "text": "仓库要提供回放脚本。",
+          "support_ids": [
+            "P358"
+          ],
+          "expect_contains": [
+            "replay script"
+          ]
+        }
+      ],
+      "review_status": "revised_pending_confirmation",
+      "review_note": "换成 GameCraft-Bench 完整性要求与基于轨迹的复现要求。"
+    },
+    {
+      "question_id": "holdout-32",
+      "question": "What can replace a human study for Track E, and what must a Track E position paper still contain?",
+      "lang": "en",
+      "kind": "multi_passage",
+      "answerable": true,
+      "support_ids": [
+        "P362",
+        "P363",
+        "P360",
+        "P361"
+      ],
+      "points": [
+        {
+          "point_id": "instead_of_user_study",
+          "text": "可用带保真度检查和迁移任务的脚本化评测。",
+          "support_ids": [
+            "P362",
+            "P363"
+          ],
+          "expect_contains": [
+            "Scripted evaluations with a fidelity check and a transfer task"
+          ],
+          "require_all_passages": true
+        },
+        {
+          "point_id": "position_paper_requirements",
+          "text": "须有可证伪的主张及至少一项自己完成的测量。",
+          "support_ids": [
+            "P360",
+            "P361"
+          ],
+          "expect_contains": [
+            "a falsifiable claim and at least one measurement you ran"
+          ],
+          "require_all_passages": true
+        }
+      ],
+      "review_status": "revised_pending_confirmation",
+      "review_note": "每个答案要点的两段应联合引用：前一段交代问题范围，后一段给出答案。"
+    },
+    {
+      "question_id": "holdout-33",
+      "question": "What is the exact URL of the final-project poster submission form?",
+      "lang": "en",
+      "kind": "unanswerable",
+      "answerable": false,
+      "support_ids": [],
+      "points": [],
+      "review_status": "pending_peer_review",
+      "review_note": "Checked the 367 frozen passages. 课程指南说提交链接在课上公布，未给表单网址。 相关但不提供答案：P022"
+    },
+    {
+      "question_id": "holdout-34",
+      "question": "What is the exact filename students must use for the final report PDF?",
+      "lang": "en",
+      "kind": "unanswerable",
+      "answerable": false,
+      "support_ids": [],
+      "points": [],
+      "review_status": "pending_peer_review",
+      "review_note": "Checked the 367 frozen passages. 未找到最终报告 PDF 的强制命名格式。 相关但不提供答案：P022"
+    },
+    {
+      "question_id": "holdout-35",
+      "question": "What fixed maximum API spending amount in yuan is allowed per project team?",
+      "lang": "en",
+      "kind": "unanswerable",
+      "answerable": false,
+      "support_ids": [],
+      "points": [],
+      "review_status": "pending_peer_review",
+      "review_note": "Checked the 367 frozen passages. 指南建议在提案中规划开销，未给每组统一的人民币上限。 相关但不提供答案：P362"
+    },
+    {
+      "question_id": "holdout-36",
+      "question": "What is the maximum number of physical copies of its poster that each team may print?",
+      "lang": "en",
+      "kind": "unanswerable",
+      "answerable": false,
+      "support_ids": [],
+      "points": [],
+      "review_status": "pending_peer_review",
+      "review_note": "Checked the 367 frozen passages. 指南说明逾期海报由小组打印，未限定每组打印份数。 相关但不提供答案：P022"
+    },
+    {
+      "question_id": "holdout-37",
+      "question": "What is the exact starting clock time of the December 18 poster session?",
+      "lang": "en",
+      "kind": "unanswerable",
+      "answerable": false,
+      "support_ids": [],
+      "points": [],
+      "review_status": "pending_peer_review",
+      "review_note": "Checked the 367 frozen passages. 指南给出 12 月 18 日这个日期，未给开始时刻。 相关但不提供答案：P022"
+    },
+    {
+      "question_id": "holdout-38",
+      "question": "What percentage penalty per day applies to a late final report?",
+      "lang": "en",
+      "kind": "unanswerable",
+      "answerable": false,
+      "support_ids": [],
+      "points": [],
+      "review_status": "pending_peer_review",
+      "review_note": "Checked the 367 frozen passages. 指南给出报告截止时间，未规定迟交每天扣多少百分比。 相关但不提供答案：P023"
+    },
+    {
+      "question_id": "holdout-39",
+      "question": "What is the required minimum font size in points for the printed poster body text?",
+      "lang": "en",
+      "kind": "unanswerable",
+      "answerable": false,
+      "support_ids": [],
+      "points": [],
+      "review_status": "pending_peer_review",
+      "review_note": "Checked the 367 frozen passages. 指南指向海报模板，冻结段落未给正文最小字号。 相关但不提供答案：P024"
+    },
+    {
+      "question_id": "holdout-40",
+      "question": "What is the deadline for appealing a final-project grade?",
+      "lang": "en",
+      "kind": "unanswerable",
+      "answerable": false,
+      "support_ids": [],
+      "points": [],
+      "review_status": "pending_peer_review",
+      "review_note": "Checked the 367 frozen passages. 未找到项目成绩申诉截止时间。"
+    }
+  ]
+}

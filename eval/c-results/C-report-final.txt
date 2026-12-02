@@ -1,0 +1,22 @@
+D10 Agentic RAG — Evaluation, Results, and Limitations
+
+Evaluation setup
+We evaluated five cumulative configurations on the same 40 held-out questions using the frozen course guide (csc5051-guide-v1, 367 passages). The set comprised 16 single-passage, 14 cross-passage, and 10 unanswerable questions. V0 was the baseline; V1 added query planning, V2 added retrieval fusion, V3 added draft review, and V4 added citation repair. All five configurations used DeepSeek-V4.1-Flash through SiliconFlow. The run produced 200 successful responses from 320 model calls, totaling 302,114 reported tokens. No training was performed.
+
+Automatic results on all 200 responses
+Configuration | Regression passed | Groundedness proxy | Citation correctness proxy | Median / P95 latency (s)
+V0            | 19/40 (47.5%)     | 92.1%              | 56.2%                      | 2.34 / 3.38
+V1            | 20/40 (50.0%)     | 94.3%              | 53.1%                      | 2.42 / 4.83
+V2            | 22/40 (55.0%)     | 94.6%              | 56.2%                      | 2.03 / 4.76
+V3            | 19/40 (47.5%)     | 94.6%              | 50.9%                      | 3.80 / 7.85
+V4            | 19/40 (47.5%)     | 97.1%              | 52.0%                      | 5.21 / 9.51
+
+Regression passes require all expected points and their citations on answerable questions, or an abstention flag and empty citation list on unanswerable questions. The groundedness proxy measures the proportion of answered gold points with retrieved annotated support. The citation correctness proxy measures the proportion of output citations matched to an answered gold point and its annotated evidence. Latency is measured end to end; each configuration contributed 40 observations. All configurations passed the automatic abstention check on all ten unanswerable questions.
+
+V2 had the highest automatic regression pass count, three more than V0. V4 had the highest groundedness proxy and the highest median and P95 latency. Median latency exceeded V0 by 2.87 s, with an increase from one to three model calls per question. Call budgets and latency were not matched, so these are observed quality and cost trade-offs, not an equal-cost comparison.
+
+Blinded spot check
+We hid the configuration labels and reviewed 18 responses: six single-passage, six cross-passage, and six unanswerable. Reviewers accepted 13/18, while the lexical scorer accepted 9/18. They agreed on 14/18. In all four disagreements, the scorer rejected a response that the review accepted. For example, holdout-30 cited P356 for placing API spending in a proposal's resource budget; this supported the answer even though the gold annotation listed P362. In holdout-07, the response correctly gave the three poster scores and cited P024, but the scorer did not match its wording. We also observed a real retrieval failure: on holdout-15, the response abstained because it did not retrieve P361, which specifies English as the deliverable language.
+
+Limitations
+This is a single run on one frozen course guide. Lexical matching can reject valid paraphrases or citations outside the annotated evidence set. The 18-case spot check was designed to inspect scoring errors and does not provide configuration-level semantic rankings. We retain the full automatic scores and report the spot check separately. Timing may vary with service load.

@@ -5,7 +5,7 @@ from __future__ import annotations
 from time import perf_counter
 
 from rag.generation import (
-    MODEL, MODEL_SETTINGS, TOKEN_FIELDS, GenerationError, generate_answer, repair_citations, review_draft,
+    API_PROVIDER, MODEL, MODEL_SETTINGS, TOKEN_FIELDS, GenerationError, generate_answer, repair_citations, review_draft,
 )
 from rag.obs import Timings
 from rag.pipeline import PRESETS, Pipeline
@@ -65,6 +65,7 @@ def answer_question(pipeline: Pipeline, question: str, *, question_id: str,
         "invalid_citation_ids": sorted(
             {item["passage_id"] for item in prediction["citations"]} - set(retrieved_ids)
         ),
+        "api_provider": API_PROVIDER,
         "requested_model": MODEL,
         "model": draft_model,
         "model_settings": MODEL_SETTINGS,

@@ -10,12 +10,19 @@ from urllib.request import Request, urlopen
 
 from rag.types import Evidence
 
-MODEL = "deepseek-flash"
+API_PROVIDER = os.environ.get("D10_API_PROVIDER", "deepseek")
+if API_PROVIDER not in {"deepseek", "siliconflow"}:
+    raise ValueError("D10_API_PROVIDER must be deepseek or siliconflow.")
+IS_SILICONFLOW = API_PROVIDER == "siliconflow"
+MODEL = "deepseek-ai/DeepSeek-V4.1-Flash" if IS_SILICONFLOW else "deepseek-flash"
 TOKEN_FIELDS = ("prompt_tokens", "completion_tokens", "total_tokens")
-CHAT_COMPLETIONS_URL = "https://api.deepseek.com/chat/completions"
+CHAT_COMPLETIONS_URL = (
+    "https://api.siliconflow.cn/v1/chat/completions" if IS_SILICONFLOW
+    else "https://api.deepseek.com/chat/completions"
+)
 MODEL_SETTINGS = {
     "response_format": {"type": "json_object"},
-    "thinking": {"type": "disabled"},
+    **({"enable_thinking": False} if IS_SILICONFLOW else {"thinking": {"type": "disabled"}}),
     "temperature": 0,
     "max_tokens": 1024,
 }
@@ -63,20 +70,21 @@ class GenerationError(RuntimeError):
 
 
 def load_api_key() -> str:
-    key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    variable = "SILICONFLOW_API_KEY" if IS_SILICONFLOW else "DEEPSEEK_API_KEY"
+    key = os.environ.get(variable, "").strip()
     if not key:
-        key_path = Path.home() / ".d10-agentic-rag" / "deepseek-api-key.txt"
+        key_path = Path.home() / ".d10-agentic-rag" / f"{API_PROVIDER}-api-key.txt"
         try:
             key = key_path.read_text(encoding="utf-8-sig").strip()
         except FileNotFoundError:
             pass
         except (OSError, UnicodeError) as error:
-            raise GenerationError(f"Could not read the DeepSeek key file at {key_path}.") from error
+            raise GenerationError(f"Could not read the {API_PROVIDER} key file at {key_path}.") from error
         if not key:
-            raise GenerationError(f"Set DEEPSEEK_API_KEY or save your DeepSeek key in {key_path}.")
+            raise GenerationError(f"Set {variable} or save your {API_PROVIDER} key in {key_path}.")
 
     if not key.isascii() or not key.isprintable() or " " in key:
-        raise GenerationError("The DeepSeek API key must be a single line without spaces.")
+        raise GenerationError(f"The {API_PROVIDER} API key must be a single line without spaces.")
     return key
 
 
@@ -146,7 +154,7 @@ def complete_json(prompt: str, model_input: dict, *, api_key: str) -> tuple[dict
         content = choice["message"]["content"]
         finish_reason = choice["finish_reason"]
     except HTTPError as error:
-        raise GenerationError(f"DeepSeek API returned HTTP {error.code}.") from error
+        raise GenerationError(f"{API_PROVIDER} API returned HTTP {error.code}.") from error
     except OSError as error:
         raise GenerationError("Could not reach the DeepSeek API or the request timed out.") from error
     except (KeyError, IndexError, TypeError, ValueError) as error:
