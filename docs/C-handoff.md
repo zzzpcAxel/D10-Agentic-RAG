@@ -12,13 +12,13 @@
 
 ## 离线复评
 
-以下命令不调用 API。报告输出路径须尚不存在。
+以下命令直接读取保存的 gzip 输出，无需 API Key。报告输出路径须尚不存在。
 
-```sh
-gzip -dc eval/c-results/formal-v2-siliconflow.jsonl.gz > /tmp/d10-holdout-v2-run.jsonl
-python3 -B -m evaluation.formal --gold evaluation/holdout-v2.gold.json \
-  --predictions /tmp/d10-holdout-v2-run.jsonl --report /tmp/d10-holdout-v2-scores.json
+```shell
+python -B -m evaluation.formal --gold evaluation/holdout-v2.gold.json --predictions eval/c-results/formal-v2-siliconflow.jsonl.gz --report reproduced-scores.json
 ```
+
+与归档结果逐条比较的命令见 [README 的正式消融复现](../README.md#正式消融复现)。
 
 若确实需要重跑，使用支持 `holdout-v2` 的相同语料、模型和设置。完整批次约有 320 次推理请求，会产生 API 用量。
 

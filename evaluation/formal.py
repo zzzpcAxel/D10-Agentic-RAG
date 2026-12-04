@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 from pathlib import Path
@@ -13,12 +14,14 @@ from evaluation.run import index_rows, score_batch
 
 CONFIGS = ("v0", "v1", "v2", "v3", "v4")
 DEFAULT_ROOT = Path(__file__).resolve().parent
-DEFAULT_GOLD = DEFAULT_ROOT / "holdout-40.draft.json"
+DEFAULT_GOLD = DEFAULT_ROOT / "holdout-v2.gold.json"
 DEFAULT_CORPUS = DEFAULT_ROOT.parent / "corpus/v1/passages.jsonl"
 
 
 def load_jsonl(path):
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    opener = gzip.open if path.suffix.lower() == ".gz" else open
+    with opener(path, "rt", encoding="utf-8") as source:
+        return [json.loads(line) for line in source if line.strip()]
 
 
 def prepare(gold_path, corpus_path):

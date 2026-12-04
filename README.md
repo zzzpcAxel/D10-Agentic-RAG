@@ -14,13 +14,14 @@ CSC5051 D10 course project: Agentic RAG with a regression suite.
 
 - [docs/A-handoff.md](docs/A-handoff.md)：A 侧语料与检索，含结果、给 B/C 的接法、复现命令、局限
 - [B 的交接说明](docs/B-handoff.md)记录生成与集成的接入约定、改动和验证结果。
+- [C 的交接说明](docs/C-handoff.md)记录冻结题集、正式实验与盲审结果。
 - [候选语料比较](docs/A-corpus-candidates.md)记录四种候选语料的实测结果和选型依据。
 
-在仓库根目录用 Python 3.10 或更新版本运行。Windows 使用 `python`，macOS/Linux 可使用 `python3`。
+在仓库根目录用 Python 3.10 或更新版本运行，仅使用 Python 标准库。离线评分在 Windows 的 Python 3.12.7 上验证。以下命令使用 `python`，macOS/Linux 若使用 `python3`，替换命令名即可。
 
 ## 仓库结构
 
-`rag/` 放正式问答代码，`scripts/` 提供复现命令，`corpus/` 固定来源和证据段落，`eval/` 保存题集及逐题输出。带时间戳的重复产物按文件名模式列出。
+`rag/` 放正式问答代码，`scripts/` 提供运行命令，`corpus/` 固定来源和证据段落，`evaluation/` 保存冻结题集和评分脚本，`eval/` 保存开发题及逐题输出。带时间戳的重复产物按文件名模式列出。
 
 ```text
 D10-Agentic-RAG/
@@ -66,13 +67,28 @@ D10-Agentic-RAG/
 │  │  ├─ 20261126-*.json                 # A 的历史逐题检索数据和指标
 │  │  ├─ 20261126-*.md                   # 对应的人读版检索报告
 │  │  └─ latest.md                        # 上述历史检索实验最近一轮的汇总
-│  └─ b-check/generation/                 # B 的真实模型试跑结果
-│     ├─ dev-03-v0-deepseek-flash-*.json  # V0 的单题真实试跑记录
-│     └─ dev-03-dev-15-v0-v4-*.jsonl        # 五组真实试跑，两轮各一份
+│  ├─ b-check/generation/                 # B 的真实模型试跑结果
+│  │  ├─ dev-03-v0-deepseek-flash-*.json  # V0 的单题真实试跑记录
+│  │  └─ dev-03-dev-15-v0-v4-*.jsonl        # 五组真实试跑，两轮各一份
+│  └─ c-results/                          # C 的正式产物
+│     ├─ formal-v2-siliconflow.jsonl.gz    # 200 条原始问答输出
+│     ├─ formal-v2-scores.json.gz          # 自动评分主表数据和逐题记录
+│     ├─ formal-v2-summary.txt            # 自动评分及试跑观察
+│     ├─ formal-v2-blind-confirmed.json    # 已确认的盲审判断
+│     ├─ formal-v2-blind-summary.txt      # 18 条盲审的汇总
+│     └─ C-report-final.txt               # 报告的评测、结果与局限小节
+├─ evaluation/                            # 正式回归题集和评分入口
+│  ├─ __init__.py                         # Python 包标记
+│  ├─ holdout-v2.questions.json           # 批跑使用的 40 道题干
+│  ├─ holdout-v2.gold.json                # 标准答案要点、证据和可答性
+│  ├─ formal.py                           # 校验语料和题集，复算五组正式评分
+│  ├─ run.py                              # 逐题评分规则和汇总逻辑
+│  └─ review.py                           # 生成去掉配置标签的盲审材料
 ├─ docs/                                  # 项目成员的说明文档
 │  ├─ A-corpus-candidates.md             # 候选语料比较和选型依据
 │  ├─ A-handoff.md                       # A 的语料、检索和证据交接说明
-│  └─ B-handoff.md                       # B 的实现记录、验收结果和给 C 的复跑方法
+│  ├─ B-handoff.md                       # B 的实现记录、验收结果和给 C 的复跑方法
+│  └─ C-handoff.md                       # C 的数据、评分和模型接入说明
 ├─ handoff/                               # 可直接用于联调的证据与校验记录
 │  ├─ dev-03-v0.json                     # dev-03 的问题、证据和标准答案
 │  ├─ dev-03-v0.md                       # 同一证据包的可读版
@@ -119,6 +135,32 @@ python -B -m scripts.run_answer_experiments --question-id dev-03 --question-id d
 ```
 
 使用 `--questions` 指定 C 冻结的题集文件，`--out` 使用新文件名。批跑会校验题集和语料版本。
+
+## 正式消融复现
+
+正式实验固定语料 `csc5051-guide-v1`（367 段）和题集 `holdout-v2`（40 题）。V0–V4 共保存 200 条输出。模型通过硅基流动调用，API 模型 ID 为 `deepseek-ai/DeepSeek-V4.1-Flash`。五组使用 `temperature=0`、`max_tokens=1024`、`enable_thinking=false` 和 JSON 对象输出。每题调用数依次为 1、1、1、2、3，延迟与调用预算随配置变化。V2 在本次自动词面评分中的通过数最高，为 22/40。 [C 的实验汇总](eval/c-results/formal-v2-summary.txt)
+
+### 离线复算主表
+
+从干净克隆的仓库根目录运行。命令直接读取保存的 gzip 输出，使用冻结金标评分，适用于 PowerShell 和 Bash。输出文件名须尚未使用。
+
+```shell
+python -B -m evaluation.formal --gold evaluation/holdout-v2.gold.json --predictions eval/c-results/formal-v2-siliconflow.jsonl.gz --report reproduced-scores.json
+python -B -c "import gzip, json; from pathlib import Path; actual = json.loads(Path('reproduced-scores.json').read_bytes()); expected = json.loads(gzip.decompress(Path('eval/c-results/formal-v2-scores.json.gz').read_bytes())); assert actual == expected, 'Scores differ'; print({name: run['summary']['passed_count'] for name, run in actual['runs'].items()})"
+```
+
+通过时会打印 `{'v0': 19, 'v1': 20, 'v2': 22, 'v3': 19, 'v4': 19}`，并核对完整逐题评分、延迟及其他指标。离线复算只使用仓库中的数据，无需 API Key。证据支撑度和引用正确性是词面评分代理指标，语义复核见 [18 条盲审小结](eval/c-results/formal-v2-blind-summary.txt)。
+
+### 重新生成答案
+
+在本机配置 `SILICONFLOW_API_KEY` 环境变量或用户目录下的 `~/.d10-agentic-rag/siliconflow-api-key.txt`，再选择硅基流动。下方命令将发起约 320 次模型调用，结果写到新的 JSONL 文件。
+
+```powershell
+$env:D10_API_PROVIDER = 'siliconflow'
+python -B -m scripts.run_answer_experiments --questions evaluation/holdout-v2.questions.json --out formal-v2-new-run.jsonl
+```
+
+在 Bash 中，使用 `export D10_API_PROVIDER=siliconflow` 设置服务商。
 
 ## 检索消融复现
 
