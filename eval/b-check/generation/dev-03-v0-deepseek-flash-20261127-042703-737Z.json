@@ -1,0 +1,29 @@
+{
+  "question_id": "dev-03",
+  "corpus_version": "csc5051-guide-v1",
+  "config": "v0",
+  "answer": "The poster submission is due December 17 at 17:00, and the final report is due December 25 at 23:59.",
+  "citations": [
+    {
+      "claim": "Poster submission is due December 17, 17:00.",
+      "passage_id": "P022"
+    },
+    {
+      "claim": "The final report is due December 25, 23:59.",
+      "passage_id": "P023"
+    }
+  ],
+  "abstained": false,
+  "invalid_citation_ids": [],
+  "requested_model": "deepseek-flash",
+  "model": "deepseek-flash",
+  "retrieved_ids": [
+    "P023",
+    "P022",
+    "P282",
+    "P291",
+    "P355"
+  ],
+  "latency_ms": 867.592,
+  "status": "ok"
+}

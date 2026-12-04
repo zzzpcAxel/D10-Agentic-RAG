@@ -1,0 +1,166 @@
+{
+  "version": "holdout-v2",
+  "corpus_version": "csc5051-guide-v1",
+  "questions": [
+    {
+      "question_id": "holdout-01",
+      "question": "Who prints a poster submitted after the deadline?"
+    },
+    {
+      "question_id": "holdout-02",
+      "question": "What is the maximum total project credit after bonuses?"
+    },
+    {
+      "question_id": "holdout-03",
+      "question": "What should the poster state, and what must the code repository include for reproducibility?"
+    },
+    {
+      "question_id": "holdout-04",
+      "question": "For the pelican bicycle task, what file must the model return, and what camera action should the harness replay?"
+    },
+    {
+      "question_id": "holdout-05",
+      "question": "What exact dimensions in centimetres must the printed final-project poster use?"
+    },
+    {
+      "question_id": "holdout-06",
+      "question": "What is the exact room number for the final-project poster session?"
+    },
+    {
+      "question_id": "holdout-07",
+      "question": "What are the poster assessment points for quality, oral presentation, and overall assessment?"
+    },
+    {
+      "question_id": "holdout-08",
+      "question": "Who evaluates the project posters?"
+    },
+    {
+      "question_id": "holdout-09",
+      "question": "When are the final-project poster presentations scheduled?"
+    },
+    {
+      "question_id": "holdout-10",
+      "question": "Which benchmark evaluates how agent-generated Godot games actually run?"
+    },
+    {
+      "question_id": "holdout-11",
+      "question": "How many task families does GameCraft-Bench cover?"
+    },
+    {
+      "question_id": "holdout-12",
+      "question": "What range of papers or systems should the related-work section discuss?"
+    },
+    {
+      "question_id": "holdout-13",
+      "question": "What two pieces of information should a public repository's README state?"
+    },
+    {
+      "question_id": "holdout-14",
+      "question": "What two lengths of the poster story does the guide suggest preparing?"
+    },
+    {
+      "question_id": "holdout-15",
+      "question": "What language does the guide require for deliverables?"
+    },
+    {
+      "question_id": "holdout-16",
+      "question": "What kind of proposal can a team submit to get early feedback?"
+    },
+    {
+      "question_id": "holdout-17",
+      "question": "What should the browser harness record when it runs each pelican artifact?"
+    },
+    {
+      "question_id": "holdout-18",
+      "question": "How many weekly GPU hours does the guide estimate for free Kaggle sessions?"
+    },
+    {
+      "question_id": "holdout-19",
+      "question": "Where can a team host a project demo according to the compute suggestions?"
+    },
+    {
+      "question_id": "holdout-20",
+      "question": "At what point are reports normally made public?"
+    },
+    {
+      "question_id": "holdout-21",
+      "question": "What should lead the poster presentation, and what four criteria are used to grade the final report?"
+    },
+    {
+      "question_id": "holdout-22",
+      "question": "What must the report show about failures, and what should be ready to show at the poster?"
+    },
+    {
+      "question_id": "holdout-23",
+      "question": "When is the optional proposal due, and where should a team mention interest in CANN?"
+    },
+    {
+      "question_id": "holdout-24",
+      "question": "In which section of the report should the team list its random seeds, and what minimum number of seeds does the playbook require for stochastic experiments?"
+    },
+    {
+      "question_id": "holdout-25",
+      "question": "How should a team verify AI-generated code, and what should the AI-use statement cover?"
+    },
+    {
+      "question_id": "holdout-26",
+      "question": "If the main change fails, what should the team report, and where should a fallback be planned?"
+    },
+    {
+      "question_id": "holdout-27",
+      "question": "Which track should a proposal for an original project name, and in which week should its held-out split be frozen?"
+    },
+    {
+      "question_id": "holdout-28",
+      "question": "If a contest ends after Dec. 25, what results should be reported, and what link should a competition repository add?"
+    },
+    {
+      "question_id": "holdout-29",
+      "question": "What hardware alternative does the guide give for small Track B and F projects, and what should teams needing several GPUs for days do?"
+    },
+    {
+      "question_id": "holdout-30",
+      "question": "Where should anticipated API spend be planned, and what should the evaluation section report about resources?"
+    },
+    {
+      "question_id": "holdout-31",
+      "question": "In GameCraft-Bench, which parts must work together for a game to count, and what script should the repository provide for a trace-based metric?"
+    },
+    {
+      "question_id": "holdout-32",
+      "question": "What can replace a human study for Track E, and what must a Track E position paper still contain?"
+    },
+    {
+      "question_id": "holdout-33",
+      "question": "What is the exact URL of the final-project poster submission form?"
+    },
+    {
+      "question_id": "holdout-34",
+      "question": "What is the exact filename students must use for the final report PDF?"
+    },
+    {
+      "question_id": "holdout-35",
+      "question": "What fixed maximum API spending amount in yuan is allowed per project team?"
+    },
+    {
+      "question_id": "holdout-36",
+      "question": "What is the maximum number of physical copies of its poster that each team may print?"
+    },
+    {
+      "question_id": "holdout-37",
+      "question": "What is the exact starting clock time of the December 18 poster session?"
+    },
+    {
+      "question_id": "holdout-38",
+      "question": "What percentage penalty per day applies to a late final report?"
+    },
+    {
+      "question_id": "holdout-39",
+      "question": "What is the required minimum font size in points for the printed poster body text?"
+    },
+    {
+      "question_id": "holdout-40",
+      "question": "What is the deadline for appealing a final-project grade?"
+    }
+  ]
+}

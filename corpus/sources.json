@@ -1,0 +1,15 @@
+{
+  "corpus_sources": [
+    {
+      "source_id": "course-guide",
+      "title": "CSC5051/CSC6052/MDS5110 NLP Fall 2026 - Final Project Guide & Challenge Tracks",
+      "url": "https://nlp-course-cuhksz.github.io/final-project.html",
+      "raw_file": "corpus/raw/final-project.html",
+      "bytes": 401831,
+      "sha256": "e94d963732c54a1110d047f0902c29263ca94b1be1bf74d59d33455a4c0610c0",
+      "fetched_at": "2026-11-25T19:23:40+00:00",
+      "published_revision": "updated Nov. 13th, 2026"
+    }
+  ],
+  "updated_at": "2026-11-25T19:23:40+00:00"
+}

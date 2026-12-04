@@ -1,0 +1,2174 @@
+{
+  "stamp": "20261126-033043",
+  "corpus_version": "csc5051-guide-v1",
+  "corpus_info": {
+    "corpus_version": "csc5051-guide-v1",
+    "n_passages": 367,
+    "total_chars": 173237,
+    "sources": [
+      "https://nlp-course-cuhksz.github.io/final-project.html"
+    ]
+  },
+  "questions_file": "eval/dev_questions.json",
+  "n_questions": 18,
+  "n_answerable": 17,
+  "top_k": 5,
+  "repeat": 1,
+  "runs": [
+    {
+      "config": "v0",
+      "label": "V0 Classic RAG",
+      "config_detail": {
+        "name": "v0",
+        "label": "V0 Classic RAG",
+        "use_planner": false,
+        "use_ensemble": false,
+        "retrievers": [
+          "bm25"
+        ],
+        "top_k": 5,
+        "per_query_k": 5,
+        "fusion": "rrf",
+        "merge": "rrf",
+        "retriever_weights": [],
+        "keep_global_query": true
+      },
+      "n_questions": 18,
+      "n_answerable": 17,
+      "recall@k": 0.9411764705882353,
+      "hit@k": 0.9411764705882353,
+      "mrr@k": 0.8431372549019608,
+      "ndcg@k": 0.8683446768907598,
+      "latency_mean_ms": 0.2859191218804982,
+      "latency_p50_ms": 0.3023750614374876,
+      "latency_p95_ms": 0.4938670608680694,
+      "calls_mean": 1.0,
+      "records": [
+        {
+          "question_id": "dev-01",
+          "question": "When is the poster due?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P022"
+          ],
+          "retrieved": [
+            "P022",
+            "P023",
+            "P024",
+            "P355",
+            "P359"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "When is the poster due?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.14416605699807405,
+          "latency_p95_ms": 0.14416605699807405,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-02",
+          "question": "When is the poster submission deadline and how long is each team's pitch?",
+          "lang": "en",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P022"
+          ],
+          "retrieved": [
+            "P022",
+            "P282",
+            "P026",
+            "P331",
+            "P261"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "When is the poster submission deadline and how long is each team's pitch?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.3096250584349036,
+          "latency_p95_ms": 0.3096250584349036,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-03",
+          "question": "When is the poster due, and when is the final report due?",
+          "lang": "en",
+          "kind": "multi_passage",
+          "answerable": true,
+          "relevant": [
+            "P022",
+            "P023"
+          ],
+          "retrieved": [
+            "P023",
+            "P022",
+            "P355",
+            "P291",
+            "P364"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "When is the poster due, and when is the final report due?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.4005000228062272,
+          "latency_p95_ms": 0.4005000228062272,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-04",
+          "question": "How many pages may the main text of the final report have, and which two statements must it include?",
+          "lang": "en",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P025"
+          ],
+          "retrieved": [
+            "P025",
+            "P357",
+            "P353",
+            "P028",
+            "P027"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "How many pages may the main text of the final report have, and which two statements must it include?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.39941701106727123,
+          "latency_p95_ms": 0.39941701106727123,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-05",
+          "question": "How is the final project graded, and how many points are the poster and the report worth?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P023"
+          ],
+          "retrieved": [
+            "P023",
+            "P024",
+            "P026",
+            "P001",
+            "P027"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "How is the final project graded, and how many points are the poster and the report worth?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.4841670161113143,
+          "latency_p95_ms": 0.4841670161113143,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-06",
+          "question": "What bonus points can a project earn, and what costs a point?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P023"
+          ],
+          "retrieved": [
+            "P023",
+            "P056",
+            "P011",
+            "P112",
+            "P172"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What bonus points can a project earn, and what costs a point?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.32791600096970797,
+          "latency_p95_ms": 0.32791600096970797,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-07",
+          "question": "What does the D10 brief ask a team to compare, and what should it measure?",
+          "lang": "en",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P210"
+          ],
+          "retrieved": [
+            "P210",
+            "P157",
+            "P351",
+            "P002",
+            "P122"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What does the D10 brief ask a team to compare, and what should it measure?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.3321249969303608,
+          "latency_p95_ms": 0.3321249969303608,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-08",
+          "question": "What are the deliverables of the D10 brief?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P210"
+          ],
+          "retrieved": [
+            "P024",
+            "P210",
+            "P025",
+            "P026",
+            "P028"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What are the deliverables of the D10 brief?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "latency_ms": 0.19616703502833843,
+          "latency_p95_ms": 0.19616703502833843,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-09",
+          "question": "What does the D9 brief measure?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P209"
+          ],
+          "retrieved": [
+            "P209",
+            "P208",
+            "P172",
+            "P221",
+            "P263"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What does the D9 brief measure?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.23258395958691835,
+          "latency_p95_ms": 0.23258395958691835,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-10",
+          "question": "What must the final report contain, and where must the code be published?",
+          "lang": "en",
+          "kind": "multi_passage",
+          "answerable": true,
+          "relevant": [
+            "P025",
+            "P026"
+          ],
+          "retrieved": [
+            "P050",
+            "P023",
+            "P362",
+            "P223",
+            "P236"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What must the final report contain, and where must the code be published?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 0.3250830341130495,
+          "latency_p95_ms": 0.3250830341130495,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-11",
+          "question": "What is the suggested team size, and what must a larger team explain?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P027"
+          ],
+          "retrieved": [
+            "P027",
+            "P360",
+            "P302",
+            "P355",
+            "P022"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What is the suggested team size, and what must a larger team explain?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.09720900561660528,
+          "latency_p95_ms": 0.09720900561660528,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-12",
+          "question": "Can a team work alone on the final project?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P360"
+          ],
+          "retrieved": [
+            "P027",
+            "P360",
+            "P364",
+            "P026",
+            "P356"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "Can a team work alone on the final project?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "latency_ms": 0.4347920184955001,
+          "latency_p95_ms": 0.4347920184955001,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-13",
+          "question": "What does 'matched budget' mean in the research playbook?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P354"
+          ],
+          "retrieved": [
+            "P015",
+            "P031",
+            "P354",
+            "P027",
+            "P357"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What does 'matched budget' mean in the research playbook?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "latency_ms": 0.16900000628083944,
+          "latency_p95_ms": 0.16900000628083944,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-14",
+          "question": "Which frameworks does the toolbox recommend for agents and harnesses?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P345"
+          ],
+          "retrieved": [
+            "P345",
+            "P061",
+            "P059",
+            "P336",
+            "P043"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "Which frameworks does the toolbox recommend for agents and harnesses?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.13649999164044857,
+          "latency_p95_ms": 0.13649999164044857,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-15",
+          "question": "What is the final exam worth in this course?",
+          "lang": "en",
+          "kind": "unanswerable",
+          "answerable": false,
+          "relevant": [],
+          "retrieved": [
+            "P027",
+            "P332",
+            "P330",
+            "P319",
+            "P365"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What is the final exam worth in this course?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": NaN,
+          "hit": NaN,
+          "mrr": NaN,
+          "ndcg": NaN,
+          "latency_ms": 0.2951250644400716,
+          "latency_p95_ms": 0.2951250644400716,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-16",
+          "question": "海报什么时候提交？每组展示几分钟？",
+          "lang": "zh",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P022"
+          ],
+          "retrieved": [
+            "P022",
+            "P024",
+            "P023",
+            "P359",
+            "P355"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "海报什么时候提交？每组展示几分钟？",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.5488339811563492,
+          "latency_p95_ms": 0.5488339811563492,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-17",
+          "question": "最终报告正文最多多少页？需要附哪些声明？",
+          "lang": "zh",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P025"
+          ],
+          "retrieved": [
+            "P025",
+            "P357",
+            "P353",
+            "P355",
+            "P015"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "最终报告正文最多多少页？需要附哪些声明？",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.1645419979467988,
+          "latency_p95_ms": 0.1645419979467988,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-18",
+          "question": "消融实验里，检索器集成要和多检索器配置比较什么？",
+          "lang": "zh",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P210"
+          ],
+          "retrieved": [
+            "P210",
+            "P206",
+            "P223",
+            "P070",
+            "P085"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "消融实验里，检索器集成要和多检索器配置比较什么？",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.14879193622618914,
+          "latency_p95_ms": 0.14879193622618914,
+          "calls": 1,
+          "docs_scored": 367
+        }
+      ]
+    },
+    {
+      "config": "v1",
+      "label": "V1 +Query Planner",
+      "config_detail": {
+        "name": "v1",
+        "label": "V1 +Query Planner",
+        "use_planner": true,
+        "use_ensemble": false,
+        "retrievers": [
+          "bm25"
+        ],
+        "top_k": 5,
+        "per_query_k": 5,
+        "fusion": "rrf",
+        "merge": "coverage",
+        "retriever_weights": [],
+        "keep_global_query": true
+      },
+      "n_questions": 18,
+      "n_answerable": 17,
+      "recall@k": 0.9411764705882353,
+      "hit@k": 0.9411764705882353,
+      "mrr@k": 0.7352941176470589,
+      "ndcg@k": 0.7878111329831984,
+      "latency_mean_ms": 0.5335695459507406,
+      "latency_p50_ms": 0.42450003093108535,
+      "latency_p95_ms": 1.0507419065106658,
+      "calls_mean": 2.2777777777777777,
+      "records": [
+        {
+          "question_id": "dev-01",
+          "question": "When is the poster due?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P022"
+          ],
+          "retrieved": [
+            "P022",
+            "P023",
+            "P024",
+            "P355",
+            "P359"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "When is the poster due?",
+              "intent": "time",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.5351669387891889,
+          "latency_p95_ms": 0.5351669387891889,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-02",
+          "question": "When is the poster submission deadline and how long is each team's pitch?",
+          "lang": "en",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P022"
+          ],
+          "retrieved": [
+            "P282",
+            "P331",
+            "P022",
+            "P261",
+            "P026"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "when is the poster submission deadline",
+              "intent": "time",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "how long is each team's pitch",
+              "intent": "duration",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "When is the poster submission deadline and how long is each team's pitch?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "latency_ms": 0.5135420942679048,
+          "latency_p95_ms": 0.5135420942679048,
+          "calls": 3,
+          "docs_scored": 1101
+        },
+        {
+          "question_id": "dev-03",
+          "question": "When is the poster due, and when is the final report due?",
+          "lang": "en",
+          "kind": "multi_passage",
+          "answerable": true,
+          "relevant": [
+            "P022",
+            "P023"
+          ],
+          "retrieved": [
+            "P022",
+            "P023",
+            "P355",
+            "P291",
+            "P024"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "when is the poster due",
+              "intent": "time",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "when is the final report due",
+              "intent": "time",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "When is the poster due, and when is the final report due?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.9062079479917884,
+          "latency_p95_ms": 0.9062079479917884,
+          "calls": 3,
+          "docs_scored": 1101
+        },
+        {
+          "question_id": "dev-04",
+          "question": "How many pages may the main text of the final report have, and which two statements must it include?",
+          "lang": "en",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P025"
+          ],
+          "retrieved": [
+            "P025",
+            "P357",
+            "P027",
+            "P353",
+            "P028"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "how many pages may the main text of the final report have",
+              "intent": "count",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "which two statements must it include",
+              "intent": "requirement",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "How many pages may the main text of the final report have, and which two statements must it include?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 1.024666940793395,
+          "latency_p95_ms": 1.024666940793395,
+          "calls": 3,
+          "docs_scored": 1101
+        },
+        {
+          "question_id": "dev-05",
+          "question": "How is the final project graded, and how many points are the poster and the report worth?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P023"
+          ],
+          "retrieved": [
+            "P023",
+            "P353",
+            "P024",
+            "P027",
+            "P028"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "how is the final project graded",
+              "intent": "general",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "how many points are the poster",
+              "intent": "count",
+              "weight": 1.0
+            },
+            {
+              "id": "s3",
+              "text": "the report worth",
+              "intent": "general",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "How is the final project graded, and how many points are the poster and the report worth?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 1.1985000455752015,
+          "latency_p95_ms": 1.1985000455752015,
+          "calls": 4,
+          "docs_scored": 1468
+        },
+        {
+          "question_id": "dev-06",
+          "question": "What bonus points can a project earn, and what costs a point?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P023"
+          ],
+          "retrieved": [
+            "P023",
+            "P056",
+            "P011",
+            "P112",
+            "P172"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "what bonus points can a project earn",
+              "intent": "general",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "what costs a point",
+              "intent": "general",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "What bonus points can a project earn, and what costs a point?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.8002499816939235,
+          "latency_p95_ms": 0.8002499816939235,
+          "calls": 3,
+          "docs_scored": 1101
+        },
+        {
+          "question_id": "dev-07",
+          "question": "What does the D10 brief ask a team to compare, and what should it measure?",
+          "lang": "en",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P210"
+          ],
+          "retrieved": [
+            "P309",
+            "P351",
+            "P210",
+            "P157",
+            "P002"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "what does the d10 brief ask a team to compare",
+              "intent": "comparison",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "what should it measure",
+              "intent": "requirement",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "What does the D10 brief ask a team to compare, and what should it measure?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "latency_ms": 0.7890419801697135,
+          "latency_p95_ms": 0.7890419801697135,
+          "calls": 3,
+          "docs_scored": 1101
+        },
+        {
+          "question_id": "dev-08",
+          "question": "What are the deliverables of the D10 brief?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P210"
+          ],
+          "retrieved": [
+            "P024",
+            "P210",
+            "P025",
+            "P026",
+            "P028"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What are the deliverables of the D10 brief?",
+              "intent": "list",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "latency_ms": 0.2317499602213502,
+          "latency_p95_ms": 0.2317499602213502,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-09",
+          "question": "What does the D9 brief measure?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P209"
+          ],
+          "retrieved": [
+            "P209",
+            "P208",
+            "P172",
+            "P221",
+            "P263"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What does the D9 brief measure?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.2632089890539646,
+          "latency_p95_ms": 0.2632089890539646,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-10",
+          "question": "What must the final report contain, and where must the code be published?",
+          "lang": "en",
+          "kind": "multi_passage",
+          "answerable": true,
+          "relevant": [
+            "P025",
+            "P026"
+          ],
+          "retrieved": [
+            "P050",
+            "P361",
+            "P223",
+            "P023",
+            "P363"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "what must the final report contain",
+              "intent": "requirement",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "where must the code be published",
+              "intent": "requirement",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "What must the final report contain, and where must the code be published?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 0.7511669537052512,
+          "latency_p95_ms": 0.7511669537052512,
+          "calls": 3,
+          "docs_scored": 1101
+        },
+        {
+          "question_id": "dev-11",
+          "question": "What is the suggested team size, and what must a larger team explain?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P027"
+          ],
+          "retrieved": [
+            "P027",
+            "P355",
+            "P360",
+            "P302",
+            "P012"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "what is the suggested team size",
+              "intent": "count",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "what must a larger team explain",
+              "intent": "requirement",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "What is the suggested team size, and what must a larger team explain?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.28170901350677013,
+          "latency_p95_ms": 0.28170901350677013,
+          "calls": 3,
+          "docs_scored": 1101
+        },
+        {
+          "question_id": "dev-12",
+          "question": "Can a team work alone on the final project?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P360"
+          ],
+          "retrieved": [
+            "P027",
+            "P360",
+            "P364",
+            "P026",
+            "P356"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "Can a team work alone on the final project?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "latency_ms": 0.48266700468957424,
+          "latency_p95_ms": 0.48266700468957424,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-13",
+          "question": "What does 'matched budget' mean in the research playbook?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P354"
+          ],
+          "retrieved": [
+            "P015",
+            "P031",
+            "P354",
+            "P027",
+            "P357"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What does 'matched budget' mean in the research playbook?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "latency_ms": 0.24349999148398638,
+          "latency_p95_ms": 0.24349999148398638,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-14",
+          "question": "Which frameworks does the toolbox recommend for agents and harnesses?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P345"
+          ],
+          "retrieved": [
+            "P345",
+            "P061",
+            "P059",
+            "P336",
+            "P043"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "Which frameworks does the toolbox recommend for agents and harnesses?",
+              "intent": "list",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.19629194866865873,
+          "latency_p95_ms": 0.19629194866865873,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-15",
+          "question": "What is the final exam worth in this course?",
+          "lang": "en",
+          "kind": "unanswerable",
+          "answerable": false,
+          "relevant": [],
+          "retrieved": [
+            "P027",
+            "P332",
+            "P330",
+            "P319",
+            "P365"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What is the final exam worth in this course?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": NaN,
+          "hit": NaN,
+          "mrr": NaN,
+          "ndcg": NaN,
+          "latency_ms": 0.3460829611867666,
+          "latency_p95_ms": 0.3460829611867666,
+          "calls": 1,
+          "docs_scored": 367
+        },
+        {
+          "question_id": "dev-16",
+          "question": "海报什么时候提交？每组展示几分钟？",
+          "lang": "zh",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P022"
+          ],
+          "retrieved": [
+            "P022",
+            "P024",
+            "P023",
+            "P359",
+            "P355"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "海报什么时候提交",
+              "intent": "time",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "每组展示几分钟",
+              "intent": "duration",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "海报什么时候提交？每组展示几分钟？",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.3198749618604779,
+          "latency_p95_ms": 0.3198749618604779,
+          "calls": 3,
+          "docs_scored": 1101
+        },
+        {
+          "question_id": "dev-17",
+          "question": "最终报告正文最多多少页？需要附哪些声明？",
+          "lang": "zh",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P025"
+          ],
+          "retrieved": [
+            "P025",
+            "P353",
+            "P357",
+            "P355",
+            "P015"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "最终报告正文最多多少页",
+              "intent": "count",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "需要附哪些声明",
+              "intent": "requirement",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "最终报告正文最多多少页？需要附哪些声明？",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.36633305717259645,
+          "latency_p95_ms": 0.36633305717259645,
+          "calls": 3,
+          "docs_scored": 1101
+        },
+        {
+          "question_id": "dev-18",
+          "question": "消融实验里，检索器集成要和多检索器配置比较什么？",
+          "lang": "zh",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P210"
+          ],
+          "retrieved": [
+            "P085",
+            "P210",
+            "P206",
+            "P223",
+            "P084"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "消融实验里",
+              "intent": "general",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "检索器集成要和多检索器配置比较什么",
+              "intent": "comparison",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "消融实验里，检索器集成要和多检索器配置比较什么？",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "latency_ms": 0.3542910562828183,
+          "latency_p95_ms": 0.3542910562828183,
+          "calls": 3,
+          "docs_scored": 1101
+        }
+      ]
+    },
+    {
+      "config": "v2",
+      "label": "V2 +Retriever Ensemble",
+      "config_detail": {
+        "name": "v2",
+        "label": "V2 +Retriever Ensemble",
+        "use_planner": true,
+        "use_ensemble": true,
+        "retrievers": [
+          "bm25",
+          "char3"
+        ],
+        "top_k": 5,
+        "per_query_k": 5,
+        "fusion": "rrf",
+        "merge": "coverage",
+        "retriever_weights": [
+          1.0,
+          0.6
+        ],
+        "keep_global_query": true
+      },
+      "n_questions": 18,
+      "n_answerable": 17,
+      "recall@k": 0.9411764705882353,
+      "hit@k": 0.9411764705882353,
+      "mrr@k": 0.7549019607843137,
+      "ndcg@k": 0.8032146334033698,
+      "latency_mean_ms": 1.85976377947049,
+      "latency_p50_ms": 1.7957495292648673,
+      "latency_p95_ms": 3.195407963357864,
+      "calls_mean": 4.555555555555555,
+      "records": [
+        {
+          "question_id": "dev-01",
+          "question": "When is the poster due?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P022"
+          ],
+          "retrieved": [
+            "P022",
+            "P023",
+            "P024",
+            "P355",
+            "P359"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "When is the poster due?",
+              "intent": "time",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.7453750586137176,
+          "latency_p95_ms": 0.7453750586137176,
+          "calls": 2,
+          "docs_scored": 734
+        },
+        {
+          "question_id": "dev-02",
+          "question": "When is the poster submission deadline and how long is each team's pitch?",
+          "lang": "en",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P022"
+          ],
+          "retrieved": [
+            "P331",
+            "P022",
+            "P026",
+            "P282",
+            "P261"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "when is the poster submission deadline",
+              "intent": "time",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "how long is each team's pitch",
+              "intent": "duration",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "When is the poster submission deadline and how long is each team's pitch?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "latency_ms": 2.1230840357020497,
+          "latency_p95_ms": 2.1230840357020497,
+          "calls": 6,
+          "docs_scored": 2202
+        },
+        {
+          "question_id": "dev-03",
+          "question": "When is the poster due, and when is the final report due?",
+          "lang": "en",
+          "kind": "multi_passage",
+          "answerable": true,
+          "relevant": [
+            "P022",
+            "P023"
+          ],
+          "retrieved": [
+            "P022",
+            "P023",
+            "P355",
+            "P363",
+            "P024"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "when is the poster due",
+              "intent": "time",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "when is the final report due",
+              "intent": "time",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "When is the poster due, and when is the final report due?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 2.1196670131757855,
+          "latency_p95_ms": 2.1196670131757855,
+          "calls": 6,
+          "docs_scored": 2202
+        },
+        {
+          "question_id": "dev-04",
+          "question": "How many pages may the main text of the final report have, and which two statements must it include?",
+          "lang": "en",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P025"
+          ],
+          "retrieved": [
+            "P353",
+            "P025",
+            "P357",
+            "P027",
+            "P028"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "how many pages may the main text of the final report have",
+              "intent": "count",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "which two statements must it include",
+              "intent": "requirement",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "How many pages may the main text of the final report have, and which two statements must it include?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "latency_ms": 2.9789579566568136,
+          "latency_p95_ms": 2.9789579566568136,
+          "calls": 6,
+          "docs_scored": 2202
+        },
+        {
+          "question_id": "dev-05",
+          "question": "How is the final project graded, and how many points are the poster and the report worth?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P023"
+          ],
+          "retrieved": [
+            "P023",
+            "P237",
+            "P353",
+            "P024",
+            "P359"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "how is the final project graded",
+              "intent": "general",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "how many points are the poster",
+              "intent": "count",
+              "weight": 1.0
+            },
+            {
+              "id": "s3",
+              "text": "the report worth",
+              "intent": "general",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "How is the final project graded, and how many points are the poster and the report worth?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 4.421958001330495,
+          "latency_p95_ms": 4.421958001330495,
+          "calls": 8,
+          "docs_scored": 2936
+        },
+        {
+          "question_id": "dev-06",
+          "question": "What bonus points can a project earn, and what costs a point?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P023"
+          ],
+          "retrieved": [
+            "P023",
+            "P172",
+            "P056",
+            "P184",
+            "P011"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "what bonus points can a project earn",
+              "intent": "general",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "what costs a point",
+              "intent": "general",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "What bonus points can a project earn, and what costs a point?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 2.5003330083563924,
+          "latency_p95_ms": 2.5003330083563924,
+          "calls": 6,
+          "docs_scored": 2202
+        },
+        {
+          "question_id": "dev-07",
+          "question": "What does the D10 brief ask a team to compare, and what should it measure?",
+          "lang": "en",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P210"
+          ],
+          "retrieved": [
+            "P309",
+            "P351",
+            "P210",
+            "P157",
+            "P002"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "what does the d10 brief ask a team to compare",
+              "intent": "comparison",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "what should it measure",
+              "intent": "requirement",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "What does the D10 brief ask a team to compare, and what should it measure?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg": 0.5,
+          "latency_ms": 2.4088749196380377,
+          "latency_p95_ms": 2.4088749196380377,
+          "calls": 6,
+          "docs_scored": 2202
+        },
+        {
+          "question_id": "dev-08",
+          "question": "What are the deliverables of the D10 brief?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P210"
+          ],
+          "retrieved": [
+            "P024",
+            "P210",
+            "P026",
+            "P025",
+            "P028"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What are the deliverables of the D10 brief?",
+              "intent": "list",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "latency_ms": 0.8862089598551393,
+          "latency_p95_ms": 0.8862089598551393,
+          "calls": 2,
+          "docs_scored": 734
+        },
+        {
+          "question_id": "dev-09",
+          "question": "What does the D9 brief measure?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P209"
+          ],
+          "retrieved": [
+            "P209",
+            "P208",
+            "P172",
+            "P221",
+            "P263"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What does the D9 brief measure?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 0.6477909628301859,
+          "latency_p95_ms": 0.6477909628301859,
+          "calls": 2,
+          "docs_scored": 734
+        },
+        {
+          "question_id": "dev-10",
+          "question": "What must the final report contain, and where must the code be published?",
+          "lang": "en",
+          "kind": "multi_passage",
+          "answerable": true,
+          "relevant": [
+            "P025",
+            "P026"
+          ],
+          "retrieved": [
+            "P023",
+            "P084",
+            "P363",
+            "P223",
+            "P050"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "what must the final report contain",
+              "intent": "requirement",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "where must the code be published",
+              "intent": "requirement",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "What must the final report contain, and where must the code be published?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 0.0,
+          "hit": 0.0,
+          "mrr": 0.0,
+          "ndcg": 0.0,
+          "latency_ms": 2.3727919906377792,
+          "latency_p95_ms": 2.3727919906377792,
+          "calls": 6,
+          "docs_scored": 2202
+        },
+        {
+          "question_id": "dev-11",
+          "question": "What is the suggested team size, and what must a larger team explain?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P027"
+          ],
+          "retrieved": [
+            "P027",
+            "P360",
+            "P355",
+            "P302",
+            "P012"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "what is the suggested team size",
+              "intent": "count",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "what must a larger team explain",
+              "intent": "requirement",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "What is the suggested team size, and what must a larger team explain?",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 1.6252080677077174,
+          "latency_p95_ms": 1.6252080677077174,
+          "calls": 6,
+          "docs_scored": 2202
+        },
+        {
+          "question_id": "dev-12",
+          "question": "Can a team work alone on the final project?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P360"
+          ],
+          "retrieved": [
+            "P027",
+            "P360",
+            "P364",
+            "P026",
+            "P356"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "Can a team work alone on the final project?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "latency_ms": 1.1391659500077367,
+          "latency_p95_ms": 1.1391659500077367,
+          "calls": 2,
+          "docs_scored": 734
+        },
+        {
+          "question_id": "dev-13",
+          "question": "What does 'matched budget' mean in the research playbook?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P354"
+          ],
+          "retrieved": [
+            "P015",
+            "P354",
+            "P357",
+            "P031",
+            "P027"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What does 'matched budget' mean in the research playbook?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 0.5,
+          "ndcg": 0.6309297535714575,
+          "latency_ms": 0.9763330454006791,
+          "latency_p95_ms": 0.9763330454006791,
+          "calls": 2,
+          "docs_scored": 734
+        },
+        {
+          "question_id": "dev-14",
+          "question": "Which frameworks does the toolbox recommend for agents and harnesses?",
+          "lang": "en",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P345"
+          ],
+          "retrieved": [
+            "P345",
+            "P061",
+            "P059",
+            "P043",
+            "P336"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "Which frameworks does the toolbox recommend for agents and harnesses?",
+              "intent": "list",
+              "weight": 1.0
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 1.1650420492514968,
+          "latency_p95_ms": 1.1650420492514968,
+          "calls": 2,
+          "docs_scored": 734
+        },
+        {
+          "question_id": "dev-15",
+          "question": "What is the final exam worth in this course?",
+          "lang": "en",
+          "kind": "unanswerable",
+          "answerable": false,
+          "relevant": [],
+          "retrieved": [
+            "P365",
+            "P027",
+            "P332",
+            "P330",
+            "P319"
+          ],
+          "subqueries": [
+            {
+              "id": "q0",
+              "text": "What is the final exam worth in this course?",
+              "intent": "general",
+              "weight": 1.0
+            }
+          ],
+          "recall": NaN,
+          "hit": NaN,
+          "mrr": NaN,
+          "ndcg": NaN,
+          "latency_ms": 1.5479159774258733,
+          "latency_p95_ms": 1.5479159774258733,
+          "calls": 2,
+          "docs_scored": 734
+        },
+        {
+          "question_id": "dev-16",
+          "question": "海报什么时候提交？每组展示几分钟？",
+          "lang": "zh",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P022"
+          ],
+          "retrieved": [
+            "P022",
+            "P355",
+            "P359",
+            "P023",
+            "P283"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "海报什么时候提交",
+              "intent": "time",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "每组展示几分钟",
+              "intent": "duration",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "海报什么时候提交？每组展示几分钟？",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 2.276084036566317,
+          "latency_p95_ms": 2.276084036566317,
+          "calls": 6,
+          "docs_scored": 2202
+        },
+        {
+          "question_id": "dev-17",
+          "question": "最终报告正文最多多少页？需要附哪些声明？",
+          "lang": "zh",
+          "kind": "multi_aspect_same_passage",
+          "answerable": true,
+          "relevant": [
+            "P025"
+          ],
+          "retrieved": [
+            "P025",
+            "P357",
+            "P353",
+            "P028",
+            "P187"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "最终报告正文最多多少页",
+              "intent": "count",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "需要附哪些声明",
+              "intent": "requirement",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "最终报告正文最多多少页？需要附哪些声明？",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 1.5746660064905882,
+          "latency_p95_ms": 1.5746660064905882,
+          "calls": 6,
+          "docs_scored": 2202
+        },
+        {
+          "question_id": "dev-18",
+          "question": "消融实验里，检索器集成要和多检索器配置比较什么？",
+          "lang": "zh",
+          "kind": "single",
+          "answerable": true,
+          "relevant": [
+            "P210"
+          ],
+          "retrieved": [
+            "P210",
+            "P085",
+            "P206",
+            "P223",
+            "P208"
+          ],
+          "subqueries": [
+            {
+              "id": "s1",
+              "text": "消融实验里",
+              "intent": "general",
+              "weight": 1.0
+            },
+            {
+              "id": "s2",
+              "text": "检索器集成要和多检索器配置比较什么",
+              "intent": "comparison",
+              "weight": 1.0
+            },
+            {
+              "id": "q_all",
+              "text": "消融实验里，检索器集成要和多检索器配置比较什么？",
+              "intent": "global",
+              "weight": 0.5
+            }
+          ],
+          "recall": 1.0,
+          "hit": 1.0,
+          "mrr": 1.0,
+          "ndcg": 1.0,
+          "latency_ms": 1.9662909908220172,
+          "latency_p95_ms": 1.9662909908220172,
+          "calls": 6,
+          "docs_scored": 2202
+        }
+      ]
+    }
+  ]
+}
