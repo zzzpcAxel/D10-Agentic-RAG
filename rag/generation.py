@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import json
 import os
+import time
+from http.client import IncompleteRead
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from rag.types import Evidence
@@ -131,6 +133,24 @@ def question_evidence(question: str, evidence: list[Evidence]) -> dict:
     }
 
 
+def request_completion(request):
+    """Retry transient transport failures twice, including time spent backing off."""
+    for attempt in range(1, 4):
+        try:
+            with urlopen(request, timeout=45) as response:
+                return json.load(response), attempt
+        except HTTPError as error:
+            error.close()
+            if error.code not in (408, 429, 500, 502, 503, 504) or attempt == 3:
+                raise GenerationError(f"{API_PROVIDER} API returned HTTP {error.code}.") from error
+        except (OSError, IncompleteRead) as error:
+            reason = error.reason if isinstance(error, URLError) else error
+            transient = isinstance(reason, (TimeoutError, ConnectionError, IncompleteRead))
+            if not transient or attempt == 3:
+                raise GenerationError(f"Could not reach the {API_PROVIDER} API.") from error
+        time.sleep(2 ** (attempt - 1))
+
+
 def complete_json(prompt: str, model_input: dict, *, api_key: str) -> tuple[dict, dict]:
     payload = {
         "model": MODEL,
@@ -148,15 +168,10 @@ def complete_json(prompt: str, model_input: dict, *, api_key: str) -> tuple[dict
     )
     request.add_unredirected_header("Authorization", f"Bearer {api_key}")
     try:
-        with urlopen(request, timeout=45) as response:
-            completion = json.load(response)
+        completion, attempts = request_completion(request)
         choice = completion["choices"][0]
         content = choice["message"]["content"]
         finish_reason = choice["finish_reason"]
-    except HTTPError as error:
-        raise GenerationError(f"{API_PROVIDER} API returned HTTP {error.code}.") from error
-    except OSError as error:
-        raise GenerationError("Could not reach the DeepSeek API or the request timed out.") from error
     except (KeyError, IndexError, TypeError, ValueError) as error:
         raise GenerationError("DeepSeek returned an invalid completion response.") from error
 
@@ -179,7 +194,7 @@ def complete_json(prompt: str, model_input: dict, *, api_key: str) -> tuple[dict
                  if type(reported_usage.get(key)) is int and reported_usage[key] >= 0}
     model = completion.get("model")
     return value, {"model": model if isinstance(model, str) and model else MODEL,
-                   "usage": usage or None}
+                   "usage": usage or None, "request_attempts": attempts}
 
 
 def generate_answer(question: str, evidence: list[Evidence], *, api_key: str) -> tuple[dict, dict]:

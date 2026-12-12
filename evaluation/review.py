@@ -4,7 +4,8 @@ import argparse
 import random
 from pathlib import Path
 
-from evaluation.formal import DEFAULT_CORPUS, DEFAULT_GOLD, load_jsonl, prepare, write_json
+from evaluation.formal import DEFAULT_CORPUS, DEFAULT_GOLD, load_jsonl, prepare, score_formal, write_json
+from rag.generation import GenerationError
 
 
 def main():
@@ -17,10 +18,15 @@ def main():
     args = parser.parse_args()
     if args.packet.resolve() == args.key.resolve() or args.packet.exists() or args.key.exists():
         parser.error("Packet and key need distinct, unused paths.")
-    dataset, _, corpus = prepare(args.gold, args.corpus)
+    try:
+        dataset, gold, corpus = prepare(args.gold, args.corpus)
+        records = load_jsonl(args.predictions)
+        score_formal(dataset, gold, corpus, records)
+    except (ValueError, TypeError, KeyError, OSError, GenerationError) as error:
+        parser.error(str(error))
     passages = {row["passage_id"]: row for row in corpus}
     questions = {row["question_id"]: row for row in dataset["questions"]}
-    rows = [r for r in load_jsonl(args.predictions) if r["status"] == "ok"]
+    rows = [r for r in records if r["status"] == "ok"]
     random.Random(5051).shuffle(rows)
     packet, key = [], {}
     for i, row in enumerate(rows, 1):

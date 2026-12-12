@@ -292,6 +292,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out-dir", type=Path, default=RESULTS_DIR)
     args = ap.parse_args(argv)
 
+    if args.repeat < 1 or args.top_k < 1:
+        ap.error("--repeat and --top-k must be positive")
     questions_file = args.questions if args.questions.is_absolute() else ROOT / args.questions
     corpus = load_corpus(args.corpus)
     try:

@@ -175,6 +175,10 @@ class PipelineConfig:
     keep_global_query: bool = True
     global_query_weight: float = 0.5
 
+    def __post_init__(self):
+        if self.top_k < 1 or self.per_query_k < 1:
+            raise ValueError("top_k and per_query_k must be positive")
+
     def describe(self) -> dict:
         return {
             "name": self.name,

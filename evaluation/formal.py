@@ -10,6 +10,8 @@ from pathlib import Path
 from statistics import mean
 
 from evaluation.run import index_rows, score_batch
+from rag.experiment import digest, provenance, validate_record
+from rag.generation import GenerationError
 
 
 CONFIGS = ("v0", "v1", "v2", "v3", "v4")
@@ -58,22 +60,48 @@ def prepare(gold_path, corpus_path):
     return dataset, gold, corpus
 
 
+# The published run predates per-row fingerprints. Bind it to its exact inputs.
+ARCHIVE_HASH = "92987b87f612a696729b77e6b0c5f9461e714a21b910c3bdc061a6dda49b24db"
+GOLD_HASH = "5b63c09b75314cfcc8432338f24ea6d3e1f52f9f308d26f43da9196b46b0e80d"
+
+
+def validate_predictions(dataset, corpus, predictions):
+    questions = {q["question_id"]: q["question"] for q in dataset["questions"]}
+    ids = {p["passage_id"] for p in corpus}
+    archived = digest(predictions) == ARCHIVE_HASH
+    if archived and digest(dataset) != GOLD_HASH:
+        raise ValueError("Archived predictions require the frozen holdout-v2 gold file.")
+    providers = set()
+    for row in predictions:
+        qid, config = row["question_id"], row["config"]
+        if qid not in questions or config not in CONFIGS or row["corpus_version"] != dataset["corpus_version"]:
+            raise ValueError(f"{qid}/{config}: unknown question, config or corpus")
+        if "question" in row and row["question"] != questions[qid]:
+            raise ValueError(f"{qid}: question text differs")
+        if not archived:
+            fields = provenance(dataset["version"], questions[qid], config,
+                                row["api_provider"], row["requested_model"], row["model_settings"])
+            if any(row.get(key) != value for key, value in fields.items()):
+                raise ValueError(f"{qid}/{config}: missing or inconsistent question/config fingerprint")
+        providers.add((row["api_provider"], row["requested_model"], digest(row["model_settings"])))
+        validate_record(row, ids, questions[qid])
+    if len(providers) != 1:
+        raise ValueError("Expected one provider, requested model and settings.")
+
+
 def score_formal(dataset, gold, corpus, predictions):
+    validate_predictions(dataset, corpus, predictions)
     expected_ids = {q["question_id"] for q in gold}
     version = dataset["corpus_version"]
     runs = {name: [] for name in CONFIGS}
     models = set()
-    settings = set()
+    settings = None
     for row in predictions:
-        if row["corpus_version"] != version or row["config"] not in runs:
-            raise ValueError("Prediction corpus version or config does not match the experiment.")
-        if row["status"] not in {"ok", "error"}:
-            raise ValueError(f"Unexpected status: {row['status']!r}")
         if row["status"] == "ok":
             models.add(row["model"])
-            settings.add(json.dumps(row["model_settings"], sort_keys=True))
+            settings = row["model_settings"]
         runs[row["config"]].append(row)
-    if len(models) > 1 or len(settings) > 1:
+    if len(models) > 1:
         raise ValueError("Successful predictions must share one model and model settings.")
     reports = {}
     for name, rows in runs.items():
@@ -94,7 +122,7 @@ def score_formal(dataset, gold, corpus, predictions):
         "question_set_version": dataset["version"],
         "corpus_version": version,
         "model": next(iter(models), None),
-        "model_settings": json.loads(next(iter(settings))) if settings else None,
+        "model_settings": settings,
         "scoring": "provisional lexical scoring; manually review semantic correctness",
         "runs": reports,
     }
@@ -131,7 +159,7 @@ def main():
                 parser.error("--predictions requires --report")
             report = score_formal(dataset, gold, corpus, load_jsonl(args.predictions))
             write_json(args.report, report)
-    except (ValueError, TypeError, KeyError, OSError) as error:
+    except (ValueError, TypeError, KeyError, OSError, GenerationError) as error:
         parser.error(str(error))
 
 

@@ -73,7 +73,7 @@ def rrf_fuse(runs: list[Run], *, k: int = DEFAULT_RRF_K, top_k: int | None = Non
                 item.sources.append(run.label)
 
     items = sorted(fused.values(), key=lambda it: (-it.score, it.passage_id))
-    return items[:top_k] if top_k else items
+    return items[:top_k] if top_k is not None else items
 
 
 def coverage_fuse(
@@ -128,7 +128,7 @@ def coverage_fuse(
     reserved.sort(key=lambda item: (-item.score, item.passage_id))
     rest = [item for item in fused if item.passage_id not in seen]
     merged = reserved + rest
-    return merged[:top_k] if top_k else merged
+    return merged[:top_k] if top_k is not None else merged
 
 
 def merge_evidence(

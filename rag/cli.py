@@ -127,7 +127,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--config", default="v0", choices=sorted(RETRIEVAL_CONFIGS))
     ap.add_argument("--top-k", type=int, default=None, help="final evidence count")
     ap.add_argument("--per-query-k", type=int, default=None, help="docs per retrieval call")
-    ap.add_argument("--planner", default="rule", choices=["rule", "none", "llm"])
+    ap.add_argument("--planner", default="rule", choices=["rule", "none"],
+                    help="rule or none (LLMPlanner requires a Python callback)")
     ap.add_argument("--corpus", default=None, help="corpus version (default: corpus/CURRENT)")
     ap.add_argument("--json", action="store_true", help="print the full JSON record")
     ap.add_argument("--explain", action="store_true", help="print per-stage timings and notes")
@@ -136,6 +137,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--corpus-info", action="store_true", help="print corpus statistics")
     args = ap.parse_args(argv)
 
+    if any(k is not None and k < 1 for k in (args.top_k, args.per_query_k)):
+        ap.error("--top-k and --per-query-k must be positive")
     if args.generate and (not args.question or not args.question_id or args.demo or args.corpus_info):
         ap.error("--generate requires --question and --question-id")
     if not args.generate and args.config not in PRESETS:

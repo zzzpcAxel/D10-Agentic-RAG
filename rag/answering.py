@@ -8,9 +8,8 @@ from rag.generation import (
     API_PROVIDER, MODEL, MODEL_SETTINGS, TOKEN_FIELDS, GenerationError, generate_answer, repair_citations, review_draft,
 )
 from rag.obs import Timings
-from rag.pipeline import PRESETS, Pipeline
-
-RETRIEVAL_CONFIGS = {name: name for name in PRESETS} | {"v3": "v2", "v4": "v2"}
+from rag.pipeline import Pipeline
+from rag.experiment import RETRIEVAL_CONFIGS
 
 
 def answer_question(pipeline: Pipeline, question: str, *, question_id: str,

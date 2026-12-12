@@ -70,7 +70,7 @@ def find_question(question_id: str) -> dict:
 
 def build_packet(question_id: str, question: str, config_name: str, top_k: int | None,
                  corpus, gold: dict | None = None) -> dict:
-    config = get_config(config_name, **({"top_k": top_k} if top_k else {}))
+    config = get_config(config_name, **({"top_k": top_k} if top_k is not None else {}))
     pipeline = Pipeline(corpus, config)
     pipeline.warmup()
     result = pipeline.run(question)
@@ -166,6 +166,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--corpus", default=None)
     ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
     args = ap.parse_args(argv)
+    if args.top_k is not None and args.top_k < 1:
+        ap.error("--top-k must be positive")
 
     if not args.question_id and not args.question:
         ap.error("give --question-id or --question")
