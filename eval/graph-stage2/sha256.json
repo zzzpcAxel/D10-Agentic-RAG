@@ -1,0 +1,17 @@
+{
+  "cache.zip": "d2ba669a959b0bdc3c16a28b826ce4068a1896dfdf0ca67c6ecd9829bec085f8",
+  "extraction.json": "0dfc3bd4b8f705e99200e308c54540cb1da08fc7c92455be8cb7b1bf1edbc751",
+  "graph.json": "d8e6efbbec6b8120bb912095be5f01df3555a5d93ae019294d95aceac050d6a4",
+  "reports.json": "e7dde7886bbd1eb8a7933b1bea0850b7c39d421763e19fb38a6696b6ba44ae6c",
+  "units.json": "d825f6fbe1115f8c104c333a00d071fb04f56f88080ebecbed5ba59b1cb3ab6c",
+  "output/communities.parquet": "07509ce5841ab3c85e6021a54f95a78c9492c85fc29276607758e231d317529f",
+  "output/community-reports.md": "9718060b2cf65c123f96ec15aace2a25138ef2380ae7da6f4815d753f5103f64",
+  "output/community_reports.parquet": "c8605c98cc1dd4eb0fa22ecaaffbce364fc98189ea1400f6ad3b34a6a9ed41d3",
+  "output/documents.parquet": "4eed83a758428f2dffe1f586438633cdc6aa1d0cb45b2250aaf0d86d7670aeb3",
+  "output/entities.parquet": "ffc6cac31e463b03936c8c51a3421a1f0c59ed87d7fe599e849a2b2270738c2e",
+  "output/explorer.html": "0a82c94aaea5e6e7f26f88e7ffd69071b0c1837b934379662f03f3e43cc683e9",
+  "output/relationships.parquet": "d4bac6fc61fab88277b6461270ec35439fdb76a9240c846cdc15d8a4fa3ca18f",
+  "output/stats.json": "65047aa6d70e202d0e04e29d21b26ce44d8c6764fab9ca3c07ca76d3ea342f54",
+  "output/text_units.parquet": "10c9c46fb72b2ce8e4ed5b852f546ab44ddc311cd7fa9972ebebf5c718fe454b",
+  "output/vectors.npz": "1776930950cac3897b343b8e1552c63b0eca874a128a987681d187c2abd40c5f"
+}

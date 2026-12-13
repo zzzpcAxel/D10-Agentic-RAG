@@ -128,6 +128,13 @@ def run_config(config_name: str, questions: list[dict], corpus, *, top_k: int,
                repeat: int, tracer: Tracer) -> dict:
     config = get_config(config_name, top_k=top_k, per_query_k=top_k)
     pipeline = Pipeline(corpus, config, tracer=tracer)
+    return evaluate_pipeline(pipeline, questions, repeat=repeat)
+
+
+def evaluate_pipeline(pipeline: Pipeline, questions: list[dict], *, repeat: int) -> dict:
+    """Measure an existing retrieval pipeline, including experimental configurations."""
+    config = pipeline.config
+    top_k = config.top_k
     pipeline.warmup()  # index build is a corpus cost, not a per-question cost
 
     records = []

@@ -1,2 +1,11 @@
 *.pdf binary
 *.zip binary
+*.gz binary
+*.npz binary
+*.parquet binary
+
+# Graph manifests and review anchors depend on the original file bytes.
+eval/graph-stage2/** -text whitespace=cr-at-eol
+eval/graph-stage3/** -text whitespace=cr-at-eol
+eval/graph-stage4/** -text whitespace=cr-at-eol
+eval/graph-stage2/output/community-reports.md whitespace=cr-at-eol,-blank-at-eof

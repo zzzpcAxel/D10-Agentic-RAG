@@ -1,24 +1,21 @@
-﻿D10 Agentic RAG | 组内审阅与离线复现
-版本 3b22496  ·  feat/d10-review  ·  2026-12-13
+D10 Agentic RAG  ·  组内审阅与离线复现  ·  2026-12-13
 
-请先完整解压。项目源代码、语料、金标、正式记录和测试都在当前目录。
-资料文件夹内有中文手册、英文报告 v2 审阅稿及 Overleaf 源码。
-英文报告暂用 GitHub 用户名。请各自核对个人贡献、署名和 AI 使用声明，组内确认贡献比例。
+请先完整解压或克隆仓库，在 README.md 所在目录打开终端。使用 Python 3.12。
+以下命令只用标准库，不需要 API Key。macOS 或 Linux 可将 python 换为 python3。
 
-离线验证
-在含 README.md 的目录打开终端，使用 Python 3.10 或以上版本。以下命令只用标准库，无需 API Key。
-macOS 或 Linux 可将 python 替换为 python3。ZIP 快照没有 Git 历史，手册中的 git log 可跳过。
-
-python -B -m scripts.build_corpus --verify
-python -B -m unittest discover -v
-python -B -m evaluation.formal --predictions eval/c-results/formal-v2-siliconflow.jsonl.gz --report reproduced-scores.json
+python -B -X utf8 -m scripts.build_corpus --verify
+python -B -X utf8 -m scripts.verify_release
+python -B -X utf8 -m unittest discover
 python -B -X utf8 -m evaluation.paired
 
-预期结果
-语料校验 367 段，12 项测试通过。正式评分生成 reproduced-scores.json，再次运行请换用新文件名。
-V0 至 V4 自动通过数依次为 19、20、22、19、19，每组 40 题。配对分析中 V4 改动 5 份引用，18 条盲审有 14 条判断一致。
-测试中的 test_exact_replay 会核对全部评分与归档是否相同。正式表可直接阅读 eval/c-results/formal-v2-summary.txt。
-历史开发检索实验存于 eval/results。当前代码统一采用 RRF，开发集排名指标与历史表有差异。
+预期为 367 段语料和 26 项测试通过。校验可重复运行，不会覆盖原始记录。
+主实验 V0 至 V4 自动通过数依次为 19、20、22、19、19，每组 40 题。
+补充实验 V2、V2 + 标题、G4、Global 依次为 21、22、22、17，每组 40 题。
+两轮使用不同服务商，各自与同一轮的 V2 比较，不能合成一张累加消融表。
 
-本版包含现有 V0 至 V4 以及配对分析。GraphRAG 留作后续备选实验。
-如需联调请使用自己的 Git 工作区，记录所用提交号。在线重新生成会产生 API 用量。
+先读 README.md 和 docs/GraphRAG-stage4.md，再打开本地网页。
+eval/graph-stage2/output/explorer.html 可查看图谱与原文。
+eval/graph-stage3/compare.html 可查看 18 道开发题。
+eval/graph-stage4/compare.html 可查看 40 道补充复测题。
+资料目录中的手册和英文报告 v2 早于图实验。报告暂用 GitHub 用户名，
+请核对真实署名、个人贡献和 AI 使用声明。在线重新生成可能收费。
