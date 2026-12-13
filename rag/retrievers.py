@@ -90,10 +90,30 @@ class SectionRetriever(Retriever):
                 for i, (idx, score) in enumerate(ranked)]
 
 
+class GraphRetriever(Retriever):
+    """Optional Microsoft GraphRAG noun graph, projected to frozen passage IDs."""
+
+    name = "graphrag"
+
+    def __init__(self, corpus: Corpus):
+        super().__init__(corpus)
+        from rag.graphrag_index import PassageGraph
+
+        started = time.perf_counter()
+        self.index = PassageGraph.build(corpus)
+        self.build_ms = (time.perf_counter() - started) * 1000.0
+
+    def search(self, query: str, k: int) -> list[Hit]:
+        ranked = self.index.search(query, k)
+        return [Hit(self.corpus.by_id[pid], score, rank=i, retriever=self.name)
+                for i, (pid, score) in enumerate(ranked, start=1)]
+
+
 RETRIEVER_TYPES: dict[str, type[Retriever]] = {
     "bm25": BM25Retriever,
     "char3": CharNgramRetriever,
     "section": SectionRetriever,
+    "graphrag": GraphRetriever,
 }
 
 

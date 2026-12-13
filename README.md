@@ -17,7 +17,37 @@ CSC5051 D10 course project: Agentic RAG with a regression suite.
 - [C 的交接说明](docs/C-handoff.md)记录冻结题集、正式实验与盲审结果。
 - [候选语料比较](docs/A-corpus-candidates.md)记录四种候选语料的实测结果和选型依据。
 
-在仓库根目录用 Python 3.10 或更新版本运行，仅使用 Python 标准库。离线评分在 Windows 的 Python 3.12.7 上验证。以下命令使用 `python`，macOS/Linux 若使用 `python3`，替换命令名即可。
+正式项目在仓库根目录用 Python 3.10 或更新版本运行，仅使用 Python 标准库。离线评分在 Windows 的 Python 3.12.7 上验证。以下命令使用 `python`，macOS/Linux 若使用 `python3`，替换命令名即可。
+
+## GraphRAG 开发集试验
+
+本分支提供独立的检索试验，正式 V0–V4 配置、40 道留出题与主结果表保持原样。只有本节需要额外依赖。以下 PowerShell 命令在仓库根目录执行，使用 Python 3.12。首次安装依赖和 NLTK 资源需要联网，之后可离线运行，无需 API Key。
+
+```powershell
+$venv = Join-Path $env:TEMP 'd10-graph-env'
+python -m venv $venv
+$py = Join-Path $venv 'Scripts/python.exe'
+& $py -m pip install "graphrag==3.3.0"
+& $py -m nltk.downloader brown treebank averaged_perceptron_tagger_eng punkt punkt_tab
+$env:LITELLM_LOCAL_MODEL_COST_MAP = 'True'
+& $py -B -X utf8 -m scripts.graphrag_pilot
+```
+
+需要逐题排名时，在最后一条命令后追加 `--out "$env:TEMP\d10-graph-dev.json"`。为避免覆盖记录，每次请使用新文件名。
+
+[图索引](rag/graphrag_index.py)使用微软 [FastGraphRAG](https://microsoft.github.io/graphrag/index/methods/) 的 `build_noun_graph` 抽取英文名词短语及其共现关系。每个语料段落保留原有的 `Pxxx` 编号。本次得到 2,853 个节点、27,025 条边，覆盖 367 段中的 366 段。各配置都保留原始段落的 BM25 检索。
+
+查询和排序由本项目实现。BM25 先选出最多 5 个相关短语，每个短语保留一半分数，另一半按共现权重分给相邻短语。孤立短语保留全部分数。再将每个短语的分数均分给来源段落，按段落总分排序。此试验未使用官方 Local Search、Global Search 或生成模型。
+
+[试验脚本](scripts/graphrag_pilot.py)固定使用 `dev-v1` 的 18 道开发题。三组共用 V2 的查询规划与加权 RRF 融合，每题重复检索 3 次。下表只统计 17 道可答题。Hit@5 要求前五条包含该题全部标注证据。
+
+| 配置 | 检索器及权重 | Recall@5 | Hit@5 | MRR@5 | nDCG@5 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| V2 | BM25 1.0 + char3 0.6 | 1.000 | 17/17 | 0.902 | 0.928 |
+| G1 | BM25 1.0 + 图检索 0.6 | 0.971 | 16/17 | 0.814 | 0.837 |
+| G2 | BM25 1.0 + char3 0.6 + 图检索 0.6 | 1.000 | 17/17 | 0.882 | 0.904 |
+
+G1 在 dev-10 漏掉部分证据。相比 V2，G2 在 dev-07 和 dev-10 把首条正确证据提前，在 dev-05、dev-12 和 dev-14 将其从第一位降到第二位。这个小样本上 V2 的证据覆盖已经满分，增加图检索后平均排名略降。结果仅反映检索表现，不能推断最终回答或引用质量。
 
 ## 仓库结构
 
