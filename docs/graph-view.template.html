@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>D10 · 图谱与社区报告</title><style>
+*{box-sizing:border-box}body{margin:0;color:#142f3b;background:#f4f5f1;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}header{background:#102f37;color:white;padding:20px 3vw;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}header span{color:#b4dfd4;font-family:monospace;letter-spacing:1px}h1{font-size:22px;margin:0}h2{font-size:25px;line-height:1.25;margin:12px 0}h3{font-size:17px;margin:14px 0 4px}main{display:grid;grid-template-columns:300px minmax(0,1fr) 300px;max-width:1680px;margin:0 auto;gap:14px;padding:18px}aside,article,section{min-width:0}aside,article,.box{background:white;border-radius:12px;border:1px solid #dce3df;padding:17px}aside{position:sticky;top:12px;height:calc(100vh - 125px);display:flex;flex-direction:column}input,select{font:inherit;background:#f8fbfa;width:100%;padding:10px;border:1px solid #b3c8c8;border-radius:7px;margin:0 0 8px}button{font:inherit;color:#11655d;cursor:pointer;background:#e5f3ee;border:0;border-radius:5px;padding:3px 8px;margin:2px;text-align:left;overflow-wrap:anywhere}button:hover,button.active{background:#146b60;color:white}.list{overflow-y:auto;flex:1}.list button{display:block;width:98%;background:white;border-bottom:1px solid #e2e9e7;font-size:13px;color:#25414a;padding:10px}.list button.active,.list button:hover{background:#e4f2ef;color:#034d46}.list button.active{border-left:4px solid #146b60}.meta,small{font-size:12px;color:#4c6a73}p{margin:8px 0 16px;overflow-wrap:anywhere}article{padding:24px}.box{margin-bottom:14px;overflow-wrap:anywhere}.label{color:#15796b;font:600 12px monospace;letter-spacing:1px}.paper{background:#fff9e9;border-color:#e5dcc1;border-left:4px solid #be8234}.line{padding:12px 0;border-top:1px solid #dae5e2}.line p{font-size:14px}.tag{font-size:12px;letter-spacing:.2px}#detail{font-size:14px}svg{width:100%;height:auto;display:block;margin:16px auto}svg g{cursor:pointer}svg g:hover rect{fill:#cce9df}svg text{pointer-events:none;font:11px system-ui;font-weight:600}#buttons{max-height:215px;overflow:auto}details{margin:13px 0}summary{cursor:pointer;color:#146b60}
+@media(max-width:1120px){main{grid-template-columns:255px minmax(0,1fr)}section{grid-column:2}}@media(max-width:720px){main{display:block;padding:9px}aside{height:270px;position:static;margin-bottom:10px}article{padding:16px}section{margin-top:12px}}
+</style>
+<header><div><span>CSC5051 &nbsp; / &nbsp; GRAPH INDEX 02</span><h1>D10　课程指南知识图谱</h1></div><div id="stats"></div></header>
+<main><aside><input id="find" placeholder="搜索 D10、poster 或 P022" aria-label="搜索"><select id="level" aria-label="社区层级"><option value="">所有社区</option><option value="0">一级社区</option><option value="1">子社区</option></select><small id="count"></small><div class="list" id="list"></div></aside><article id="report"></article><section><div id="source"></div><div class="box" id="detail"></div></section></main>
+<script type="application/json" id="data">__DATA__</script><script>
+const {graph:g,reports,units:u}=JSON.parse(document.getElementById('data').textContent);
+const el=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
+const nodes=Object.fromEntries(g.entities.map(n=>[n.id,n])), names=Object.fromEntries(g.entities.map(n=>[n.title,n]));
+const groups=Object.fromEntries(g.communities.map(c=>[c.id,c])), reps=Object.fromEntries(reports.map(r=>[r.id,r]));
+let focusGroup=g.communities.find(c=>c.entity_ids.some(id=>nodes[id].title.startsWith('D10 '))).id, selected;
+const btn=(fn,id,label)=>'<button class="tag" onclick="'+fn+'(\''+id+'\')">'+esc(label)+'</button>';
+const cite=s=>esc(s).replace(/\[(P\d{3})\]/g,(_,id)=>btn('source',id,id));
+const filterData=reports.map(r=>[r,[r.id,r.title,r.full_content,...groups[r.id].text_unit_ids,...groups[r.id].entity_ids.map(i=>nodes[i].title)].join(' ').toLowerCase()]);
+el('stats').textContent=Object.keys(u).length+' 段原文　'+g.entities.length+' 实体　'+g.relationships.length+' 关系　'+reports.length+' 报告';
+function filter(){
+ const query=el('find').value.toLowerCase().trim();
+ const hits=filterData.filter(([r,s])=>s.includes(query)&&(!el('level').value||String(r.level)===el('level').value));
+ el('count').textContent=hits.length+' 份社区报告 · 搜索英文或编号';
+ el('list').innerHTML=hits.map(([r])=>'<button class="'+(r.id===focusGroup?'active':'')+'" onclick="show(\''+r.id+'\')"><small>'+r.id+'　'+(r.level?'子社区':'一级社区')+'</small><br>'+esc(r.title)+'</button>').join('');
+}
+function source(id,move=true){
+ if(!u[id])return;
+ el('source').innerHTML='<div class="box paper"><div class="label">原始证据　'+id+'</div><h3>'+esc(u[id].heading)+'</h3><p>'+esc(u[id].original)+'</p></div>';
+ if(move)el('source').scrollIntoView({block:'nearest'});
+}
+function node(id){
+ const n=nodes[id], group=groups[focusGroup], inner=new Set(group.entity_ids);
+ const links=g.relationships.filter(r=>[r.source,r.target].includes(n.title)).map(r=>[names[r.source===n.title?r.target:r.source],r]);
+ links.sort((a,b)=>(+inner.has(b[0].id))-(+inner.has(a[0].id))||b[1].weight-a[1].weight);
+ let array=links.slice(0,10), height=Math.max(180,Math.ceil(array.length/2)*58+22);
+ function rect(n,x,y,color){const name=n.title;return '<g onclick="node(\''+n.id+'\')"><title>'+esc(name)+'</title><rect x="'+(x-94)+'" y="'+(y-18)+'" width="188" height="36" rx="6" fill="'+color+'"/><text x="'+x+'" y="'+(y+4)+'" fill="#103639" text-anchor="middle">'+esc(name.length>23?name.slice(0,22)+'…':name)+'</text></g>'}
+ let lines='',labels='';
+ array.forEach(([t,r],i)=>{let x=i%2?531:99,y=(Math.floor(i/2)+0.5)*height/Math.ceil((array.length-(i%2))/2);lines+='<line x1="315" x2="'+x+'" y1="'+height/2+'" y2="'+y+'" stroke="#8fb6ac" stroke-width="1.5"/>';labels+=rect(t,x,y,inner.has(t.id)?'#e1f1ee':'#e9edf3')});
+ el('network').innerHTML='<strong>'+esc(n.title)+'</strong><br><small>邻接关系 '+links.length+' 条 · 图中最多显示 10 条 · 点击节点可继续探索</small><svg viewBox="0 0 630 '+height+'">'+lines+labels+rect(n,315,height/2,'#efc587')+'</svg>';
+ el('detail').innerHTML='<div class="label">'+esc(n.id)+' · '+esc(n.type)+'</div><h3>'+esc(n.title)+'</h3><p>'+cite(n.description)+'</p><strong>相连实体</strong>'+links.map(([t,r])=>'<div class="line">'+btn('node',t.id,t.title)+'<p>'+cite(r.description)+'</p></div>').join('');
+}
+function show(id){
+ focusGroup=id;const c=groups[id],r=reps[id], ids=c.entity_ids.slice().sort((a,b)=>nodes[b].degree-nodes[a].degree);
+ el('report').innerHTML='<div class="label">'+r.id+'　/　'+(r.level?'子社区':'一级社区')+'　·　'+r.size+' 个实体　·　'+c.relationship_ids.length+' 条内部关系</div><h2>'+esc(r.title)+'</h2><small>DeepSeek 生成摘要 · 点击段落编号可核对右侧原文</small><p>'+cite(r.summary)+'</p><div id="network"></div><details><summary>全部社区实体与层级</summary><div id="buttons">'+[c.parent,...c.children].filter(v=>v>=0).map(v=>btn('show','C'+String(v).padStart(4,'0'),(v===c.parent?'上级 ':'下级 ')+v)).join('')+'<br>'+ids.map(i=>btn('node',i,nodes[i].title)).join('')+'</div></details><h3>社区报告</h3>'+r.findings.map(f=>'<div class="line"><strong>'+esc(f.summary)+'</strong><p>'+cite(f.explanation)+'</p></div>').join('')+'<div class="line">相关原文<br>'+c.text_unit_ids.map(p=>btn('source',p,p)).join('')+'</div>';
+ const d=ids.find(i=>nodes[i].title.startsWith('D10 '));node(d||ids[0]);source(d?'P210':(r.cited[0]||c.text_unit_ids[0]),false);filter();
+}
+el('find').oninput=filter;el('level').onchange=filter;show(focusGroup);
+</script></html>

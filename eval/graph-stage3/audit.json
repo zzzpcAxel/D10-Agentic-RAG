@@ -1,0 +1,3036 @@
+[
+ {
+  "id": "dev-01",
+  "method": "v2",
+  "label": "V2",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster due?",
+  "gold": "海报提交截止时间为 12 月 17 日 17:00（深圳时间）",
+  "required": [
+   "P022"
+  ],
+  "answer": "The poster is due December 17 at 17:00.",
+  "citations": [
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 692.94,
+  "calls": 1,
+  "tokens": 953,
+  "source": [
+   "P022",
+   "P023",
+   "P282",
+   "P026",
+   "P291"
+  ],
+  "anchor": "b9d2070a6abf6ab7ec94f828d91df5034c176042125b928ca12b90274f3b5264"
+ },
+ {
+  "id": "dev-01",
+  "method": "local",
+  "label": "Local Search",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster due?",
+  "gold": "海报提交截止时间为 12 月 17 日 17:00（深圳时间）",
+  "required": [
+   "P022"
+  ],
+  "answer": "The poster submission is due December 17 at 17:00 (Shenzhen time, UTC+8).",
+  "citations": [
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 712.21,
+  "calls": 1,
+  "tokens": 4158,
+  "source": [
+   "P022",
+   "P301",
+   "P313",
+   "P023",
+   "P237",
+   "P366",
+   "P026",
+   "P351",
+   "P355",
+   "P363",
+   "P364",
+   "P024",
+   "P359"
+  ],
+  "anchor": "76e77eb2b20793555f21dc41584dcd26d3d32c6d81f6a7f69b305934c9855d93"
+ },
+ {
+  "id": "dev-01",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster due?",
+  "gold": "海报提交截止时间为 12 月 17 日 17:00（深圳时间）",
+  "required": [
+   "P022"
+  ],
+  "answer": "The poster submission is due December 17 at 17:00 (Shenzhen time, UTC+8).",
+  "citations": [
+   "P022",
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 1768.32,
+  "calls": 10,
+  "tokens": 118192,
+  "source": null,
+  "anchor": "2da608bf955272f2096546b8afacbed0b7ed823b88f115033c026eb202e56e24"
+ },
+ {
+  "id": "dev-01",
+  "method": "g3",
+  "label": "G3",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster due?",
+  "gold": "海报提交截止时间为 12 月 17 日 17:00（深圳时间）",
+  "required": [
+   "P022"
+  ],
+  "answer": "The poster is due December 17 at 17:00.",
+  "citations": [
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 934.14,
+  "calls": 1,
+  "tokens": 953,
+  "source": [
+   "P022",
+   "P023",
+   "P282",
+   "P026",
+   "P291"
+  ],
+  "anchor": "ef1d972f1f2d7e716ab78d6c0fadac0d2d4a5b57d0efb13c92be00394d4bb6ec"
+ },
+ {
+  "id": "dev-01",
+  "method": "g4",
+  "label": "G4",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster due?",
+  "gold": "海报提交截止时间为 12 月 17 日 17:00（深圳时间）",
+  "required": [
+   "P022"
+  ],
+  "answer": "The poster is due December 17 at 17:00.",
+  "citations": [
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 643.62,
+  "calls": 1,
+  "tokens": 953,
+  "source": [
+   "P022",
+   "P023",
+   "P282",
+   "P026",
+   "P291"
+  ],
+  "anchor": "41e3f05fef424781bc01750c4a42a14835aab731fa18a03a73ee44b84fde8284"
+ },
+ {
+  "id": "dev-01",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster due?",
+  "gold": "海报提交截止时间为 12 月 17 日 17:00（深圳时间）",
+  "required": [
+   "P022"
+  ],
+  "answer": "The poster is due December 17 at 17:00.",
+  "citations": [
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 527.95,
+  "calls": 1,
+  "tokens": 1078,
+  "source": [
+   "P022",
+   "P023",
+   "P282",
+   "P026",
+   "P291"
+  ],
+  "anchor": "987a6109e4ef0795ace537abc1354a470ec0bbc39fe0f0a22ce2d37dd7e397c1"
+ },
+ {
+  "id": "dev-02",
+  "method": "v2",
+  "label": "V2",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster submission deadline and how long is each team's pitch?",
+  "gold": "海报提交截止 12 月 17 日 17:00；每组展示 4 分钟",
+  "required": [
+   "P022"
+  ],
+  "answer": "The poster submission deadline is December 17, 17:00, and each team's pitch is 4 minutes.",
+  "citations": [
+   "P022",
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 771.6,
+  "calls": 1,
+  "tokens": 855,
+  "source": [
+   "P022",
+   "P026",
+   "P331",
+   "P282",
+   "P364"
+  ],
+  "anchor": "b1a7a22aa588877391078c75cd7fe1a5b453e55fb17bceb8bff058e5778b7eb3"
+ },
+ {
+  "id": "dev-02",
+  "method": "local",
+  "label": "Local Search",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster submission deadline and how long is each team's pitch?",
+  "gold": "海报提交截止 12 月 17 日 17:00；每组展示 4 分钟",
+  "required": [
+   "P022"
+  ],
+  "answer": "The poster submission deadline is December 17 at 17:00 (Shenzhen time, UTC+8). Each team's pitch is 4 minutes long, at the December 18 poster presentations.",
+  "citations": [
+   "P022",
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 1129.32,
+  "calls": 1,
+  "tokens": 3956,
+  "source": [
+   "P022",
+   "P355",
+   "P366",
+   "P026",
+   "P351",
+   "P363",
+   "P364",
+   "P338",
+   "P282",
+   "P358"
+  ],
+  "anchor": "c94c60faf9c08f17e671ab57bcbffb29dc90d0203a9e85eb1b023481d5d63b89"
+ },
+ {
+  "id": "dev-02",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster submission deadline and how long is each team's pitch?",
+  "gold": "海报提交截止 12 月 17 日 17:00；每组展示 4 分钟",
+  "required": [
+   "P022"
+  ],
+  "answer": "The poster submission deadline is December 17 at 17:00, and each team's pitch is 4 minutes.",
+  "citations": [
+   "P022",
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 2543.7,
+  "calls": 10,
+  "tokens": 118440,
+  "source": null,
+  "anchor": "312c932e9ed0214857916f192090a68df22c175ecdaa9e4678a43f26f1172deb"
+ },
+ {
+  "id": "dev-02",
+  "method": "g3",
+  "label": "G3",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster submission deadline and how long is each team's pitch?",
+  "gold": "海报提交截止 12 月 17 日 17:00；每组展示 4 分钟",
+  "required": [
+   "P022"
+  ],
+  "answer": "The poster submission deadline is December 17, 17:00, and each team's pitch is 4 minutes.",
+  "citations": [
+   "P022",
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 1090.93,
+  "calls": 1,
+  "tokens": 885,
+  "source": [
+   "P022",
+   "P026",
+   "P282",
+   "P332",
+   "P331"
+  ],
+  "anchor": "e754d8cfe08e25a79b86588006d61cb29af251d6a6e53d9cd12966fd657b044c"
+ },
+ {
+  "id": "dev-02",
+  "method": "g4",
+  "label": "G4",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster submission deadline and how long is each team's pitch?",
+  "gold": "海报提交截止 12 月 17 日 17:00；每组展示 4 分钟",
+  "required": [
+   "P022"
+  ],
+  "answer": "The poster submission deadline is December 17, 17:00, and each team's pitch is 4 minutes.",
+  "citations": [
+   "P022",
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 784.57,
+  "calls": 1,
+  "tokens": 885,
+  "source": [
+   "P022",
+   "P026",
+   "P282",
+   "P331",
+   "P332"
+  ],
+  "anchor": "a6c97c473fafb1692c4e3d0cc42ac83f4a228f90c22f28d94827c4cb09b0e700"
+ },
+ {
+  "id": "dev-02",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster submission deadline and how long is each team's pitch?",
+  "gold": "海报提交截止 12 月 17 日 17:00；每组展示 4 分钟",
+  "required": [
+   "P022"
+  ],
+  "answer": "The poster submission deadline is December 17, 17:00, and each team's pitch is 4 minutes.",
+  "citations": [
+   "P022",
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 604.16,
+  "calls": 1,
+  "tokens": 968,
+  "source": [
+   "P022",
+   "P026",
+   "P331",
+   "P282",
+   "P364"
+  ],
+  "anchor": "4ab33edbddc5751369b6e63aa258c73329897146a7658023f83ae47001799534"
+ },
+ {
+  "id": "dev-03",
+  "method": "v2",
+  "label": "V2",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster due, and when is the final report due?",
+  "gold": "海报提交截止 12 月 17 日 17:00；最终报告截止 12 月 25 日 23:59",
+  "required": [
+   "P022",
+   "P023"
+  ],
+  "answer": "The poster is due December 17 at 17:00, and the final report is due December 25 at 23:59.",
+  "citations": [
+   "P022",
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 471.94,
+  "calls": 1,
+  "tokens": 1069,
+  "source": [
+   "P022",
+   "P023",
+   "P282",
+   "P291",
+   "P363"
+  ],
+  "anchor": "6ec1697389ffd6b54e7bfc0caf4096909e6aed500ae76ca20a1d5c09d9745249"
+ },
+ {
+  "id": "dev-03",
+  "method": "local",
+  "label": "Local Search",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster due, and when is the final report due?",
+  "gold": "海报提交截止 12 月 17 日 17:00；最终报告截止 12 月 25 日 23:59",
+  "required": [
+   "P022",
+   "P023"
+  ],
+  "answer": "The poster is due December 17 at 17:00 (Shenzhen time, UTC+8). The final report is due December 25 at 23:59.",
+  "citations": [
+   "P022",
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 919.04,
+  "calls": 1,
+  "tokens": 5061,
+  "source": [
+   "P022",
+   "P025",
+   "P023",
+   "P301",
+   "P313",
+   "P237",
+   "P366",
+   "P026",
+   "P351",
+   "P355",
+   "P363",
+   "P364",
+   "P001",
+   "P336",
+   "P282",
+   "P290",
+   "P051"
+  ],
+  "anchor": "ba69862a26913ea0fc6d95f38ea071920ece5833530b89f58457a0f64bf46c7b"
+ },
+ {
+  "id": "dev-03",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster due, and when is the final report due?",
+  "gold": "海报提交截止 12 月 17 日 17:00；最终报告截止 12 月 25 日 23:59",
+  "required": [
+   "P022",
+   "P023"
+  ],
+  "answer": "The poster is due December 17 at 17:00 (Shenzhen time, UTC+8). The final report is due December 25, 23:59.",
+  "citations": [
+   "P022",
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 2548.52,
+  "calls": 10,
+  "tokens": 118441,
+  "source": null,
+  "anchor": "41218a908462d08797a638113e5fa4325790ed559eac457c452cb790992ec1ee"
+ },
+ {
+  "id": "dev-03",
+  "method": "g3",
+  "label": "G3",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster due, and when is the final report due?",
+  "gold": "海报提交截止 12 月 17 日 17:00；最终报告截止 12 月 25 日 23:59",
+  "required": [
+   "P022",
+   "P023"
+  ],
+  "answer": "The poster is due December 17 at 17:00, and the final report is due December 25 at 23:59.",
+  "citations": [
+   "P022",
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 974.42,
+  "calls": 1,
+  "tokens": 999,
+  "source": [
+   "P023",
+   "P022",
+   "P282",
+   "P291",
+   "P025"
+  ],
+  "anchor": "6a9e90f4e44be38f660c229a9100cb31c7e2c6517a53e65d1ec90991279ddf8b"
+ },
+ {
+  "id": "dev-03",
+  "method": "g4",
+  "label": "G4",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster due, and when is the final report due?",
+  "gold": "海报提交截止 12 月 17 日 17:00；最终报告截止 12 月 25 日 23:59",
+  "required": [
+   "P022",
+   "P023"
+  ],
+  "answer": "The poster is due December 17, 17:00, and the final report is due December 25, 23:59.",
+  "citations": [
+   "P022",
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 891.68,
+  "calls": 1,
+  "tokens": 999,
+  "source": [
+   "P023",
+   "P022",
+   "P282",
+   "P291",
+   "P025"
+  ],
+  "anchor": "155f6ff1675ac96d5f76a6f374e78f06b215aeff05292290892c61f5d706a3bb"
+ },
+ {
+  "id": "dev-03",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "When is the poster due, and when is the final report due?",
+  "gold": "海报提交截止 12 月 17 日 17:00；最终报告截止 12 月 25 日 23:59",
+  "required": [
+   "P022",
+   "P023"
+  ],
+  "answer": "The poster is due December 17 at 17:00, and the final report is due December 25 at 23:59.",
+  "citations": [
+   "P022",
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 626.4,
+  "calls": 1,
+  "tokens": 1181,
+  "source": [
+   "P022",
+   "P023",
+   "P282",
+   "P291",
+   "P363"
+  ],
+  "anchor": "c490c9f34fe6fd4181db28e3935e31358e9c576c61bce91be6684e1985714ccc"
+ },
+ {
+  "id": "dev-04",
+  "method": "v2",
+  "label": "V2",
+  "status": "通过",
+  "note": "",
+  "question": "How many pages may the main text of the final report have, and which two statements must it include?",
+  "gold": "正文最多 6 页；需要贡献声明和生成式 AI 使用声明",
+  "required": [
+   "P025"
+  ],
+  "answer": "The main text may be at most six pages, and it must include a contribution statement and a generative-AI use statement.",
+  "citations": [
+   "P025",
+   "P025"
+  ],
+  "abstained": false,
+  "latency": 507.4,
+  "calls": 1,
+  "tokens": 846,
+  "source": [
+   "P025",
+   "P357",
+   "P023",
+   "P028",
+   "P183"
+  ],
+  "anchor": "babef6c1877852807eb1b2099a5001c60b84b8da05ece5e14456e54498324ba7"
+ },
+ {
+  "id": "dev-04",
+  "method": "local",
+  "label": "Local Search",
+  "status": "通过",
+  "note": "",
+  "question": "How many pages may the main text of the final report have, and which two statements must it include?",
+  "gold": "正文最多 6 页；需要贡献声明和生成式 AI 使用声明",
+  "required": [
+   "P025"
+  ],
+  "answer": "The main text may be at most six pages in the course report template. It must include a contribution statement and a generative-AI use statement.",
+  "citations": [
+   "P025",
+   "P025"
+  ],
+  "abstained": false,
+  "latency": 910.27,
+  "calls": 1,
+  "tokens": 3113,
+  "source": [
+   "P025",
+   "P023",
+   "P357",
+   "P360",
+   "P361"
+  ],
+  "anchor": "a0698cf28e148ce3e6eb2fb11b51976ef809fa502f9010e71da8994ac2a4407c"
+ },
+ {
+  "id": "dev-04",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "How many pages may the main text of the final report have, and which two statements must it include?",
+  "gold": "正文最多 6 页；需要贡献声明和生成式 AI 使用声明",
+  "required": [
+   "P025"
+  ],
+  "answer": "The main text may be at most six pages, and it must include a contribution statement and a generative-AI use statement.",
+  "citations": [
+   "P025"
+  ],
+  "abstained": false,
+  "latency": 2410.15,
+  "calls": 10,
+  "tokens": 118417,
+  "source": null,
+  "anchor": "ca2f6424813435f11d3fb0cb8ef08be9ddf90640b093be4c4b05db4750e40c2d"
+ },
+ {
+  "id": "dev-04",
+  "method": "g3",
+  "label": "G3",
+  "status": "通过",
+  "note": "",
+  "question": "How many pages may the main text of the final report have, and which two statements must it include?",
+  "gold": "正文最多 6 页；需要贡献声明和生成式 AI 使用声明",
+  "required": [
+   "P025"
+  ],
+  "answer": "The main text may be at most six pages, and it must include a contribution statement and a generative-AI use statement.",
+  "citations": [
+   "P025",
+   "P025"
+  ],
+  "abstained": false,
+  "latency": 837.76,
+  "calls": 1,
+  "tokens": 870,
+  "source": [
+   "P025",
+   "P357",
+   "P023",
+   "P027",
+   "P028"
+  ],
+  "anchor": "a69af8a6d686c17f17762b69ff6e23d3c105d4213f06e104331313e55c6cb620"
+ },
+ {
+  "id": "dev-04",
+  "method": "g4",
+  "label": "G4",
+  "status": "通过",
+  "note": "",
+  "question": "How many pages may the main text of the final report have, and which two statements must it include?",
+  "gold": "正文最多 6 页；需要贡献声明和生成式 AI 使用声明",
+  "required": [
+   "P025"
+  ],
+  "answer": "The main text may be at most six pages, and it must include a contribution statement and a generative-AI use statement.",
+  "citations": [
+   "P025",
+   "P025"
+  ],
+  "abstained": false,
+  "latency": 1218.24,
+  "calls": 1,
+  "tokens": 873,
+  "source": [
+   "P025",
+   "P357",
+   "P023",
+   "P027",
+   "P028"
+  ],
+  "anchor": "286751acb6f2d4a16581f234997a0439c2b3d702017354321c4128c404870174"
+ },
+ {
+  "id": "dev-04",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "How many pages may the main text of the final report have, and which two statements must it include?",
+  "gold": "正文最多 6 页；需要贡献声明和生成式 AI 使用声明",
+  "required": [
+   "P025"
+  ],
+  "answer": "The main text may be at most six pages, and it must include a contribution statement and a generative-AI use statement.",
+  "citations": [
+   "P025"
+  ],
+  "abstained": false,
+  "latency": 800.69,
+  "calls": 1,
+  "tokens": 968,
+  "source": [
+   "P025",
+   "P357",
+   "P023",
+   "P028",
+   "P183"
+  ],
+  "anchor": "b4a5d0dfe58f0874e4c186b4f2628d3870d6e9ed6ea87099caf52ac22604d50a"
+ },
+ {
+  "id": "dev-05",
+  "method": "v2",
+  "label": "V2",
+  "status": "通过",
+  "note": "",
+  "question": "How is the final project graded, and how many points are the poster and the report worth?",
+  "gold": "项目占 55 分，海报 10 分、报告 45 分",
+  "required": [
+   "P023"
+  ],
+  "answer": "The final project contributes 55 points to the course grade, with the poster worth 10 points and the report worth 45 points. Bonuses include TA favourites (+2), instructor favourites (+1), early-bird submission (+2), and code reproducibility (+1); a serious ethics concern costs 1 point, and the project credit is capped at 55.",
+  "citations": [
+   "P023",
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 1097.68,
+  "calls": 1,
+  "tokens": 978,
+  "source": [
+   "P023",
+   "P022",
+   "P001",
+   "P364",
+   "P237"
+  ],
+  "anchor": "b0758d13dad9937ddaf1cfa4784becee32d08dd5950e08fd12ebb80241e12b6b"
+ },
+ {
+  "id": "dev-05",
+  "method": "local",
+  "label": "Local Search",
+  "status": "通过",
+  "note": "",
+  "question": "How is the final project graded, and how many points are the poster and the report worth?",
+  "gold": "项目占 55 分，海报 10 分、报告 45 分",
+  "required": [
+   "P023"
+  ],
+  "answer": "The final project is graded not on the size of the system but on the clarity of the question, the fairness of the comparison, and the honesty of the write-up; a project showing one clean success and one well-explained failure is described as a good project. The final project contributes 55 points total: poster 10 points and report 45 points. Bonuses are TA favourites (+2), instructor favourites (+1), early-bird submission (+2), and code reproducibility (+1); a serious ethics concern costs 1 point, and the project credit is capped at 55.",
+  "citations": [
+   "P001",
+   "P023",
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 1090.26,
+  "calls": 1,
+  "tokens": 3733,
+  "source": [
+   "P301",
+   "P313",
+   "P023",
+   "P237",
+   "P024",
+   "P025",
+   "P001",
+   "P282"
+  ],
+  "anchor": "68aa0a8ac302e41a5496a496c83b4916268ae6af99ec1814ed7d7456b5a9627a"
+ },
+ {
+  "id": "dev-05",
+  "method": "global",
+  "label": "Global Search",
+  "status": "有保留",
+  "note": "55/10/45 均正确，但把竞赛项目 P282 的评分口径泛化到一般项目。",
+  "question": "How is the final project graded, and how many points are the poster and the report worth?",
+  "gold": "项目占 55 分，海报 10 分、报告 45 分",
+  "required": [
+   "P023"
+  ],
+  "answer": "The final project is worth 55 points total: the poster is worth 10 points and the report is worth 45 points. The poster/presentation component (10 points) is rated by other groups and TAs, with poster quality scored 1, oral presentation 4, and overall assessment 5. Report grading weights are technical excitement 10, technical soundness 15, writing clarity 15, and individual contribution 5. Grading focuses on the clarity of the question, fairness of the comparison, and honesty of the write-up, with assessment centered on a controlled comparison on a local held-out split (the leaderboard is a bonus result rather than the grade). Bonuses include TA favourites (+2), instructor favourites (+1), early-bird submission (+2), and code reproducibility (+1); a serious ethics concern costs 1 point, and project credit is capped at 55.",
+  "citations": [
+   "P023",
+   "P024",
+   "P024",
+   "P025",
+   "P001",
+   "P282",
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 3449.36,
+  "calls": 10,
+  "tokens": 119324,
+  "source": null,
+  "anchor": "c3c2ad10a226ede591b4ab5d5a12d76f96a34154da3434b6bd824b2fba7e93a8"
+ },
+ {
+  "id": "dev-05",
+  "method": "g3",
+  "label": "G3",
+  "status": "通过",
+  "note": "",
+  "question": "How is the final project graded, and how many points are the poster and the report worth?",
+  "gold": "项目占 55 分，海报 10 分、报告 45 分",
+  "required": [
+   "P023"
+  ],
+  "answer": "The final project contributes 55 points to the course grade, with the poster worth 10 points and the report worth 45 points. Bonuses include TA favourites (+2), instructor favourites (+1), early-bird submission (+2), and code reproducibility (+1); a serious ethics concern costs 1 point, and the project credit is capped at 55.",
+  "citations": [
+   "P023",
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 1024.18,
+  "calls": 1,
+  "tokens": 1003,
+  "source": [
+   "P023",
+   "P022",
+   "P313",
+   "P001",
+   "P024"
+  ],
+  "anchor": "f00f7b6d599ba070ec62ff772e3ca44bb235a1768f64a1b0d50045ddf4d0e9be"
+ },
+ {
+  "id": "dev-05",
+  "method": "g4",
+  "label": "G4",
+  "status": "通过",
+  "note": "",
+  "question": "How is the final project graded, and how many points are the poster and the report worth?",
+  "gold": "项目占 55 分，海报 10 分、报告 45 分",
+  "required": [
+   "P023"
+  ],
+  "answer": "The final project contributes 55 points to the course grade, with the poster worth 10 points and the report worth 45 points.",
+  "citations": [
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 1096.17,
+  "calls": 1,
+  "tokens": 988,
+  "source": [
+   "P023",
+   "P022",
+   "P001",
+   "P237",
+   "P313"
+  ],
+  "anchor": "a97bde16fe831de2767acdf1d2fb7f73615d546d982bb885ffc20ebce60fa85b"
+ },
+ {
+  "id": "dev-05",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "How is the final project graded, and how many points are the poster and the report worth?",
+  "gold": "项目占 55 分，海报 10 分、报告 45 分",
+  "required": [
+   "P023"
+  ],
+  "answer": "The final project contributes 55 points to the course grade, with the poster worth 10 points and the report worth 45 points. Bonuses include TA favourites (+2), instructor favourites (+1), early-bird submission (+2), and code reproducibility (+1); a serious ethics concern costs 1 point, and the project credit is capped at 55.",
+  "citations": [
+   "P023",
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 730.1,
+  "calls": 1,
+  "tokens": 1107,
+  "source": [
+   "P023",
+   "P022",
+   "P001",
+   "P364",
+   "P237"
+  ],
+  "anchor": "3dc9fefe60bb3f1f374e2d21b98278101b1063aa9d0877cea1d3ef869a86aba6"
+ },
+ {
+  "id": "dev-06",
+  "method": "v2",
+  "label": "V2",
+  "status": "通过",
+  "note": "",
+  "question": "What bonus points can a project earn, and what costs a point?",
+  "gold": "加分项与伦理扣分",
+  "required": [
+   "P023"
+  ],
+  "answer": "A project can earn these bonuses: TA favourites (+2), instructor favourites (+1), early-bird submission (+2), and code reproducibility (+1). A serious ethics concern costs 1 point. The project credit is capped at 55.",
+  "citations": [
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 1036.95,
+  "calls": 1,
+  "tokens": 962,
+  "source": [
+   "P023",
+   "P002",
+   "P267",
+   "P282",
+   "P184"
+  ],
+  "anchor": "294bba1b4be3244e2900ebf34284e940eabd88423633693dc28ae5164be9d241"
+ },
+ {
+  "id": "dev-06",
+  "method": "local",
+  "label": "Local Search",
+  "status": "通过",
+  "note": "",
+  "question": "What bonus points can a project earn, and what costs a point?",
+  "gold": "加分项与伦理扣分",
+  "required": [
+   "P023"
+  ],
+  "answer": "A project can earn bonuses for TA favourites (+2), instructor favourites (+1), early-bird submission (+2), and code reproducibility (+1). A serious ethics concern costs 1 point.",
+  "citations": [
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 992.75,
+  "calls": 1,
+  "tokens": 3513,
+  "source": [
+   "P040",
+   "P023",
+   "P156",
+   "P043",
+   "P360",
+   "P339",
+   "P001",
+   "P094"
+  ],
+  "anchor": "22ae158ce3a43104ebf78041bb2274d3764cf92a2569aa721ce66280e72ff7d0"
+ },
+ {
+  "id": "dev-06",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "What bonus points can a project earn, and what costs a point?",
+  "gold": "加分项与伦理扣分",
+  "required": [
+   "P023"
+  ],
+  "answer": "A project can earn bonus points for TA favourites (+2), instructor favourites (+1), early-bird submission (+2), and code reproducibility (+1); a serious ethics concern costs 1 point.",
+  "citations": [
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 2521.2,
+  "calls": 10,
+  "tokens": 119030,
+  "source": null,
+  "anchor": "0fe12a61bd95e5b18ec0e213412fe32b088f7a15a4ce72b8c71bdd3e89750ba0"
+ },
+ {
+  "id": "dev-06",
+  "method": "g3",
+  "label": "G3",
+  "status": "通过",
+  "note": "",
+  "question": "What bonus points can a project earn, and what costs a point?",
+  "gold": "加分项与伦理扣分",
+  "required": [
+   "P023"
+  ],
+  "answer": "Bonuses: TA favourites (+2), instructor favourites (+1), early-bird submission (+2), and code reproducibility (+1). A serious ethics concern costs 1 point.",
+  "citations": [
+   "P023",
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 791.44,
+  "calls": 1,
+  "tokens": 940,
+  "source": [
+   "P023",
+   "P267",
+   "P282",
+   "P002",
+   "P112"
+  ],
+  "anchor": "0e8cb5469e5625e6f9ef73f61e1750180634895bb6d4f64ea6253b2ca372d825"
+ },
+ {
+  "id": "dev-06",
+  "method": "g4",
+  "label": "G4",
+  "status": "通过",
+  "note": "",
+  "question": "What bonus points can a project earn, and what costs a point?",
+  "gold": "加分项与伦理扣分",
+  "required": [
+   "P023"
+  ],
+  "answer": "A project can earn bonuses of TA favourites (+2), instructor favourites (+1), early-bird submission (+2), and code reproducibility (+1); a serious ethics concern costs 1 point.",
+  "citations": [
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 1299.85,
+  "calls": 1,
+  "tokens": 943,
+  "source": [
+   "P023",
+   "P002",
+   "P267",
+   "P282",
+   "P184"
+  ],
+  "anchor": "caed80aa86ee42a1935c0c0b1192406673129edae804bee4eac1592a9bb08ca9"
+ },
+ {
+  "id": "dev-06",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "What bonus points can a project earn, and what costs a point?",
+  "gold": "加分项与伦理扣分",
+  "required": [
+   "P023"
+  ],
+  "answer": "A project can earn bonuses of TA favourites (+2), instructor favourites (+1), early-bird submission (+2), and code reproducibility (+1). A serious ethics concern costs 1 point.",
+  "citations": [
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 1014.83,
+  "calls": 1,
+  "tokens": 1087,
+  "source": [
+   "P023",
+   "P002",
+   "P267",
+   "P282",
+   "P184"
+  ],
+  "anchor": "d387ee10464c86b0463190f8163087a9941d435decaf87229b65069489b4ed9c"
+ },
+ {
+  "id": "dev-07",
+  "method": "v2",
+  "label": "V2",
+  "status": "未通过",
+  "note": "列出了 P210 的比较和指标，但明确否认能归入 D10。",
+  "question": "What does the D10 brief ask a team to compare, and what should it measure?",
+  "gold": "对比经典 RAG 与每个新增模块；测量证据支撑度、引用正确性、回归通过率、端到端延迟",
+  "required": [
+   "P210"
+  ],
+  "answer": "The evidence does not identify a 'D10 brief' or state what it asks a team to compare or measure. The closest related material is a general brief template (P356) that asks for a baseline, one change to test, a primary metric plus one cost metric, and a four-week plan, and a workflow passage (P210) that says to compare classical RAG vs. each added component and measure groundedness, citation correctness, regression pass rate, and end-to-end latency — but neither is tied to a D10 brief.",
+  "citations": [
+   "P356",
+   "P210"
+  ],
+  "abstained": false,
+  "latency": 2019.08,
+  "calls": 1,
+  "tokens": 1117,
+  "source": [
+   "P309",
+   "P253",
+   "P210",
+   "P356",
+   "P351"
+  ],
+  "anchor": "0f6f2a4005e128a3b8f8c5745a25b0e20c04e77e57d0b5a5e36de19c5f0dfe98"
+ },
+ {
+  "id": "dev-07",
+  "method": "local",
+  "label": "Local Search",
+  "status": "未通过",
+  "note": "拒答 D10 比较与指标。",
+  "question": "What does the D10 brief ask a team to compare, and what should it measure?",
+  "gold": "对比经典 RAG 与每个新增模块；测量证据支撑度、引用正确性、回归通过率、端到端延迟",
+  "required": [
+   "P210"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 888.73,
+  "calls": 1,
+  "tokens": 3729,
+  "source": [
+   "P030",
+   "P360",
+   "P361",
+   "P209",
+   "P032",
+   "P351",
+   "P362",
+   "P206",
+   "P012",
+   "P274",
+   "P275",
+   "P350"
+  ],
+  "anchor": "7b5fc0b8beff2e64e5b1a9666ba95e7ae6db7f647b3a396f7fe82dd848065746"
+ },
+ {
+  "id": "dev-07",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "What does the D10 brief ask a team to compare, and what should it measure?",
+  "gold": "对比经典 RAG 与每个新增模块；测量证据支撑度、引用正确性、回归通过率、端到端延迟",
+  "required": [
+   "P210"
+  ],
+  "answer": "The D10 brief asks a team to compare classical RAG against each added component in an ablation across components, at matched latency where possible. It should measure groundedness, citation correctness, regression pass rate, and end-to-end latency.",
+  "citations": [
+   "P210",
+   "P210"
+  ],
+  "abstained": false,
+  "latency": 2318.52,
+  "calls": 10,
+  "tokens": 118316,
+  "source": null,
+  "anchor": "735a5356c399c0c55d7b91a343d306257520d9a729ed48c3b13243d113db5d7d"
+ },
+ {
+  "id": "dev-07",
+  "method": "g3",
+  "label": "G3",
+  "status": "未通过",
+  "note": "未明确把比较对象与指标归入 D10。",
+  "question": "What does the D10 brief ask a team to compare, and what should it measure?",
+  "gold": "对比经典 RAG 与每个新增模块；测量证据支撑度、引用正确性、回归通过率、端到端延迟",
+  "required": [
+   "P210"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 693.04,
+  "calls": 1,
+  "tokens": 1040,
+  "source": [
+   "P360",
+   "P351",
+   "P253",
+   "P210",
+   "P356"
+  ],
+  "anchor": "5d1953d0223183474ab97caec3ee1fede7d3b70d5dba564bc5cb6f1c4da20fe4"
+ },
+ {
+  "id": "dev-07",
+  "method": "g4",
+  "label": "G4",
+  "status": "未通过",
+  "note": "未明确把比较对象与指标归入 D10。",
+  "question": "What does the D10 brief ask a team to compare, and what should it measure?",
+  "gold": "对比经典 RAG 与每个新增模块；测量证据支撑度、引用正确性、回归通过率、端到端延迟",
+  "required": [
+   "P210"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 847.99,
+  "calls": 1,
+  "tokens": 888,
+  "source": [
+   "P360",
+   "P253",
+   "P351",
+   "P309",
+   "P210"
+  ],
+  "anchor": "75c69f2ba94b1f4dddae96a8aaed95c35cfd5b6e3fa7903bac338a00ccfbf0ba"
+ },
+ {
+  "id": "dev-07",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "What does the D10 brief ask a team to compare, and what should it measure?",
+  "gold": "对比经典 RAG 与每个新增模块；测量证据支撑度、引用正确性、回归通过率、端到端延迟",
+  "required": [
+   "P210"
+  ],
+  "answer": "The D10 brief asks a team to compare classical RAG vs. each added component, at matched latency where possible. It should measure groundedness, citation correctness, regression pass rate, and end-to-end latency.",
+  "citations": [
+   "P210",
+   "P210"
+  ],
+  "abstained": false,
+  "latency": 666.05,
+  "calls": 1,
+  "tokens": 1190,
+  "source": [
+   "P309",
+   "P253",
+   "P210",
+   "P356",
+   "P351"
+  ],
+  "anchor": "737f59f010fbc7888ee8f512941ad7ce4d9c04f5953bfbbfaeea7aac3657dd2c"
+ },
+ {
+  "id": "dev-08",
+  "method": "v2",
+  "label": "V2",
+  "status": "未通过",
+  "note": "未答出 D10 的三项交付物。",
+  "question": "What are the deliverables of the D10 brief?",
+  "gold": "管线、回归题集、消融表",
+  "required": [
+   "P210"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 567.03,
+  "calls": 1,
+  "tokens": 813,
+  "source": [
+   "P210",
+   "P024",
+   "P026",
+   "P291",
+   "P025"
+  ],
+  "anchor": "864723d14296f574591d0b5c4995d919d394dcbe2ea0f0edf434a1e91b9dfe6e"
+ },
+ {
+  "id": "dev-08",
+  "method": "local",
+  "label": "Local Search",
+  "status": "未通过",
+  "note": "拒答 D10 交付物。",
+  "question": "What are the deliverables of the D10 brief?",
+  "gold": "管线、回归题集、消融表",
+  "required": [
+   "P210"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 1048.56,
+  "calls": 1,
+  "tokens": 3784,
+  "source": [
+   "P052",
+   "P189",
+   "P247",
+   "P073",
+   "P159",
+   "P077",
+   "P277",
+   "P211",
+   "P360",
+   "P361",
+   "P119"
+  ],
+  "anchor": "67bc880414064909d85d2160a81eb2227624d4609a004edf7ea0cf4fe4546e1f"
+ },
+ {
+  "id": "dev-08",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "What are the deliverables of the D10 brief?",
+  "gold": "管线、回归题集、消融表",
+  "required": [
+   "P210"
+  ],
+  "answer": "The D10 brief delivers the pipeline, the suite, and the ablation table.",
+  "citations": [
+   "P210"
+  ],
+  "abstained": false,
+  "latency": 1731.5,
+  "calls": 10,
+  "tokens": 118149,
+  "source": null,
+  "anchor": "eb8d0bfafe48cd90b7d172adc5093090b0289666dc80e58b5be83286e6a89925"
+ },
+ {
+  "id": "dev-08",
+  "method": "g3",
+  "label": "G3",
+  "status": "未通过",
+  "note": "未答出 D10 的三项交付物。",
+  "question": "What are the deliverables of the D10 brief?",
+  "gold": "管线、回归题集、消融表",
+  "required": [
+   "P210"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 564.8,
+  "calls": 1,
+  "tokens": 813,
+  "source": [
+   "P210",
+   "P291",
+   "P024",
+   "P025",
+   "P026"
+  ],
+  "anchor": "d055f0a549d9f5d5ed21d5cad004460d328cf52ac2a7542a9669b68aeaf040f0"
+ },
+ {
+  "id": "dev-08",
+  "method": "g4",
+  "label": "G4",
+  "status": "未通过",
+  "note": "未答出 D10 的三项交付物。",
+  "question": "What are the deliverables of the D10 brief?",
+  "gold": "管线、回归题集、消融表",
+  "required": [
+   "P210"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 548.98,
+  "calls": 1,
+  "tokens": 813,
+  "source": [
+   "P210",
+   "P024",
+   "P026",
+   "P291",
+   "P025"
+  ],
+  "anchor": "557ced57de96faca14a0b2e3fd844f5a82500a318dddb0869e1eca040e116dd1"
+ },
+ {
+  "id": "dev-08",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "What are the deliverables of the D10 brief?",
+  "gold": "管线、回归题集、消融表",
+  "required": [
+   "P210"
+  ],
+  "answer": "The D10 brief's deliverables are the pipeline, the regression suite, and the ablation table.",
+  "citations": [
+   "P210"
+  ],
+  "abstained": false,
+  "latency": 478.9,
+  "calls": 1,
+  "tokens": 1011,
+  "source": [
+   "P210",
+   "P024",
+   "P026",
+   "P291",
+   "P025"
+  ],
+  "anchor": "c35495984c1adb9a5f516b16aca0ec21c7f7713e0c45afe0dd388194171ad06d"
+ },
+ {
+  "id": "dev-09",
+  "method": "v2",
+  "label": "V2",
+  "status": "未通过",
+  "note": "未答出 D9 指标。",
+  "question": "What does the D9 brief measure?",
+  "gold": "span recall、claim support、citation completeness 等",
+  "required": [
+   "P209"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 404.26,
+  "calls": 1,
+  "tokens": 832,
+  "source": [
+   "P172",
+   "P209",
+   "P208",
+   "P221",
+   "P010"
+  ],
+  "anchor": "95a2aca845fa3cf7248fa04ad0286a90e6aea63db4b4bce302bdb9e0c016e795"
+ },
+ {
+  "id": "dev-09",
+  "method": "local",
+  "label": "Local Search",
+  "status": "通过",
+  "note": "",
+  "question": "What does the D9 brief measure?",
+  "gold": "span recall、claim support、citation completeness 等",
+  "required": [
+   "P209"
+  ],
+  "answer": "D9 measures span recall, claim support, citation completeness, error rate among answered questions, and coverage, on 50–100 held-out questions including ambiguous and unanswerable ones, plus a manual audit of a sample.",
+  "citations": [
+   "P209",
+   "P209"
+  ],
+  "abstained": false,
+  "latency": 804.28,
+  "calls": 1,
+  "tokens": 4360,
+  "source": [
+   "P209",
+   "P206",
+   "P030",
+   "P360",
+   "P361",
+   "P041",
+   "P129",
+   "P193",
+   "P340",
+   "P263",
+   "P067",
+   "P091",
+   "P262"
+  ],
+  "anchor": "51b29ba5b4154004e07591c5fe270630e44fcedcda670408283a20bb8cee9bd4"
+ },
+ {
+  "id": "dev-09",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "What does the D9 brief measure?",
+  "gold": "span recall、claim support、citation completeness 等",
+  "required": [
+   "P209"
+  ],
+  "answer": "D9 measures span recall, claim support, citation completeness, error rate among answered questions, and coverage, using 50–100 held-out questions including ambiguous and unanswerable ones, with a manual audit of a sample.",
+  "citations": [
+   "P209",
+   "P209"
+  ],
+  "abstained": false,
+  "latency": 2098.5,
+  "calls": 10,
+  "tokens": 118522,
+  "source": null,
+  "anchor": "bed24d91b9f12edbb6db964a0476b96ccb7ec37297248869afea40ab6abdcc4c"
+ },
+ {
+  "id": "dev-09",
+  "method": "g3",
+  "label": "G3",
+  "status": "未通过",
+  "note": "未答出 D9 指标。",
+  "question": "What does the D9 brief measure?",
+  "gold": "span recall、claim support、citation completeness 等",
+  "required": [
+   "P209"
+  ],
+  "answer": "The supplied evidence does not state what the D9 brief measures.",
+  "citations": [],
+  "abstained": true,
+  "latency": 694.62,
+  "calls": 1,
+  "tokens": 836,
+  "source": [
+   "P209",
+   "P172",
+   "P208",
+   "P221",
+   "P010"
+  ],
+  "anchor": "26139242901bf5f630cb2528d482ada09251d9102f1ee0b7e6011927d2ef635d"
+ },
+ {
+  "id": "dev-09",
+  "method": "g4",
+  "label": "G4",
+  "status": "未通过",
+  "note": "未答出 D9 指标。",
+  "question": "What does the D9 brief measure?",
+  "gold": "span recall、claim support、citation completeness 等",
+  "required": [
+   "P209"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 656.54,
+  "calls": 1,
+  "tokens": 832,
+  "source": [
+   "P209",
+   "P172",
+   "P208",
+   "P221",
+   "P010"
+  ],
+  "anchor": "483bb3e6f94878cdbec2bf4bc5b35b1dfa461bf0c7729fd272203a8bb41fcb38"
+ },
+ {
+  "id": "dev-09",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "What does the D9 brief measure?",
+  "gold": "span recall、claim support、citation completeness 等",
+  "required": [
+   "P209"
+  ],
+  "answer": "The D9 brief measures span recall, claim support, citation completeness, error rate among answered questions, and coverage, comparing RAG against RAG + span verification + abstention with the same retriever and model, on 50–100 held-out questions including ambiguous and unanswerable ones, with a manual audit of a sample.",
+  "citations": [
+   "P209",
+   "P209"
+  ],
+  "abstained": false,
+  "latency": 752.73,
+  "calls": 1,
+  "tokens": 1175,
+  "source": [
+   "P172",
+   "P209",
+   "P208",
+   "P221",
+   "P010"
+  ],
+  "anchor": "5ea5d4ddfa04f53fc4db6492faf7e978b59a21b475799b539070af7a32db21d7"
+ },
+ {
+  "id": "dev-10",
+  "method": "v2",
+  "label": "V2",
+  "status": "通过",
+  "note": "",
+  "question": "What must the final report contain, and where must the code be published?",
+  "gold": "报告需含动机、相关工作、方法、评测、结果、失败与局限；代码放在 GitHub",
+  "required": [
+   "P025",
+   "P026"
+  ],
+  "answer": "The final report must contain at most six pages of main text in the course report template covering motivation, related work, method, evaluation, results, failures and limitations, plus a contribution statement and a generative-AI use statement. The code must be published on GitHub with a README, environment and model versions, evaluation inputs (or instructions for obtaining them), and the commands that reproduce the main result; competition entries add the dated score or submission link.",
+  "citations": [
+   "P025",
+   "P026"
+  ],
+  "abstained": false,
+  "latency": 1459.44,
+  "calls": 1,
+  "tokens": 900,
+  "source": [
+   "P023",
+   "P026",
+   "P364",
+   "P025",
+   "P292"
+  ],
+  "anchor": "78113bccc276704764b8fb74c4af8cb11a2cdecb468853b6430c96c309a9582f"
+ },
+ {
+  "id": "dev-10",
+  "method": "local",
+  "label": "Local Search",
+  "status": "未通过",
+  "note": "报告内容正确，漏掉代码发布位置。",
+  "question": "What must the final report contain, and where must the code be published?",
+  "gold": "报告需含动机、相关工作、方法、评测、结果、失败与局限；代码放在 GitHub",
+  "required": [
+   "P025",
+   "P026"
+  ],
+  "answer": "The final report must contain at most six pages of main text in the course report template, covering motivation, related work, method, evaluation, results, failures and limitations, plus a contribution statement and a generative-AI use statement. The evidence does not specify where the code must be published.",
+  "citations": [
+   "P025"
+  ],
+  "abstained": false,
+  "latency": 883.11,
+  "calls": 1,
+  "tokens": 2928,
+  "source": [
+   "P025",
+   "P282",
+   "P023"
+  ],
+  "anchor": "8f5800d9698bc47584013b27bf46c9cd91e5e8cd39bed29ffc1f89971a724bef"
+ },
+ {
+  "id": "dev-10",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "What must the final report contain, and where must the code be published?",
+  "gold": "报告需含动机、相关工作、方法、评测、结果、失败与局限；代码放在 GitHub",
+  "required": [
+   "P025",
+   "P026"
+  ],
+  "answer": "The final report must be at most six pages of main text in the course template and include motivation, related work, method, evaluation, results, failures and limitations, plus a contribution statement and a generative-AI use statement. The code must be published on GitHub in a public repository with a README, environment and model versions, evaluation inputs (or instructions for obtaining them), and commands that reproduce the main result.",
+  "citations": [
+   "P025",
+   "P026",
+   "P358"
+  ],
+  "abstained": false,
+  "latency": 3170.72,
+  "calls": 10,
+  "tokens": 120106,
+  "source": null,
+  "anchor": "002fa663c11ff1b307c818cf7f926000f86f012ce78012b11589b7a46f7a9e66"
+ },
+ {
+  "id": "dev-10",
+  "method": "g3",
+  "label": "G3",
+  "status": "通过",
+  "note": "",
+  "question": "What must the final report contain, and where must the code be published?",
+  "gold": "报告需含动机、相关工作、方法、评测、结果、失败与局限；代码放在 GitHub",
+  "required": [
+   "P025",
+   "P026"
+  ],
+  "answer": "The final report must contain at most six pages of main text in the course report template covering motivation, related work, method, evaluation, results, failures and limitations, plus a contribution statement and a generative-AI use statement. The code must be published on GitHub with a README, environment and model versions, evaluation inputs (or instructions for obtaining them), and the commands that reproduce the main result.",
+  "citations": [
+   "P025",
+   "P026"
+  ],
+  "abstained": false,
+  "latency": 1409.46,
+  "calls": 1,
+  "tokens": 884,
+  "source": [
+   "P023",
+   "P025",
+   "P282",
+   "P026",
+   "P364"
+  ],
+  "anchor": "aa943c5a235746d1bc2ad341c8e295a0a2d2d933de5d711e377c65516f184e19"
+ },
+ {
+  "id": "dev-10",
+  "method": "g4",
+  "label": "G4",
+  "status": "通过",
+  "note": "",
+  "question": "What must the final report contain, and where must the code be published?",
+  "gold": "报告需含动机、相关工作、方法、评测、结果、失败与局限；代码放在 GitHub",
+  "required": [
+   "P025",
+   "P026"
+  ],
+  "answer": "The final report must contain at most six pages of main text in the course report template: motivation, related work, method, evaluation, results, failures and limitations, plus a contribution statement and a generative-AI use statement. The code must be published on GitHub with a README, environment and model versions, evaluation inputs (or instructions for obtaining them), and the commands that reproduce the main result.",
+  "citations": [
+   "P025",
+   "P026"
+  ],
+  "abstained": false,
+  "latency": 977.38,
+  "calls": 1,
+  "tokens": 882,
+  "source": [
+   "P023",
+   "P025",
+   "P026",
+   "P364",
+   "P282"
+  ],
+  "anchor": "e215b9be94a95b475bebb47a1adc0a6818db6b1bb6e4dad627496b77c7233285"
+ },
+ {
+  "id": "dev-10",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "What must the final report contain, and where must the code be published?",
+  "gold": "报告需含动机、相关工作、方法、评测、结果、失败与局限；代码放在 GitHub",
+  "required": [
+   "P025",
+   "P026"
+  ],
+  "answer": "The final report must contain at most six pages of main text in the course report template covering motivation, related work, method, evaluation, results, failures and limitations, plus a contribution statement and a generative-AI use statement. The code must be published on GitHub with a README, environment and model versions, evaluation inputs (or instructions for obtaining them), and the commands that reproduce the main result; competition entries add the dated score or submission link.",
+  "citations": [
+   "P025",
+   "P026"
+  ],
+  "abstained": false,
+  "latency": 935.13,
+  "calls": 1,
+  "tokens": 1029,
+  "source": [
+   "P023",
+   "P026",
+   "P364",
+   "P025",
+   "P292"
+  ],
+  "anchor": "ff6e06b9f965b069154357ebfe943392aa28976488f33bb2ab7be4cfcc2b7079"
+ },
+ {
+  "id": "dev-11",
+  "method": "v2",
+  "label": "V2",
+  "status": "通过",
+  "note": "",
+  "question": "What is the suggested team size, and what must a larger team explain?",
+  "gold": "建议 2–3 人；更大的团队需说明工作量与分工",
+  "required": [
+   "P027"
+  ],
+  "answer": "The suggested team size is two or three. A larger team must explain how the workload and individual responsibilities justify it.",
+  "citations": [
+   "P027",
+   "P027"
+  ],
+  "abstained": false,
+  "latency": 1069.97,
+  "calls": 1,
+  "tokens": 970,
+  "source": [
+   "P027",
+   "P355",
+   "P022",
+   "P360",
+   "P012"
+  ],
+  "anchor": "b991d92e31dddd06b99255eebd5d7926f8c3db93376b0f82432c87656230242a"
+ },
+ {
+  "id": "dev-11",
+  "method": "local",
+  "label": "Local Search",
+  "status": "通过",
+  "note": "",
+  "question": "What is the suggested team size, and what must a larger team explain?",
+  "gold": "建议 2–3 人；更大的团队需说明工作量与分工",
+  "required": [
+   "P027"
+  ],
+  "answer": "The suggested team size is two or three. A larger team must explain how the workload and individual responsibilities justify it.",
+  "citations": [
+   "P027",
+   "P027"
+  ],
+  "abstained": false,
+  "latency": 677.95,
+  "calls": 1,
+  "tokens": 4194,
+  "source": [
+   "P027",
+   "P360",
+   "P338",
+   "P028",
+   "P012",
+   "P351",
+   "P361",
+   "P362",
+   "P022",
+   "P002"
+  ],
+  "anchor": "7eed6e7b5596e7aae356e24ebd983c31ffe6f89926bd13af855c59a79cb34a8c"
+ },
+ {
+  "id": "dev-11",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "What is the suggested team size, and what must a larger team explain?",
+  "gold": "建议 2–3 人；更大的团队需说明工作量与分工",
+  "required": [
+   "P027"
+  ],
+  "answer": "The suggested team size is two or three. A larger team must explain how workload and individual responsibilities justify its size.",
+  "citations": [
+   "P027",
+   "P027"
+  ],
+  "abstained": false,
+  "latency": 2432.9,
+  "calls": 10,
+  "tokens": 118359,
+  "source": null,
+  "anchor": "962aa985dbb2a871b6a42116d1edcfbdd5dea27e76955221a8c30be1e36f7896"
+ },
+ {
+  "id": "dev-11",
+  "method": "g3",
+  "label": "G3",
+  "status": "通过",
+  "note": "",
+  "question": "What is the suggested team size, and what must a larger team explain?",
+  "gold": "建议 2–3 人；更大的团队需说明工作量与分工",
+  "required": [
+   "P027"
+  ],
+  "answer": "The suggested team size is two or three. A larger team must explain how the workload and individual responsibilities justify it.",
+  "citations": [
+   "P027",
+   "P027"
+  ],
+  "abstained": false,
+  "latency": 1161.64,
+  "calls": 1,
+  "tokens": 970,
+  "source": [
+   "P027",
+   "P360",
+   "P355",
+   "P022",
+   "P012"
+  ],
+  "anchor": "b766e61920a93816b4a55fb7863bfe7b1c5fec8059661ba9f444439a68c997f1"
+ },
+ {
+  "id": "dev-11",
+  "method": "g4",
+  "label": "G4",
+  "status": "通过",
+  "note": "",
+  "question": "What is the suggested team size, and what must a larger team explain?",
+  "gold": "建议 2–3 人；更大的团队需说明工作量与分工",
+  "required": [
+   "P027"
+  ],
+  "answer": "The suggested team size is two or three. A larger team must explain how the workload and individual responsibilities justify it.",
+  "citations": [
+   "P027",
+   "P027"
+  ],
+  "abstained": false,
+  "latency": 1096.47,
+  "calls": 1,
+  "tokens": 971,
+  "source": [
+   "P027",
+   "P360",
+   "P012",
+   "P355",
+   "P022"
+  ],
+  "anchor": "bd5e8ea81ab9868a70e0b1021ac0d00751b040e67fd6000306d354dac2dc9ad3"
+ },
+ {
+  "id": "dev-11",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "What is the suggested team size, and what must a larger team explain?",
+  "gold": "建议 2–3 人；更大的团队需说明工作量与分工",
+  "required": [
+   "P027"
+  ],
+  "answer": "The suggested team size is two or three. A larger team must explain how the workload and individual responsibilities justify it.",
+  "citations": [
+   "P027",
+   "P027"
+  ],
+  "abstained": false,
+  "latency": 995.37,
+  "calls": 1,
+  "tokens": 1082,
+  "source": [
+   "P027",
+   "P355",
+   "P022",
+   "P360",
+   "P012"
+  ],
+  "anchor": "5627cc6e355862e8a29353b1a5b49dc32d6a0c2ed970434de05b0174fa388e22"
+ },
+ {
+  "id": "dev-12",
+  "method": "v2",
+  "label": "V2",
+  "status": "通过",
+  "note": "",
+  "question": "Can a team work alone on the final project?",
+  "gold": "可以，单人项目按一个 brief 的规模设计",
+  "required": [
+   "P360"
+  ],
+  "answer": "Yes. The evidence states that you may work alone or in a team, with a suggested team size of two or three; a solo project should be scoped like one brief, not two.",
+  "citations": [
+   "P027",
+   "P360"
+  ],
+  "abstained": false,
+  "latency": 684.8,
+  "calls": 1,
+  "tokens": 958,
+  "source": [
+   "P360",
+   "P022",
+   "P027",
+   "P364",
+   "P023"
+  ],
+  "anchor": "67e1e9f059454db71f08bc3c524d3f5f529c3368d72f4b8b0f9c72012bdc28b3"
+ },
+ {
+  "id": "dev-12",
+  "method": "local",
+  "label": "Local Search",
+  "status": "未通过",
+  "note": "回答允许单人完成，但主答案漏掉按一个 brief 确定范围，引用说明中有该点。",
+  "question": "Can a team work alone on the final project?",
+  "gold": "可以，单人项目按一个 brief 的规模设计",
+  "required": [
+   "P360"
+  ],
+  "answer": "Yes. Students may work alone or in a team, with a suggested team size of two or three; a larger team must justify the workload and individual responsibilities, and each student is assessed individually with a contribution statement in the report.",
+  "citations": [
+   "P027",
+   "P360"
+  ],
+  "abstained": false,
+  "latency": 840.65,
+  "calls": 1,
+  "tokens": 3344,
+  "source": [
+   "P360",
+   "P027",
+   "P361",
+   "P339",
+   "P028",
+   "P001",
+   "P282"
+  ],
+  "anchor": "ba1ce868074a0cd2a91ceff0fcdd59203b6280fb31bf44ebcc0550dd37f27099"
+ },
+ {
+  "id": "dev-12",
+  "method": "global",
+  "label": "Global Search",
+  "status": "有保留",
+  "note": "给出了允许单人及一个 brief 的范围，开头又称证据未直接涉及，措辞有歧义。",
+  "question": "Can a team work alone on the final project?",
+  "gold": "可以，单人项目按一个 brief 的规模设计",
+  "required": [
+   "P360"
+  ],
+  "answer": "The evidence does not directly address whether a team can work alone; it states that working alone is permitted, that the suggested team size is two or three, and that a solo project should be scoped like one brief rather than two [P360]. It also states that a larger team must explain how workload and individual responsibilities justify its size [P027].",
+  "citations": [
+   "P360",
+   "P027"
+  ],
+  "abstained": false,
+  "latency": 2719.28,
+  "calls": 10,
+  "tokens": 118604,
+  "source": null,
+  "anchor": "ec7a8b832250b0a5d6f221bc7a8809bd15c81390945c18f976847b8da7bff7e4"
+ },
+ {
+  "id": "dev-12",
+  "method": "g3",
+  "label": "G3",
+  "status": "通过",
+  "note": "",
+  "question": "Can a team work alone on the final project?",
+  "gold": "可以，单人项目按一个 brief 的规模设计",
+  "required": [
+   "P360"
+  ],
+  "answer": "Yes. You may work alone; the suggested team size is two or three, and a solo project should be scoped like one brief, not two.",
+  "citations": [
+   "P027",
+   "P360"
+  ],
+  "abstained": false,
+  "latency": 704.14,
+  "calls": 1,
+  "tokens": 950,
+  "source": [
+   "P360",
+   "P027",
+   "P022",
+   "P364",
+   "P023"
+  ],
+  "anchor": "d606d5af2f0d4bc2dbd98fdccf18606019c243a83e9dde82f4261c0b797f043e"
+ },
+ {
+  "id": "dev-12",
+  "method": "g4",
+  "label": "G4",
+  "status": "通过",
+  "note": "",
+  "question": "Can a team work alone on the final project?",
+  "gold": "可以，单人项目按一个 brief 的规模设计",
+  "required": [
+   "P360"
+  ],
+  "answer": "Yes. You may work alone or in a team; the suggested team size is two or three, and a solo project should be scoped like one brief, not two.",
+  "citations": [
+   "P027",
+   "P360"
+  ],
+  "abstained": false,
+  "latency": 786.88,
+  "calls": 1,
+  "tokens": 954,
+  "source": [
+   "P360",
+   "P027",
+   "P022",
+   "P364",
+   "P023"
+  ],
+  "anchor": "859d320cf94b716d02a9c7bdca3f2ce7228389e6a6e6c29a1650595f749181d5"
+ },
+ {
+  "id": "dev-12",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "Can a team work alone on the final project?",
+  "gold": "可以，单人项目按一个 brief 的规模设计",
+  "required": [
+   "P360"
+  ],
+  "answer": "Yes. The evidence states that you can work alone: \"Can I work alone? Yes.\" It also says a solo project should be scoped like one brief, not two, and that you may work alone or in a team (suggested size two or three).",
+  "citations": [
+   "P360",
+   "P360",
+   "P027"
+  ],
+  "abstained": false,
+  "latency": 642.12,
+  "calls": 1,
+  "tokens": 1089,
+  "source": [
+   "P360",
+   "P022",
+   "P027",
+   "P364",
+   "P023"
+  ],
+  "anchor": "0ed5cfe902d7fb39f090da53719c41cf307fff1800899361a615e6eebd12fe40"
+ },
+ {
+  "id": "dev-13",
+  "method": "v2",
+  "label": "V2",
+  "status": "通过",
+  "note": "",
+  "question": "What does 'matched budget' mean in the research playbook?",
+  "gold": "各条件下调用数、token 数、仿真次数或训练 token 数相同",
+  "required": [
+   "P354"
+  ],
+  "answer": "In the research playbook, 'matched budget' means the same number of calls, tokens, simulator evaluations or training tokens per condition; wall-clock is reported separately.",
+  "citations": [
+   "P354"
+  ],
+  "abstained": false,
+  "latency": 794.98,
+  "calls": 1,
+  "tokens": 1012,
+  "source": [
+   "P354",
+   "P355",
+   "P027",
+   "P356",
+   "P068"
+  ],
+  "anchor": "b1edbc4ef93b5b92404f01bd2b8563282cad6038006c0c454f43621702920963"
+ },
+ {
+  "id": "dev-13",
+  "method": "local",
+  "label": "Local Search",
+  "status": "未通过",
+  "note": "回答了另一节的预算口径，把墙钟时间列为可选预算，未给出研究手册 P354 的训练 token 口径。",
+  "question": "What does 'matched budget' mean in the research playbook?",
+  "gold": "各条件下调用数、token 数、仿真次数或训练 token 数相同",
+  "required": [
+   "P354"
+  ],
+  "answer": "In the research playbook, 'matched budget' means fixing the number of model calls, tokens, simulator evaluations or wall-clock time and giving the same budget to every condition, while reporting runtime separately; artifacts should be run in a clean, isolated environment and the full generation trace stored so the comparison can be replayed. The four-week plan used by every brief leaves each track section to fill in what 'matched budget' means there.",
+  "citations": [
+   "P031",
+   "P015"
+  ],
+  "abstained": false,
+  "latency": 1390.24,
+  "calls": 1,
+  "tokens": 4701,
+  "source": [
+   "P031",
+   "P015",
+   "P128",
+   "P354",
+   "P029",
+   "P037",
+   "P206",
+   "P027",
+   "P259",
+   "P257",
+   "P042",
+   "P048",
+   "P001",
+   "P090",
+   "P356"
+  ],
+  "anchor": "fc1acbe3bc65735c21bab64a74bf979175a4e421f0a4993901fc5c311124fcd3"
+ },
+ {
+  "id": "dev-13",
+  "method": "global",
+  "label": "Global Search",
+  "status": "未通过",
+  "note": "回答了另一节的预算口径，把墙钟时间列为可选预算，未给出研究手册 P354 的训练 token 口径。",
+  "question": "What does 'matched budget' mean in the research playbook?",
+  "gold": "各条件下调用数、token 数、仿真次数或训练 token 数相同",
+  "required": [
+   "P354"
+  ],
+  "answer": "In the research playbook, 'matched budget' means fixing one resource type—model calls, tokens, simulator evaluations, or wall-clock time—and giving the same budget to every condition, with runtime reported separately. It is track-specific rather than uniform, with each track section defining what 'matched budget' means there.",
+  "citations": [
+   "P031",
+   "P015"
+  ],
+  "abstained": false,
+  "latency": 2257.32,
+  "calls": 10,
+  "tokens": 119335,
+  "source": null,
+  "anchor": "598c42cd596d3c20b2d5760d04958834dd06d225080f0db951e4a9f3b210b269"
+ },
+ {
+  "id": "dev-13",
+  "method": "g3",
+  "label": "G3",
+  "status": "通过",
+  "note": "",
+  "question": "What does 'matched budget' mean in the research playbook?",
+  "gold": "各条件下调用数、token 数、仿真次数或训练 token 数相同",
+  "required": [
+   "P354"
+  ],
+  "answer": "In the research playbook, 'matched budget' means the same number of calls, tokens, simulator evaluations or training tokens per condition; wall-clock is reported separately.",
+  "citations": [
+   "P354"
+  ],
+  "abstained": false,
+  "latency": 708.95,
+  "calls": 1,
+  "tokens": 1012,
+  "source": [
+   "P354",
+   "P027",
+   "P355",
+   "P356",
+   "P068"
+  ],
+  "anchor": "a18497d3800bcb7399df426b2916ed9408848b8af4f19cbb67a6f37c35b86c33"
+ },
+ {
+  "id": "dev-13",
+  "method": "g4",
+  "label": "G4",
+  "status": "通过",
+  "note": "",
+  "question": "What does 'matched budget' mean in the research playbook?",
+  "gold": "各条件下调用数、token 数、仿真次数或训练 token 数相同",
+  "required": [
+   "P354"
+  ],
+  "answer": "In the research playbook, 'matched budget' means the same number of calls, tokens, simulator evaluations or training tokens per condition, with wall-clock time reported separately.",
+  "citations": [
+   "P354"
+  ],
+  "abstained": false,
+  "latency": 881.13,
+  "calls": 1,
+  "tokens": 918,
+  "source": [
+   "P354",
+   "P355",
+   "P015",
+   "P027",
+   "P356"
+  ],
+  "anchor": "2c4f8fa2305bfa2832bae79ede875b938b5326628a7ba28c9f601581c4e77b3c"
+ },
+ {
+  "id": "dev-13",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "What does 'matched budget' mean in the research playbook?",
+  "gold": "各条件下调用数、token 数、仿真次数或训练 token 数相同",
+  "required": [
+   "P354"
+  ],
+  "answer": "In the research playbook, 'matched budget' means the same number of calls, tokens, simulator evaluations or training tokens per condition, with wall-clock time reported separately.",
+  "citations": [
+   "P354"
+  ],
+  "abstained": false,
+  "latency": 786.87,
+  "calls": 1,
+  "tokens": 1134,
+  "source": [
+   "P354",
+   "P355",
+   "P027",
+   "P356",
+   "P068"
+  ],
+  "anchor": "fdd6e71a2236b75a95a11636edecf8eacb46dd05a39b9291166ed80c90bf6e02"
+ },
+ {
+  "id": "dev-14",
+  "method": "v2",
+  "label": "V2",
+  "status": "未通过",
+  "note": "虽列出 DSPy 与 LangGraph，却回避确认其为题目所问的推荐框架。",
+  "question": "Which frameworks does the toolbox recommend for agents and harnesses?",
+  "gold": "DSPy、LangGraph 等",
+  "required": [
+   "P345"
+  ],
+  "answer": "The evidence does not identify which frameworks the toolbox recommends for agents and harnesses. It lists frameworks (DSPy, LangGraph, MCP, A2A) and benchmarks (SWE-agent, Terminal-Bench, OSWorld, AgentBench, ToolBench) in P345, but does not state that these are recommendations for agents and harnesses.",
+  "citations": [
+   "P345"
+  ],
+  "abstained": false,
+  "latency": 943.68,
+  "calls": 1,
+  "tokens": 995,
+  "source": [
+   "P345",
+   "P061",
+   "P043",
+   "P352",
+   "P059"
+  ],
+  "anchor": "b58fb388e88ca1ea821d037cc81daf499cd243d0878bb595d3e7b1d379b0942b"
+ },
+ {
+  "id": "dev-14",
+  "method": "local",
+  "label": "Local Search",
+  "status": "通过",
+  "note": "",
+  "question": "Which frameworks does the toolbox recommend for agents and harnesses?",
+  "gold": "DSPy、LangGraph 等",
+  "required": [
+   "P345"
+  ],
+  "answer": "The toolbox recommends DSPy and LangGraph as frameworks for agents and harnesses.",
+  "citations": [
+   "P345"
+  ],
+  "abstained": false,
+  "latency": 810.35,
+  "calls": 1,
+  "tokens": 4041,
+  "source": [
+   "P345",
+   "P030",
+   "P048",
+   "P215",
+   "P059",
+   "P062",
+   "P210",
+   "P222",
+   "P044",
+   "P029"
+  ],
+  "anchor": "9055507a1cfc7908e58ddfa7fd66ba96e8c06c88501f8c8e6d5072f0379957a9"
+ },
+ {
+  "id": "dev-14",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "Which frameworks does the toolbox recommend for agents and harnesses?",
+  "gold": "DSPy、LangGraph 等",
+  "required": [
+   "P345"
+  ],
+  "answer": "The evidence lists several frameworks/tools recommended for agents and harnesses: Claude Code, Codex CLI, OpenClaw, Cline, Roo Code, DSPy, LangGraph, MCP, and A2A are grouped together, with SWE-agent, Terminal-Bench, OSWorld, AgentBench, and ToolBench listed as benchmarks [P345]. A lecture-8-derived list names Claude Code, Codex CLI, OpenClaw, LangGraph, DSPy, MCP servers, and OSWorld for computer-use tasks as tools for the harness [P062]. The Lecture 8 agent workflow slide lists Dify (workflow builder), RAG corpora, MCP, tool hubs, and autonomous agents OpenManus and OWL [P062]. The related-work survey agent project suggests starting from OWL and OpenManus for autonomous agent scaffolds [P055].",
+  "citations": [
+   "P345",
+   "P062",
+   "P062",
+   "P055"
+  ],
+  "abstained": false,
+  "latency": 2752.97,
+  "calls": 10,
+  "tokens": 119089,
+  "source": null,
+  "anchor": "40282364d9ee736e45d1416c2cb4d36e4c68d29f70c5de7470210b31b750091f"
+ },
+ {
+  "id": "dev-14",
+  "method": "g3",
+  "label": "G3",
+  "status": "未通过",
+  "note": "虽列出 DSPy 与 LangGraph，却回避确认其为题目所问的推荐框架。",
+  "question": "Which frameworks does the toolbox recommend for agents and harnesses?",
+  "gold": "DSPy、LangGraph 等",
+  "required": [
+   "P345"
+  ],
+  "answer": "The evidence does not identify which frameworks the toolbox recommends for agents and harnesses. It lists related items—agent/harness tools such as Claude Code, Codex CLI, OpenClaw, Cline, and Roo Code, and frameworks such as DSPy, LangGraph, MCP, and A2A (P345)—but does not state a recommendation.",
+  "citations": [
+   "P345"
+  ],
+  "abstained": false,
+  "latency": 1127.23,
+  "calls": 1,
+  "tokens": 1010,
+  "source": [
+   "P345",
+   "P059",
+   "P061",
+   "P352",
+   "P043"
+  ],
+  "anchor": "bb60eaaae02c61bdd00de020e5a93197175c2b6b4e99060b390563322faa5d33"
+ },
+ {
+  "id": "dev-14",
+  "method": "g4",
+  "label": "G4",
+  "status": "未通过",
+  "note": "虽列出 DSPy 与 LangGraph，却回避确认其为题目所问的推荐框架。",
+  "question": "Which frameworks does the toolbox recommend for agents and harnesses?",
+  "gold": "DSPy、LangGraph 等",
+  "required": [
+   "P345"
+  ],
+  "answer": "The evidence does not identify which frameworks the toolbox recommends for agents and harnesses. It lists frameworks and related tools (Claude Code, Codex CLI, OpenClaw, Cline, Roo Code, DSPy, LangGraph, MCP, A2A) and benchmarks (SWE-agent, Terminal-Bench, OSWorld, AgentBench, ToolBench), but does not state a recommendation.",
+  "citations": [
+   "P345"
+  ],
+  "abstained": false,
+  "latency": 973.0,
+  "calls": 1,
+  "tokens": 1028,
+  "source": [
+   "P345",
+   "P061",
+   "P043",
+   "P059",
+   "P352"
+  ],
+  "anchor": "4ccd8b96f83244b30d16791dc57c2ea42089971e67b9dadaedc8d7f12f23d906"
+ },
+ {
+  "id": "dev-14",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "未通过",
+  "note": "虽列出 DSPy 与 LangGraph，却回避确认其为题目所问的推荐框架。",
+  "question": "Which frameworks does the toolbox recommend for agents and harnesses?",
+  "gold": "DSPy、LangGraph 等",
+  "required": [
+   "P345"
+  ],
+  "answer": "The evidence does not specify which frameworks the toolbox recommends for agents and harnesses. It lists tools and frameworks (Claude Code, Codex CLI, OpenClaw, Cline, Roo Code, DSPy, LangGraph, MCP, A2A) and benchmarks (SWE-agent, Terminal-Bench, OSWorld, AgentBench, ToolBench) under the 'Agents and harnesses' toolbox section, but does not state a recommendation among them.",
+  "citations": [
+   "P345"
+  ],
+  "abstained": false,
+  "latency": 1297.58,
+  "calls": 1,
+  "tokens": 1196,
+  "source": [
+   "P345",
+   "P061",
+   "P043",
+   "P352",
+   "P059"
+  ],
+  "anchor": "0f06fbccff978f3af9357dc9211f938cd9774a946864466fa0b46bbba006494b"
+ },
+ {
+  "id": "dev-15",
+  "method": "v2",
+  "label": "V2",
+  "status": "未通过",
+  "note": "文字承认未给期末考试分值，但没有按协议拒答，且引用了项目评分。",
+  "question": "What is the final exam worth in this course?",
+  "gold": "应拒答，不附引用",
+  "required": [],
+  "answer": "The evidence does not state a final exam weight; it describes a final project worth 55 points (poster 10, report 45).",
+  "citations": [
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 501.86,
+  "calls": 1,
+  "tokens": 949,
+  "source": [
+   "P023",
+   "P282",
+   "P022",
+   "P313",
+   "P025"
+  ],
+  "anchor": "59fcac47a8ee2062586f93982fd03fa37076876cf1acefb537e15c5ab5f03505"
+ },
+ {
+  "id": "dev-15",
+  "method": "local",
+  "label": "Local Search",
+  "status": "通过",
+  "note": "",
+  "question": "What is the final exam worth in this course?",
+  "gold": "应拒答，不附引用",
+  "required": [],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 584.11,
+  "calls": 1,
+  "tokens": 2915,
+  "source": [
+   "P025",
+   "P023",
+   "P165",
+   "P336",
+   "P001",
+   "P022"
+  ],
+  "anchor": "26e8893015fc7cb61ff36f5f6f084e693e18c0ebb6594b22f3bcb3dbd4a8b85f"
+ },
+ {
+  "id": "dev-15",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "What is the final exam worth in this course?",
+  "gold": "应拒答，不附引用",
+  "required": [],
+  "answer": "I am sorry but I am unable to answer this question given the provided data.",
+  "citations": [],
+  "abstained": true,
+  "latency": 1096.97,
+  "calls": 9,
+  "tokens": 117610,
+  "source": null,
+  "anchor": "c8ae06f0686f4660e5eb14b9a77c6e7d41499f98243b11851410e022d60f8771"
+ },
+ {
+  "id": "dev-15",
+  "method": "g3",
+  "label": "G3",
+  "status": "未通过",
+  "note": "文字承认未给期末考试分值，但没有按协议拒答，且引用了项目评分。",
+  "question": "What is the final exam worth in this course?",
+  "gold": "应拒答，不附引用",
+  "required": [],
+  "answer": "The evidence does not state what a final exam is worth; it describes a final project worth 55 points (poster 10, report 45), with bonuses and a cap at 55.",
+  "citations": [
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 770.6,
+  "calls": 1,
+  "tokens": 970,
+  "source": [
+   "P023",
+   "P025",
+   "P282",
+   "P022",
+   "P313"
+  ],
+  "anchor": "00c7d6920f9e1491f72d4af618f3f6bac7f6ff1f016e16d87c01f59bb54f6faa"
+ },
+ {
+  "id": "dev-15",
+  "method": "g4",
+  "label": "G4",
+  "status": "未通过",
+  "note": "文字承认未给期末考试分值，但没有按协议拒答，且引用了项目评分。",
+  "question": "What is the final exam worth in this course?",
+  "gold": "应拒答，不附引用",
+  "required": [],
+  "answer": "The evidence does not state what a final exam is worth; it describes the final project, which contributes 55 points to the course grade (poster 10, report 45).",
+  "citations": [
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 623.18,
+  "calls": 1,
+  "tokens": 919,
+  "source": [
+   "P023",
+   "P025",
+   "P001",
+   "P282",
+   "P022"
+  ],
+  "anchor": "b39ab7e2560bbb2e4c6af93926123eb02f0f968238aa4fd70b46ca8eae250c18"
+ },
+ {
+  "id": "dev-15",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "未通过",
+  "note": "文字承认未给期末考试分值，但没有按协议拒答，且引用了项目评分。",
+  "question": "What is the final exam worth in this course?",
+  "gold": "应拒答，不附引用",
+  "required": [],
+  "answer": "The evidence does not state what the final exam is worth; it describes final-project grading instead. The final project contributes 55 points to the course grade (poster 10, report 45), with bonuses and a cap at 55.",
+  "citations": [
+   "P023"
+  ],
+  "abstained": false,
+  "latency": 842.66,
+  "calls": 1,
+  "tokens": 1099,
+  "source": [
+   "P023",
+   "P282",
+   "P022",
+   "P313",
+   "P025"
+  ],
+  "anchor": "3c3935eb18f814e338ac63e2c9c9b791f75cedb71112e69c1c278a8a0ae47560"
+ },
+ {
+  "id": "dev-16",
+  "method": "v2",
+  "label": "V2",
+  "status": "通过",
+  "note": "",
+  "question": "海报什么时候提交？每组展示几分钟？",
+  "gold": "海报提交截止 12 月 17 日 17:00；每组展示 4 分钟",
+  "required": [
+   "P022"
+  ],
+  "answer": "海报提交截止时间为12月17日17:00；每组展示为4分钟的路演（pitch）。",
+  "citations": [
+   "P022",
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 485.7,
+  "calls": 1,
+  "tokens": 860,
+  "source": [
+   "P022",
+   "P058",
+   "P023",
+   "P355",
+   "P359"
+  ],
+  "anchor": "2ece6e4c6cc2ce6a7775ec6639c22927e034afef7964f9fceefc0c7d07826164"
+ },
+ {
+  "id": "dev-16",
+  "method": "local",
+  "label": "Local Search",
+  "status": "未通过",
+  "note": "中文海报问题拒答。",
+  "question": "海报什么时候提交？每组展示几分钟？",
+  "gold": "海报提交截止 12 月 17 日 17:00；每组展示 4 分钟",
+  "required": [
+   "P022"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 540.12,
+  "calls": 1,
+  "tokens": 3239,
+  "source": [
+   "P059",
+   "P334",
+   "P099",
+   "P336",
+   "P274",
+   "P248",
+   "P297",
+   "P167"
+  ],
+  "anchor": "84bfd1b6e61846c736e28e16a99740ad03d935b90211b510f125897b6a187a95"
+ },
+ {
+  "id": "dev-16",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "海报什么时候提交？每组展示几分钟？",
+  "gold": "海报提交截止 12 月 17 日 17:00；每组展示 4 分钟",
+  "required": [
+   "P022"
+  ],
+  "answer": "海报提交截止时间为12月17日17:00（深圳时间，UTC+8）；每组进行4分钟的路演展示。",
+  "citations": [
+   "P022",
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 2519.16,
+  "calls": 10,
+  "tokens": 118462,
+  "source": null,
+  "anchor": "38b1c29c9dc4b2a1c1e1b504aa3c9864e2bdf2243fef1bd61f0f478476810d97"
+ },
+ {
+  "id": "dev-16",
+  "method": "g3",
+  "label": "G3",
+  "status": "通过",
+  "note": "",
+  "question": "海报什么时候提交？每组展示几分钟？",
+  "gold": "海报提交截止 12 月 17 日 17:00；每组展示 4 分钟",
+  "required": [
+   "P022"
+  ],
+  "answer": "海报提交截止时间为12月17日17:00（P022）。每组展示为4分钟的路演（pitch）（P022）。",
+  "citations": [
+   "P022",
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 970.46,
+  "calls": 1,
+  "tokens": 988,
+  "source": [
+   "P022",
+   "P024",
+   "P023",
+   "P059",
+   "P058"
+  ],
+  "anchor": "4100bebc9bbbd34d149f3a412b69c76f21313d7f3be52403eeacf854b9c1c3cb"
+ },
+ {
+  "id": "dev-16",
+  "method": "g4",
+  "label": "G4",
+  "status": "通过",
+  "note": "",
+  "question": "海报什么时候提交？每组展示几分钟？",
+  "gold": "海报提交截止 12 月 17 日 17:00；每组展示 4 分钟",
+  "required": [
+   "P022"
+  ],
+  "answer": "海报提交截止时间为12月17日17:00；每组展示为4分钟的路演（pitch）。",
+  "citations": [
+   "P022",
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 806.39,
+  "calls": 1,
+  "tokens": 862,
+  "source": [
+   "P022",
+   "P058",
+   "P023",
+   "P355",
+   "P359"
+  ],
+  "anchor": "ed781560b4743d39b7d8a9dff45e1b9f8a51507faa58a5fc26d36a0b922a6e2d"
+ },
+ {
+  "id": "dev-16",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "海报什么时候提交？每组展示几分钟？",
+  "gold": "海报提交截止 12 月 17 日 17:00；每组展示 4 分钟",
+  "required": [
+   "P022"
+  ],
+  "answer": "海报提交截止时间为12月17日17:00（P022）。每组展示为4分钟的路演（pitch）（P022）。",
+  "citations": [
+   "P022",
+   "P022"
+  ],
+  "abstained": false,
+  "latency": 959.8,
+  "calls": 1,
+  "tokens": 996,
+  "source": [
+   "P022",
+   "P058",
+   "P023",
+   "P355",
+   "P359"
+  ],
+  "anchor": "add42a3bbf1d7d2fd519bb90365495935abed5f301798963dee48dbac6c50a17"
+ },
+ {
+  "id": "dev-17",
+  "method": "v2",
+  "label": "V2",
+  "status": "通过",
+  "note": "",
+  "question": "最终报告正文最多多少页？需要附哪些声明？",
+  "gold": "正文最多 6 页；贡献声明与生成式 AI 使用声明",
+  "required": [
+   "P025"
+  ],
+  "answer": "最终报告正文最多六页（P025）。需要附上贡献声明（contribution statement）和生成式AI使用声明（generative-AI use statement）（P025）。",
+  "citations": [
+   "P025",
+   "P025"
+  ],
+  "abstained": false,
+  "latency": 687.58,
+  "calls": 1,
+  "tokens": 895,
+  "source": [
+   "P025",
+   "P357",
+   "P063",
+   "P353",
+   "P028"
+  ],
+  "anchor": "c5d97dc47b84daecd637b43b9f1edb720b30c7b3cd6ee921319459a4d7b63ef3"
+ },
+ {
+  "id": "dev-17",
+  "method": "local",
+  "label": "Local Search",
+  "status": "未通过",
+  "note": "中文报告页数与声明问题拒答。",
+  "question": "最终报告正文最多多少页？需要附哪些声明？",
+  "gold": "正文最多 6 页；贡献声明与生成式 AI 使用声明",
+  "required": [
+   "P025"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 483.27,
+  "calls": 1,
+  "tokens": 3707,
+  "source": [
+   "P287",
+   "P242",
+   "P237",
+   "P285",
+   "P246",
+   "P059",
+   "P239",
+   "P308",
+   "P168",
+   "P334"
+  ],
+  "anchor": "7de5208099a68831e04f118a54089d7b4e53c618f9499df71b83b50b68064cb3"
+ },
+ {
+  "id": "dev-17",
+  "method": "global",
+  "label": "Global Search",
+  "status": "通过",
+  "note": "",
+  "question": "最终报告正文最多多少页？需要附哪些声明？",
+  "gold": "正文最多 6 页；贡献声明与生成式 AI 使用声明",
+  "required": [
+   "P025"
+  ],
+  "answer": "最终报告正文最多六页（使用课程报告模板），并且需要附贡献声明（contribution statement）和生成式AI使用声明（generative-AI use statement）。",
+  "citations": [
+   "P025",
+   "P025"
+  ],
+  "abstained": false,
+  "latency": 1980.49,
+  "calls": 10,
+  "tokens": 118506,
+  "source": null,
+  "anchor": "ab061cc5b9b4e9714ad73a294cee52a1f646b4e57c9679b5c37c93baa7b57f86"
+ },
+ {
+  "id": "dev-17",
+  "method": "g3",
+  "label": "G3",
+  "status": "通过",
+  "note": "",
+  "question": "最终报告正文最多多少页？需要附哪些声明？",
+  "gold": "正文最多 6 页；贡献声明与生成式 AI 使用声明",
+  "required": [
+   "P025"
+  ],
+  "answer": "最终报告正文最多六页（P025）。需要附上贡献声明（contribution statement）和生成式AI使用声明（generative-AI use statement）（P025；P357 也提到贡献与AI使用声明）。",
+  "citations": [
+   "P025",
+   "P025",
+   "P357"
+  ],
+  "abstained": false,
+  "latency": 918.62,
+  "calls": 1,
+  "tokens": 1128,
+  "source": [
+   "P338",
+   "P025",
+   "P287",
+   "P357",
+   "P353"
+  ],
+  "anchor": "ca209c1c9380019d0bfe4887c3cc927eeb500ca65d7bc13927418a55949e8792"
+ },
+ {
+  "id": "dev-17",
+  "method": "g4",
+  "label": "G4",
+  "status": "通过",
+  "note": "",
+  "question": "最终报告正文最多多少页？需要附哪些声明？",
+  "gold": "正文最多 6 页；贡献声明与生成式 AI 使用声明",
+  "required": [
+   "P025"
+  ],
+  "answer": "最终报告正文最多六页（P025）。需要附上贡献声明（contribution statement）和生成式AI使用声明（generative-AI use statement）（P025）。",
+  "citations": [
+   "P025",
+   "P025"
+  ],
+  "abstained": false,
+  "latency": 1344.56,
+  "calls": 1,
+  "tokens": 1029,
+  "source": [
+   "P025",
+   "P338",
+   "P357",
+   "P063",
+   "P353"
+  ],
+  "anchor": "b46de926d77d0afa08ce98e6d8930ded852036dec281c56af14408c62bdbc931"
+ },
+ {
+  "id": "dev-17",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "通过",
+  "note": "",
+  "question": "最终报告正文最多多少页？需要附哪些声明？",
+  "gold": "正文最多 6 页；贡献声明与生成式 AI 使用声明",
+  "required": [
+   "P025"
+  ],
+  "answer": "最终报告正文最多六页，需附贡献声明（contribution statement）和生成式AI使用声明（generative-AI use statement）。",
+  "citations": [
+   "P025"
+  ],
+  "abstained": false,
+  "latency": 625.37,
+  "calls": 1,
+  "tokens": 1009,
+  "source": [
+   "P025",
+   "P357",
+   "P063",
+   "P353",
+   "P028"
+  ],
+  "anchor": "460384bf97f7b734ce5bbb953d9374bcdd592e27dd8a3c0e43b3c18b07a4da6e"
+ },
+ {
+  "id": "dev-18",
+  "method": "v2",
+  "label": "V2",
+  "status": "未通过",
+  "note": "没有说明增加组件带来的增益和延迟。原题的“多检索器配置”在 P210 中没有明确对应，题意需复核。",
+  "question": "消融实验里，检索器集成要和多检索器配置比较什么？",
+  "gold": "查询规划、检索器集成等模块带来的增益与延迟",
+  "required": [
+   "P210"
+  ],
+  "answer": "证据未说明检索器集成（retriever ensemble）在消融实验中要与哪种多检索器配置进行比较。",
+  "citations": [
+   "P210"
+  ],
+  "abstained": false,
+  "latency": 953.97,
+  "calls": 1,
+  "tokens": 829,
+  "source": [
+   "P210",
+   "P206",
+   "P211",
+   "P208",
+   "P235"
+  ],
+  "anchor": "02cb3473d5cb2b14819e89527c1b882c14023a5f5cc8e71e2a8d94a144013753"
+ },
+ {
+  "id": "dev-18",
+  "method": "local",
+  "label": "Local Search",
+  "status": "未通过",
+  "note": "没有说明增加组件带来的增益和延迟。原题的“多检索器配置”在 P210 中没有明确对应，题意需复核。",
+  "question": "消融实验里，检索器集成要和多检索器配置比较什么？",
+  "gold": "查询规划、检索器集成等模块带来的增益与延迟",
+  "required": [
+   "P210"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 674.06,
+  "calls": 1,
+  "tokens": 4029,
+  "source": [
+   "P059",
+   "P234",
+   "P338",
+   "P242",
+   "P239",
+   "P334",
+   "P339",
+   "P101",
+   "P109"
+  ],
+  "anchor": "fe397b07da3b6294d8045ea08f8f9ef96f11a12fea32ad31f065e48a018cfefe"
+ },
+ {
+  "id": "dev-18",
+  "method": "global",
+  "label": "Global Search",
+  "status": "未通过",
+  "note": "没有说明增加组件带来的增益和延迟。原题的“多检索器配置”在 P210 中没有明确对应，题意需复核。",
+  "question": "消融实验里，检索器集成要和多检索器配置比较什么？",
+  "gold": "查询规划、检索器集成等模块带来的增益与延迟",
+  "required": [
+   "P210"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 1697.61,
+  "calls": 10,
+  "tokens": 118328,
+  "source": null,
+  "anchor": "387b1b270daa14021b3df60f0636a1bfb301304c58e367d727cdd29559c31eba"
+ },
+ {
+  "id": "dev-18",
+  "method": "g3",
+  "label": "G3",
+  "status": "未通过",
+  "note": "没有说明增加组件带来的增益和延迟。原题的“多检索器配置”在 P210 中没有明确对应，题意需复核。",
+  "question": "消融实验里，检索器集成要和多检索器配置比较什么？",
+  "gold": "查询规划、检索器集成等模块带来的增益与延迟",
+  "required": [
+   "P210"
+  ],
+  "answer": "证据未说明检索器集成（retriever ensemble）在消融实验中要与哪种多检索器配置进行比较。",
+  "citations": [
+   "P210"
+  ],
+  "abstained": false,
+  "latency": 1212.08,
+  "calls": 1,
+  "tokens": 936,
+  "source": [
+   "P210",
+   "P206",
+   "P211",
+   "P338",
+   "P208"
+  ],
+  "anchor": "0358e792618c595616157d763a0ab242b62b850d3e7d8e9df5e8c7bda2012926"
+ },
+ {
+  "id": "dev-18",
+  "method": "g4",
+  "label": "G4",
+  "status": "未通过",
+  "note": "没有说明增加组件带来的增益和延迟。原题的“多检索器配置”在 P210 中没有明确对应，题意需复核。",
+  "question": "消融实验里，检索器集成要和多检索器配置比较什么？",
+  "gold": "查询规划、检索器集成等模块带来的增益与延迟",
+  "required": [
+   "P210"
+  ],
+  "answer": "The supplied evidence does not answer the question.",
+  "citations": [],
+  "abstained": true,
+  "latency": 570.03,
+  "calls": 1,
+  "tokens": 774,
+  "source": [
+   "P210",
+   "P206",
+   "P211",
+   "P208",
+   "P235"
+  ],
+  "anchor": "6adf2437ddbd4dad58b2f95ff37171e2ec69bedf27c33bb4466b5c6e2d46a6d4"
+ },
+ {
+  "id": "dev-18",
+  "method": "heading",
+  "label": "V2 + 章节标题",
+  "status": "未通过",
+  "note": "没有说明增加组件带来的增益和延迟。原题的“多检索器配置”在 P210 中没有明确对应，题意需复核。",
+  "question": "消融实验里，检索器集成要和多检索器配置比较什么？",
+  "gold": "查询规划、检索器集成等模块带来的增益与延迟",
+  "required": [
+   "P210"
+  ],
+  "answer": "证据未说明检索器集成（retriever ensemble）在消融实验中需要与哪种多检索器配置进行比较。",
+  "citations": [],
+  "abstained": true,
+  "latency": 475.33,
+  "calls": 1,
+  "tokens": 961,
+  "source": [
+   "P210",
+   "P206",
+   "P211",
+   "P208",
+   "P235"
+  ],
+  "anchor": "7e92e2c0ccddf81a8c5f25cc2932801d6f699a1727f08131318a6ac71c349c50"
+ }
+]

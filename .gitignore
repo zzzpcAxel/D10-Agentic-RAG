@@ -1,9 +1,30 @@
 # Python
 __pycache__/
 *.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
 
-# macOS
+# Local settings, credentials and embedding weights
+.env
+.env.*
+!.env.example
+.d10-agentic-rag/
+*api-key*.txt
+*api_key*.txt
+*apikey*.txt
+*.pem
+*.onnx
 .DS_Store
+
+# Reproduction outputs and uncompressed model responses
+/reproduced-scores*.json
+/formal-v2-*.jsonl
+/eval/b-check/retrieval/
+/eval/b-check/retrieval.jsonl
+/eval/graph-stage*/cache/
+/eval/b-check/generation/dev-smoke*.jsonl
 
 # 忽略历史原型的本地副本
 prototype/
