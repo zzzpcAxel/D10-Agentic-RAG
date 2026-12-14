@@ -1,14 +1,27 @@
 # D10-Agentic-RAG
 
-**CSC5051 · D10 · Agentic RAG with a regression suite**
+**CSC5051 · D10 · Fall 2026 · v1.0.0**
 
-这套课程指南问答系统用 367 段固定原文、18 道开发题和 40 道留出题，检验四个组件对回答、引用和耗时的影响。主实验逐项加入查询规划、检索器集成、草稿审阅、引用修复。补充实验考察微软 GraphRAG 的 Local Search 与 Global Search。
+## When Does Better Retrieval Improve Answers?
 
-**最重要的结果**　主实验中 V2 通过 22/40，经典 RAG 通过 19/40。补充实验中，加入 Local Search 的 G4 在 14 道跨段题中找齐证据的题数从 8 增至 11，自动通过数只增加 1 题。现有结果支持继续研究证据覆盖，尚不足以证明图检索能稳定提高回答质量。
+Yihang Shen · Pengcheng Zhu · Ruihan Qi
 
-[主实验结果](eval/c-results/formal-v2-summary.txt) · [GraphRAG 补充报告](docs/GraphRAG-stage4.md) · [逐题复核 CSV](eval/graph-stage4/audit.csv) · [项目手册](资料/D10-项目原理与实验手册.pdf) · [组内说明](00-请先阅读.txt)
+The Chinese University of Hong Kong, Shenzhen
+
+On 40 course-guide questions, query planning and lexical retrieval fusion raised the automatic pass count from **19/40 to 22/40**. In a separate GraphRAG run, adding Local Search increased complete evidence coverage from **8/14 to 11/14** on cross-passage questions. Only one of those three newly covered questions also passed. The supplement reused the same questions and a new baseline, so the results remain exploratory.
+
+| Final materials | Read or print | Editable sources |
+| --- | --- | --- |
+| English report · 6 pages of text plus references | [Report PDF](资料/D10-Report-Final.pdf) | [Overleaf ZIP](资料/D10-Report-Overleaf-Final.zip) · `d10_report.tex` |
+| Technical poster · A2 portrait, 420 × 594 mm | [Poster PDF](资料/D10-Poster-Final-A2.pdf) | [Overleaf ZIP](资料/D10-Poster-Final-Overleaf.zip) · `poster.tex` |
+
+**Offline verification.** From the repository root, use Python 3.12 to run the three commands below. They require only the standard library and use archived predictions. No API key is needed. For the report's paired comparisons and inference budgets, extract the report ZIP outside the repository. In the extracted directory, run `python verify_contrasts.py "<repository path>"` with the path to your clone.
+
+[Main results](eval/c-results/formal-v2-summary.txt) · [GraphRAG results](docs/GraphRAG-stage4.md) · [Question-level audit](eval/graph-stage4/audit.csv) · [中文手册](资料/D10-项目原理与实验手册.pdf) · [快速开始](00-请先阅读.txt)
 
 ## 从干净克隆开始
+
+**检索更准，回答就更好吗？** 我们用 367 段课程指南、18 道开发题和 40 道留出题评测问答系统。主实验中，加入查询规划和检索融合后，通过数从 19/40 提高到 22/40。GraphRAG 复测中，G4 在 14 道跨段题里比同轮 V2 多找齐了 3 题的证据，其中只有 1 题新增通过。
 
 使用 Python 3.12（已在 Windows 3.12.7 验证）。在仓库根目录运行以下命令，只用标准库，无需密钥、联网或安装图模型。macOS 和 Linux 可将 `python` 换成 `python3`。
 
@@ -68,15 +81,17 @@ $env:LITELLM_LOCAL_MODEL_COST_MAP = 'True'
 
 回放图查询还需按第二阶段说明另备 BGE 权重，模型文件未入库。请将缓存解压到新目录，保留仓库中的原始记录。图实验脚本仅在显式加 `--run` 时使用付费 API。下方常规问答的 `--generate` 和 `run_answer_experiments` 会直接调用模型。
 
-## 组内资料
+## 项目文档与版本说明
 
 - [A 的语料与检索](docs/A-handoff.md) · [B 的生成与集成](docs/B-handoff.md) · [C 的评测与盲审](docs/C-handoff.md)
 - [计划书](D10-Agentic-RAG-项目计划书.md)和[选型比较](docs/A-corpus-candidates.md)保留早期决策。最终语料固定为 `csc5051-guide-v1`。
-- [中文手册](资料/tutorial.md)与[英文报告 v2](资料/D10-Report-Draft-v2.pdf)形成于 GraphRAG 补充实验之前。英文稿使用 GitHub 用户名，署名、贡献与 AI 声明待组内确认。图实验数据以四份阶段说明为准。
+- [中文手册](资料/tutorial.md)介绍 V0–V4 主实验。完整图实验请参阅上面的四份阶段说明。
+- `v1.0.0` 固定正式报告、A2 技术海报及两份可编辑源码。报告中的 [3043f35](https://github.com/zzzpcAxel/D10-Agentic-RAG/tree/3043f3544c924edfca0ce5bfa4ff7065db33e5db) 是实验代码和归档数据的版本。本次整理未改动语料、金标、预测或评分逻辑。
+- 如需现场回放，下载仓库后在浏览器打开 [40 题对照页](eval/graph-stage4/compare.html)。Q29 展示新增证据的作用，Q23 展示日期写法导致的评分差异。
 
 ## 仓库结构
 
-`rag/` 放正式问答代码，`scripts/` 提供运行命令，`corpus/` 固定来源和证据段落，`evaluation/` 保存冻结题集和评分脚本，`eval/` 保存开发题及逐题输出。带时间戳的重复产物按文件名模式列出。
+`rag/` 放正式问答代码，`scripts/` 提供运行命令，`corpus/` 固定来源和证据段落，`evaluation/` 保存冻结题集和评分脚本，`eval/` 保存开发题及逐题输出。
 
 ```text
 D10-Agentic-RAG/
@@ -181,14 +196,17 @@ D10-Agentic-RAG/
 │  ├─ dev-03-v0.md                       # 同一证据包的可读版
 │  ├─ passage_trace.json                 # 367 段证据的原文定位记录
 │  └─ passage_trace.md                   # 原文定位和校验汇总
-├─ 资料/                                  # 组内审阅资料
+├─ 资料/                                  # 正式材料和中文手册
 │  ├─ D10-项目原理与实验手册.pdf / tutorial.md  # 主实验中文手册及源码
-│  └─ D10-Report-Draft-v2.pdf / D10-Report-Overleaf-v2.zip  # 英文草稿及源码
+│  ├─ D10-Report-Final.pdf               # 英文报告，正文 6 页
+│  ├─ D10-Report-Overleaf-Final.zip      # 报告源码、绘图与配对检验脚本
+│  ├─ D10-Poster-Final-A2.pdf            # A2 竖版技术海报
+│  └─ D10-Poster-Final-Overleaf.zip      # 海报源码、绘图脚本和图谱子集
 └─ logs/                                  # 历史检索日志
    └─ experiment-20261126-050358.jsonl                 # A 的历史检索日志，记录子查询、排名和耗时
 ```
 
-A 的检索实验从 [`run_experiments.py`](scripts/run_experiments.py) 启动。B 的完整问答实验从 [`run_answer_experiments.py`](scripts/run_answer_experiments.py) 启动，将逐题答案、引用、耗时和用量写成 JSONL。C 联调可先对照 [B 的交接说明](docs/B-handoff.md) 和其中的试跑结果，正式评测用 `--questions` 传入冻结的回归题集。
+A 的检索实验从 [`run_experiments.py`](scripts/run_experiments.py) 启动。B 的完整问答实验从 [`run_answer_experiments.py`](scripts/run_answer_experiments.py) 启动，将逐题答案、引用、耗时和用量写成 JSONL。正式评测用 `--questions` 传入冻结的回归题集，离线评分方式见 [C 的交接说明](docs/C-handoff.md)。
 
 ## 语料与检索
 

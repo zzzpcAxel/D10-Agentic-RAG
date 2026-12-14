@@ -28,3 +28,11 @@ venv/
 
 # 忽略历史原型的本地副本
 prototype/
+
+# Team rehearsals and superseded review copies
+/资料/D10-Pitch-and-Replay*.html
+/资料/D10-Report-Draft*.pdf
+/资料/D10-Report-Overleaf-v*.zip
+/资料/D10-Poster-Technical-v*
+/资料/D10-Poster-A2.pdf
+/资料/D10-Poster-Overleaf.zip
