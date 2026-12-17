@@ -1,8 +1,10 @@
 # D10-Agentic-RAG
 
-**CSC5051 · D10 · Fall 2026 · v1.0.0**
+**CSC5051 · D10 · Fall 2026**
 
 ## When Does Better Retrieval Improve Answers?
+
+[**Interactive demo**](https://qiruihan.github.io/d10-demo/?v=642d6a1) · [A2 poster with QR codes](资料/D10-Poster-Final-A2.pdf) · [Full report](资料/D10-Report-Final.pdf)
 
 Yihang Shen · Pengcheng Zhu · Ruihan Qi
 
@@ -86,7 +88,7 @@ $env:LITELLM_LOCAL_MODEL_COST_MAP = 'True'
 - [A 的语料与检索](docs/A-handoff.md) · [B 的生成与集成](docs/B-handoff.md) · [C 的评测与盲审](docs/C-handoff.md)
 - [计划书](D10-Agentic-RAG-项目计划书.md)和[选型比较](docs/A-corpus-candidates.md)保留早期决策。最终语料固定为 `csc5051-guide-v1`。
 - [中文手册](资料/tutorial.md)介绍 V0–V4 主实验。完整图实验请参阅上面的四份阶段说明。
-- `v1.0.0` 固定正式报告、A2 技术海报及两份可编辑源码。报告中的 [3043f35](https://github.com/zzzpcAxel/D10-Agentic-RAG/tree/3043f3544c924edfca0ce5bfa4ff7065db33e5db) 是实验代码和归档数据的版本。本次整理未改动语料、金标、预测或评分逻辑。
+- `v1.0.0` 固定正式报告、A2 技术海报及两份可编辑源码。报告中的 [3043f35](https://github.com/zzzpcAxel/D10-Agentic-RAG/tree/3043f3544c924edfca0ce5bfa4ff7065db33e5db) 是实验代码和归档数据的版本。main 分支的海报增加了仓库及演示二维码，原版保留在 v1.0.0。本次整理未改动语料、金标、预测或评分逻辑。
 - 如需现场回放，下载仓库后在浏览器打开 [40 题对照页](eval/graph-stage4/compare.html)。Q29 展示新增证据的作用，Q23 展示日期写法导致的评分差异。
 
 ## 仓库结构
