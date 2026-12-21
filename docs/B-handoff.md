@@ -6,7 +6,7 @@
 
 ## 2026-12-14 · v1.0.0 正式材料
 
-- [最终报告](../资料/D10-Report-Final.pdf)含三人署名、分工及生成式 AI 使用声明。[技术海报](../资料/D10-Poster-Final-A2.pdf)采用已选定的第二版。两份 Overleaf 源码见 [README](../README.md)。
+- [最终报告](../资料/D10-Report-Final.pdf)含三人署名、分工及生成式 AI 使用声明。[技术海报](../资料/D10-Poster-Final.pdf)采用已选定的第二版。两份 Overleaf 源码见 [README](../README.md)。
 - 旧稿与组内演练材料已在仓库外保留。原始问答输出、金标、图谱和离线复现代码沿用 `3043f35`。
 - 从报告源码目录运行 `python verify_contrasts.py "<仓库根目录>"` 可复核配对检验及预算表。正式项目入口仍是 `python -B -X utf8 -m scripts.verify_release`。
 

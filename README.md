@@ -4,7 +4,7 @@
 
 ## When Does Better Retrieval Improve Answers?
 
-[**Interactive demo**](https://qiruihan.github.io/d10-demo/?v=642d6a1) · [A2 poster with QR codes](资料/D10-Poster-Final-A2.pdf) · [Full report](资料/D10-Report-Final.pdf)
+[**Interactive demo**](https://qiruihan.github.io/d10-demo/?v=642d6a1) · [A2 poster with QR codes](资料/D10-Poster-Final.pdf) · [Full report](资料/D10-Report-Final.pdf)
 
 Yihang Shen · Pengcheng Zhu · Ruihan Qi
 
@@ -15,7 +15,7 @@ We evaluated all nine runs through the official DeepSeek API (deepseek-flash). L
 | Final materials | Read or print | Editable sources |
 | --- | --- | --- |
 | English report · 6 pages of text plus references | [Report PDF](资料/D10-Report-Final.pdf) | [Overleaf ZIP](资料/D10-Report-Overleaf-Final.zip) · `d10_report.tex` |
-| Technical poster · A2 portrait, 420 × 594 mm | [Poster PDF](资料/D10-Poster-Final-A2.pdf) | [Overleaf ZIP](资料/D10-Poster-Final-Overleaf.zip) · `poster.tex` |
+| Technical poster · A2 portrait, 420 × 594 mm | [Poster PDF](资料/D10-Poster-Final.pdf) | [Overleaf ZIP](资料/D10-Poster-Final-Overleaf.zip) · `poster.tex` |
 
 **Offline verification.** From the repository root, use Python 3.12 to run the three commands below. They require only the standard library and use archived predictions. No API key is needed. For the report's paired comparisons and inference budgets, extract the report ZIP outside the repository. In the extracted directory, run `python verify_contrasts.py "<repository path>"` with the path to your clone.
 
@@ -198,7 +198,7 @@ D10-Agentic-RAG/
 │  ├─ D10-Defense.md / D10-Defense.pdf   # 中文口述稿、问答及英文讲稿
 │  ├─ D10-Report-Final.pdf               # 英文报告，正文 6 页
 │  ├─ D10-Report-Overleaf-Final.zip      # 报告源码、绘图与配对检验脚本
-│  ├─ D10-Poster-Final-A2.pdf            # A2 竖版技术海报
+│  ├─ D10-Poster-Final.pdf            # A2 竖版技术海报
 │  └─ D10-Poster-Final-Overleaf.zip      # 海报源码、绘图脚本和图谱子集
 └─ logs/                                  # 历史检索日志
    └─ experiment-20261126-050358.jsonl                 # A 的历史检索日志，记录子查询、排名和耗时
