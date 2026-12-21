@@ -1,28 +1,32 @@
-# C 交接 · 评测与实验
+# C 的评测入口
 
-冻结题集为 `holdout-v2`，语料为 `csc5051-guide-v1`。40 题 × V0–V4 共 200 条，全部运行成功。使用硅基流动的 DeepSeek-V4.1-Flash，共 320 次模型调用，总计 302,114 tokens。
+金标和题目位于 evaluation，完整自动分及原始问答位于 eval/c-results 和 eval/graph-stage4。
 
-- [正式实验主表](../eval/c-results/formal-v2-summary.txt)、[18 条盲审小结](../eval/c-results/formal-v2-blind-summary.txt)及[报告正文](../eval/c-results/C-report-final.txt)。
-- [冻结题集及证据标注](../evaluation/holdout-v2.gold.json)与[仅题干输入](../evaluation/holdout-v2.questions.json)。
-- 原始 JSONL 与逐题评分在 `eval/c-results/`，以 gzip 压缩。盲审抽查用于说明评分局限，自动指标不等同于人工语义指标。
+## 主实验 · 五组累加消融
 
-## API 配置
+V0 用 BM25 检索。V1 增加拆题，V2 增加字符检索，V3 增加草稿审阅，V4 增加引用修复。固定 16 道单段题、14 道跨段题和 10 道不可答题。
 
-沿用 B 的本机配置方式。默认走 DeepSeek 官方 API，优先读取 `DEEPSEEK_API_KEY`，否则读取 `~/.d10-agentic-rag/deepseek-api-key.txt`。设置 `D10_API_PROVIDER=siliconflow` 会改用硅基流动，分别读取 `SILICONFLOW_API_KEY` 或 `~/.d10-agentic-rag/siliconflow-api-key.txt`。各自把密钥保存在本机。仓库和结果文件只记录服务商与模型参数。
+| 配置 | 自动通过 | 支撑度 | 引用正确率 | 中位 / P95 秒 | 调用 | 词元 |
+|---|---:|---:|---:|---:|---:|---:|
+| V0 | 19/40 | 91.4% | 52.2% | 0.57 / 0.79 | 40 | 36,989 |
+| V1 | 20/40 | 91.4% | 56.8% | 0.62 / 0.82 | 40 | 36,854 |
+| V2 | 21/40 | 94.3% | 56.5% | 0.62 / 0.82 | 40 | 36,625 |
+| V3 | 20/40 | 97.0% | 50.0% | 1.12 / 2.01 | 80 | 77,452 |
+| V4 | 21/40 | 97.0% | 49.1% | 1.60 / 2.77 | 120 | 117,410 |
 
-## 离线复评
+V2 相对 V0 新增通过第 2、23、27 题，第 12 题退步，双侧精确 McNemar 检验 p = 0.625。V3 和 V4 各自的审阅均使第 13 题失分。V4 修复更改 7 份引用列表，删去第 20 题金标未列入的有效来源 P026 后新增通过一题，正文未变。
 
-以下命令直接读取保存的 gzip 输出，无需 API Key。报告输出路径须尚不存在。
+## 补充实验 · GraphRAG
 
-```shell
-python -B -m evaluation.formal --gold evaluation/holdout-v2.gold.json --predictions eval/c-results/formal-v2-siliconflow.jsonl.gz --report reproduced-scores.json
-```
+| 配置 | 自动通过 | 支撑度 | 引用正确率 | 中位 / P95 秒 | 调用 | 词元 |
+|---|---:|---:|---:|---:|---:|---:|
+| V2 复测 | 22/40 | 94.1% | 56.8% | 0.68 / 0.91 | 40 | 36,571 |
+| V2 + 标题 | 22/40 | 94.4% | 60.0% | 0.68 / 1.01 | 40 | 42,326 |
+| G4 | 22/40 | 97.2% | 53.8% | 0.77 / 1.24 | 40 | 37,140 |
+| Global | 16/40 | 100.0% | 28.6% | 1.85 / 3.09 | 390 | 4,740,618 |
 
-与归档结果逐条比较的命令见 [README 的复现步骤](../README.md#从干净克隆开始)。
+再次调用相同模型。两次 V2 逐题排名全部相同，33 题正文相同，37 题通过状态相同。与同期 V2 相比，G4 在可答题中找齐证据的题数从 20/30 提升到 24/30，跨段题从 8/14 提升到 11/14。第 29 题新增通过，第 16 题因额外引用退步，净变化为零（p = 1）。Global 只命中 54 个要点中的 30 个，30 个均有可见的来源编号。
 
-若确实需要重跑，使用支持 `holdout-v2` 的相同语料、模型和设置。完整批次约有 320 次推理请求，会产生 API 用量。
+两表均为词面自动评测，未重新盲审。支撑度只统计已命中的要点，引用正确率按发出的引用计算。每组只跑一次，时间预算未完全对齐。复用留出集的结果需在新题上验证。
 
-```sh
-D10_API_PROVIDER=siliconflow python3 -B -m scripts.run_answer_experiments \
-  --questions evaluation/holdout-v2.questions.json --out eval/c-results/new-run.jsonl
-```
+离线执行 python -B -m scripts.verify_release 和 python -B -m evaluation.paired。新预测没有对应的人工复核标签。

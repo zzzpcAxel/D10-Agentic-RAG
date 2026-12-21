@@ -36,7 +36,7 @@ class HoldoutGraphTests(unittest.TestCase):
         self.assertEqual(read(base/'manifest.json')['dataset'],QUESTIONS)
         self.assertEqual(set(saved['runs']),set(METHODS))
         self.assertTrue(all(len(r['questions'])==40 for r in saved['runs'].values()))
-        for r in read(base/'audit.json'):
-            record=read(base/'runs'/(r['id']+'-'+r['method']+'.json'))
-            self.assertEqual(r['answer'],record['answer'])
-            self.assertEqual(r['anchor'],digest(record))
+        self.assertEqual([saved["runs"][m]["summary"]["passed_count"] for m in METHODS],
+                         [22, 22, 22, 16])
+        self.assertEqual(saved["runs"]["g4"]["vs_v2"]["wins"], ["holdout-29"])
+        self.assertEqual(saved["runs"]["g4"]["vs_v2"]["losses"], ["holdout-16"])

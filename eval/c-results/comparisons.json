@@ -1,0 +1,198 @@
+{
+  "stages": {
+    "v0_to_v2": {
+      "before": 19,
+      "after": 21,
+      "gained": [
+        "holdout-02",
+        "holdout-23",
+        "holdout-27"
+      ],
+      "lost": [
+        "holdout-12"
+      ],
+      "citation_counts": [
+        [
+          24,
+          46
+        ],
+        [
+          26,
+          46
+        ]
+      ]
+    },
+    "v3_review": {
+      "before": 21,
+      "after": 20,
+      "gained": [],
+      "lost": [
+        "holdout-13"
+      ],
+      "citation_counts": [
+        [
+          25,
+          44
+        ],
+        [
+          25,
+          50
+        ]
+      ],
+      "revisions": 4
+    },
+    "v4_review": {
+      "before": 21,
+      "after": 20,
+      "gained": [],
+      "lost": [
+        "holdout-13"
+      ],
+      "citation_counts": [
+        [
+          25,
+          44
+        ],
+        [
+          25,
+          51
+        ]
+      ],
+      "revisions": 5
+    },
+    "v4_repair": {
+      "before": 20,
+      "after": 21,
+      "gained": [
+        "holdout-20"
+      ],
+      "lost": [],
+      "citation_counts": [
+        [
+          25,
+          51
+        ],
+        [
+          26,
+          53
+        ]
+      ],
+      "changed_lists": 7
+    }
+  },
+  "paired": {
+    "V2 vs V0": {
+      "wins": [
+        "holdout-02",
+        "holdout-23",
+        "holdout-27"
+      ],
+      "losses": [
+        "holdout-12"
+      ],
+      "ties": 36,
+      "exact_p": 0.625
+    },
+    "V3 vs V2": {
+      "wins": [
+        "holdout-16"
+      ],
+      "losses": [
+        "holdout-13",
+        "holdout-23"
+      ],
+      "ties": 37,
+      "exact_p": 1.0
+    },
+    "V4 vs V3": {
+      "wins": [
+        "holdout-12",
+        "holdout-20"
+      ],
+      "losses": [
+        "holdout-16"
+      ],
+      "ties": 37,
+      "exact_p": 1.0
+    },
+    "V2 复测 vs V2": {
+      "wins": [
+        "holdout-12",
+        "holdout-16"
+      ],
+      "losses": [
+        "holdout-23"
+      ],
+      "ties": 37,
+      "exact_p": 1.0
+    },
+    "V2 + 标题 vs V2 复测": {
+      "wins": [
+        "holdout-23"
+      ],
+      "losses": [
+        "holdout-16"
+      ],
+      "ties": 38,
+      "exact_p": 1.0
+    },
+    "G4 vs V2 复测": {
+      "wins": [
+        "holdout-29"
+      ],
+      "losses": [
+        "holdout-16"
+      ],
+      "ties": 38,
+      "exact_p": 1.0
+    },
+    "Global vs V2 复测": {
+      "wins": [
+        "holdout-18",
+        "holdout-21"
+      ],
+      "losses": [
+        "holdout-02",
+        "holdout-04",
+        "holdout-13",
+        "holdout-17",
+        "holdout-24",
+        "holdout-26",
+        "holdout-27",
+        "holdout-31"
+      ],
+      "ties": 30,
+      "exact_p": 0.109375
+    }
+  },
+  "coverage": [
+    [
+      "全部可答题",
+      30,
+      20,
+      24,
+      "10,25,29,30",
+      "29"
+    ],
+    [
+      "跨段题",
+      14,
+      8,
+      11,
+      "25,29,30",
+      "29"
+    ]
+  ],
+  "model": "deepseek-flash",
+  "settings": {
+    "response_format": {
+      "type": "json_object"
+    },
+    "thinking": {
+      "type": "disabled"
+    },
+    "temperature": 0,
+    "max_tokens": 1024
+  },
+  "commit": "825b199a7f5bf848850e4bb38126fb8c68a7be6d"
+}

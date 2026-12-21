@@ -61,15 +61,13 @@ def prepare(gold_path, corpus_path):
 
 
 # The published run predates per-row fingerprints. Bind it to its exact inputs.
-ARCHIVE_HASH = "92987b87f612a696729b77e6b0c5f9461e714a21b910c3bdc061a6dda49b24db"
 GOLD_HASH = "5b63c09b75314cfcc8432338f24ea6d3e1f52f9f308d26f43da9196b46b0e80d"
 
 
 def validate_predictions(dataset, corpus, predictions):
     questions = {q["question_id"]: q["question"] for q in dataset["questions"]}
     ids = {p["passage_id"] for p in corpus}
-    archived = digest(predictions) == ARCHIVE_HASH
-    if archived and digest(dataset) != GOLD_HASH:
+    if dataset["version"] == "holdout-v2" and digest(dataset) != GOLD_HASH:
         raise ValueError("Archived predictions require the frozen holdout-v2 gold file.")
     providers = set()
     for row in predictions:
@@ -78,11 +76,10 @@ def validate_predictions(dataset, corpus, predictions):
             raise ValueError(f"{qid}/{config}: unknown question, config or corpus")
         if "question" in row and row["question"] != questions[qid]:
             raise ValueError(f"{qid}: question text differs")
-        if not archived:
-            fields = provenance(dataset["version"], questions[qid], config,
+        fields = provenance(dataset["version"], questions[qid], config,
                                 row["api_provider"], row["requested_model"], row["model_settings"])
-            if any(row.get(key) != value for key, value in fields.items()):
-                raise ValueError(f"{qid}/{config}: missing or inconsistent question/config fingerprint")
+        if any(row.get(key) != value for key, value in fields.items()):
+            raise ValueError(f"{qid}/{config}: missing or inconsistent question/config fingerprint")
         providers.add((row["api_provider"], row["requested_model"], digest(row["model_settings"])))
         validate_record(row, ids, questions[qid])
     if len(providers) != 1:

@@ -10,7 +10,7 @@ Yihang Shen · Pengcheng Zhu · Ruihan Qi
 
 The Chinese University of Hong Kong, Shenzhen
 
-On 40 course-guide questions, query planning and lexical retrieval fusion raised the automatic pass count from **19/40 to 22/40**. In a separate GraphRAG run, adding Local Search increased complete evidence coverage from **8/14 to 11/14** on cross-passage questions. Only one of those three newly covered questions also passed. The supplement reused the same questions and a new baseline, so the results remain exploratory.
+We evaluated all nine runs through the official DeepSeek API (deepseek-flash). Lexical fusion and the full review-and-repair pipeline each passed 21 of 40 questions, with median latencies of 0.62 and 1.60 seconds. Adding Local Search in a separate batch improved complete cross-passage evidence coverage from 8/14 to 11/14. Both the hybrid and the matched V2 control passed 22/40.
 
 | Final materials | Read or print | Editable sources |
 | --- | --- | --- |
@@ -19,11 +19,11 @@ On 40 course-guide questions, query planning and lexical retrieval fusion raised
 
 **Offline verification.** From the repository root, use Python 3.12 to run the three commands below. They require only the standard library and use archived predictions. No API key is needed. For the report's paired comparisons and inference budgets, extract the report ZIP outside the repository. In the extracted directory, run `python verify_contrasts.py "<repository path>"` with the path to your clone.
 
-[Main results](eval/c-results/formal-v2-summary.txt) · [GraphRAG results](docs/GraphRAG-stage4.md) · [Question-level audit](eval/graph-stage4/audit.csv) · [中文手册](资料/D10-项目原理与实验手册.pdf) · [快速开始](00-请先阅读.txt)
+[Results CSV](eval/c-results/summary.csv) · [Interactive replay (download HTML)](eval/graph-stage4/compare.html) · [Paired analysis](eval/c-results/comparisons.json) · [项目手册](资料/tutorial.md) · [中文讲解稿](资料/D10-Defense.md)
 
 ## 从干净克隆开始
 
-**检索更准，回答就更好吗？** 我们用 367 段课程指南、18 道开发题和 40 道留出题评测问答系统。主实验中，加入查询规划和检索融合后，通过数从 19/40 提高到 22/40。GraphRAG 复测中，G4 在 14 道跨段题里比同轮 V2 多找齐了 3 题的证据，其中只有 1 题新增通过。
+主实验和补充实验均使用 DeepSeek 官方 deepseek-flash，温度 0、关闭思考、单次最多 1,024 个输出词元。固定 367 段课程指南与同一批 40 道题。共 360 份回答、830 次调用、5,161,985 个词元，不含前期建图。网页演示由队友单独维护，本轮数据以本仓库归档为准。
 
 使用 Python 3.12（已在 Windows 3.12.7 验证）。在仓库根目录运行以下命令，只用标准库，无需密钥、联网或安装图模型。macOS 和 Linux 可将 `python` 换成 `python3`。
 
@@ -33,36 +33,36 @@ python -B -X utf8 -m scripts.verify_release
 python -B -X utf8 -m unittest discover
 ```
 
-预期结果为 367 段校验一致、两张表通过数与下方相同、26 项测试通过。`verify_release` 会逐项比较归档评分，检查图索引文件、缓存压缩包、开发集和补充实验复核记录与原回答的对应关系，以及两轮 V2 的检索排名。它读取已保存的模型输出与实测延迟，不发起新推理。要查看草稿、审阅、引用修复之间的变化，运行 `python -B -X utf8 -m evaluation.paired`。
+核对 367 段原文、两张评分表、图谱索引、开发集复核记录和两轮 V2 排名。26 项测试均可离线执行。用 `python -B -m evaluation.paired` 查看审阅和引用修复前后的变化。
 
 下载或克隆后可在本地浏览器中打开 [知识图谱](eval/graph-stage2/output/explorer.html)、[18 题对照](eval/graph-stage3/compare.html)、[40 题对照](eval/graph-stage4/compare.html)。GitHub 文件预览只显示 HTML 源码。图谱中搜索 `P022` 或社区 `C0027` 可回查原文。
 
 ## 主实验 · 五组累加消融
 
-[冻结语料](corpus/v1/manifest.json)来自 CSC5051 课程项目指南的 2026-11-13 修订版。每组使用同一份 [holdout-v2](evaluation/holdout-v2.questions.json) 和 [金标](evaluation/holdout-v2.gold.json)，含 16 道单段题、14 道跨段题和 10 道不可答题。硅基流动 `deepseek-ai/DeepSeek-V4.1-Flash` 共生成 200 条记录，调用 320 次。
+V0 用 BM25 检索。V1 增加拆题，V2 增加字符检索，V3 增加草稿审阅，V4 增加引用修复。固定 16 道单段题、14 道跨段题和 10 道不可答题。
 
-| 配置 | 本步变化 | 回归通过 | 支撑度代理 | 引用正确率代理 | 延迟中位数 / P95（秒） |
-|---|---|---:|---:|---:|---:|
-| V0 | BM25 + 一次生成 | 19/40 | 92.1% | 56.2% | 2.34 / 3.38 |
-| V1 | 加查询规划 | 20/40 | 94.3% | 53.1% | 2.42 / 4.83 |
-| V2 | 加字符三元组检索与加权 RRF | **22/40** | 94.6% | 56.2% | 2.03 / 4.76 |
-| V3 | 加草稿审阅 | 19/40 | 94.6% | 50.9% | 3.80 / 7.85 |
-| V4 | 加引用修复 | 19/40 | 97.1% | 52.0% | 5.21 / 9.51 |
+| 配置 | 自动通过 | 支撑度 | 引用正确率 | 中位 / P95 秒 | 调用 | 词元 |
+|---|---:|---:|---:|---:|---:|---:|
+| V0 | 19/40 | 91.4% | 52.2% | 0.57 / 0.79 | 40 | 36,989 |
+| V1 | 20/40 | 91.4% | 56.8% | 0.62 / 0.82 | 40 | 36,854 |
+| V2 | 21/40 | 94.3% | 56.5% | 0.62 / 0.82 | 40 | 36,625 |
+| V3 | 20/40 | 97.0% | 50.0% | 1.12 / 2.01 | 80 | 77,452 |
+| V4 | 21/40 | 97.0% | 49.1% | 1.60 / 2.77 | 120 | 117,410 |
+
+V2 相对 V0 新增通过第 2、23、27 题，第 12 题退步，双侧精确 McNemar 检验 p = 0.625。V3 和 V4 各自的审阅均使第 13 题失分。V4 修复更改 7 份引用列表，删去第 20 题金标未列入的有效来源 P026 后新增通过一题，正文未变。
 
 ## 补充实验 · GraphRAG
 
-使用 DeepSeek 官方 `deepseek-flash` 在相同的 40 题上重新运行四组，共 160 条记录、510 次请求。两轮 V2 的检索结果和顺序逐题相同，但服务商与运行批次不同，回答有差异。**只在下表内与本轮 V2 比较**，不把两轮 V2 合并。
+| 配置 | 自动通过 | 支撑度 | 引用正确率 | 中位 / P95 秒 | 调用 | 词元 |
+|---|---:|---:|---:|---:|---:|---:|
+| V2 复测 | 22/40 | 94.1% | 56.8% | 0.68 / 0.91 | 40 | 36,571 |
+| V2 + 标题 | 22/40 | 94.4% | 60.0% | 0.68 / 1.01 | 40 | 42,326 |
+| G4 | 22/40 | 97.2% | 53.8% | 0.77 / 1.24 | 40 | 37,140 |
+| Global | 16/40 | 100.0% | 28.6% | 1.85 / 3.09 | 390 | 4,740,618 |
 
-| 配置 | 回归通过 | 支撑度代理 | 引用正确率代理 | 延迟中位数 / P95（秒） | 请求数 |
-|---|---:|---:|---:|---:|---:|
-| V2 | 21/40 | 94.6% | 54.9% | 0.68 / 1.17 | 40 |
-| V2 + 章节标题 | 22/40 | 94.6% | 59.6% | 0.64 / 0.96 | 40 |
-| G4 · V2 加 Local Search | 22/40 | 94.9% | 54.7% | 0.78 / 1.16 | 40 |
-| Global Search | 17/40 | 100.0% | 29.7% | 1.84 / 2.56 | 390 |
+再次调用相同模型。两次 V2 逐题排名全部相同，33 题正文相同，37 题通过状态相同。与同期 V2 相比，G4 在可答题中找齐证据的题数从 20/30 提升到 24/30，跨段题从 8/14 提升到 11/14。第 29 题新增通过，第 16 题因额外引用退步，净变化为零（p = 1）。Global 只命中 54 个要点中的 30 个，30 个均有可见的来源编号。
 
-G4 融合 BM25、字符三元组和 Local Search 的原文排名，权重为 1、0.6、0.6，仍取五段。Global 分批阅读 346 个叶社区的报告并汇总。它命中的 32 个金标要点都能找到依据，因此支撑度为 100%，但金标共 54 个要点。标题组多过的 1 题仅涉及日期拼写。
-
-**解读限制**　两轮都采用自动词面评分，改写和未标注的有效引用可能被漏判。各组只跑一轮，调用预算和延迟未对齐。补充实验复用已分析过的留出集，不能作为独立测试集验证。开发题和补充实验的事后 AI 复核单列，主表保留自动分。
+两表均为词面自动评测，未重新盲审。支撑度只统计已命中的要点，引用正确率按发出的引用计算。每组只跑一次，时间预算未完全对齐。复用留出集的结果需在新题上验证。
 
 ### 四个阶段与复现入口
 
@@ -85,10 +85,8 @@ $env:LITELLM_LOCAL_MODEL_COST_MAP = 'True'
 
 ## 项目文档与版本说明
 
-- [A 的语料与检索](docs/A-handoff.md) · [B 的生成与集成](docs/B-handoff.md) · [C 的评测与盲审](docs/C-handoff.md)
+- [A 的语料与检索](docs/A-handoff.md) · [B 的生成与集成](docs/B-handoff.md) · [C 的评测说明](docs/C-handoff.md)
 - [计划书](D10-Agentic-RAG-项目计划书.md)和[选型比较](docs/A-corpus-candidates.md)保留早期决策。最终语料固定为 `csc5051-guide-v1`。
-- [中文手册](资料/tutorial.md)介绍 V0–V4 主实验。完整图实验请参阅上面的四份阶段说明。
-- `v1.0.0` 固定正式报告、A2 技术海报及两份可编辑源码。报告中的 [3043f35](https://github.com/zzzpcAxel/D10-Agentic-RAG/tree/3043f3544c924edfca0ce5bfa4ff7065db33e5db) 是实验代码和归档数据的版本。main 分支的海报增加了仓库及演示二维码，原版保留在 v1.0.0。本次整理未改动语料、金标、预测或评分逻辑。
 - 如需现场回放，下载仓库后在浏览器打开 [40 题对照页](eval/graph-stage4/compare.html)。Q29 展示新增证据的作用，Q23 展示日期写法导致的评分差异。
 
 ## 仓库结构
@@ -169,14 +167,12 @@ D10-Agentic-RAG/
 │  │  ├─ runs/ / cache.zip                 # 逐题记录和应答归档
 │  │  ├─ manifest.json / scores.json       # 冻结参数和自动评分
 │  │  ├─ retrieval.json                    # 原文检索排名（仅第三阶段）
-│  │  └─ audit.csv / audit.json / compare.html  # 复核与逐题对照
+│  │  └─ compare.html                    # 逐题对照，开发集另有 audit 文件
 │  └─ c-results/                          # C 的正式产物
-│     ├─ formal-v2-siliconflow.jsonl.gz    # 200 条原始问答输出
+│     ├─ formal-v2-deepseek.jsonl.gz    # 200 条原始问答输出
 │     ├─ formal-v2-scores.json.gz          # 自动评分主表数据和逐题记录
-│     ├─ formal-v2-summary.txt            # 自动评分及试跑观察
-│     ├─ formal-v2-blind-confirmed.json    # 已确认的盲审判断
-│     ├─ formal-v2-blind-summary.txt      # 18 条盲审的汇总
-│     └─ C-report-final.txt               # 报告的评测、结果与局限小节
+│     ├─ summary.csv                     # 两轮九组自动评测
+│     └─ comparisons.json                # 配对分析、阶段变化和覆盖率
 ├─ evaluation/                            # 正式回归题集和评分入口
 │  ├─ __init__.py                         # Python 包标记
 │  ├─ holdout-v2.questions.json           # 批跑使用的 40 道题干
@@ -184,7 +180,7 @@ D10-Agentic-RAG/
 │  ├─ formal.py                           # 校验语料和题集，复算五组正式评分
 │  ├─ run.py                              # 逐题评分规则和汇总逻辑
 │  ├─ review.py                           # 校验完整批次并生成去掉配置标签的盲审材料
-│  └─ paired.py                           # 复算草稿、审阅和引用修复的配对差异及盲审分歧
+│  └─ paired.py                           # 复算草稿、审阅和引用修复的配对差异
 ├─ tests/                                 # 标准库离线回归测试与模拟请求
 ├─ docs/                                  # 项目成员的说明文档
 │  ├─ A-corpus-candidates.md             # 候选语料比较和选型依据
@@ -198,8 +194,8 @@ D10-Agentic-RAG/
 │  ├─ dev-03-v0.md                       # 同一证据包的可读版
 │  ├─ passage_trace.json                 # 367 段证据的原文定位记录
 │  └─ passage_trace.md                   # 原文定位和校验汇总
-├─ 资料/                                  # 正式材料和中文手册
-│  ├─ D10-项目原理与实验手册.pdf / tutorial.md  # 主实验中文手册及源码
+├─ 资料/                                  # 提交材料及答辩稿、手册
+│  ├─ D10-Defense.md / D10-Defense.pdf   # 中文口述稿、问答及英文讲稿
 │  ├─ D10-Report-Final.pdf               # 英文报告，正文 6 页
 │  ├─ D10-Report-Overleaf-Final.zip      # 报告源码、绘图与配对检验脚本
 │  ├─ D10-Poster-Final-A2.pdf            # A2 竖版技术海报
@@ -246,65 +242,22 @@ python -B -m scripts.run_answer_experiments --question-id dev-03 --question-id d
 
 使用 `--questions` 指定 C 冻结的题集文件，`--out` 使用新文件名。批跑会校验题集和语料版本。
 
-## 单独复算主表与在线重跑
+## 复算主表与在线重跑
 
-正式实验固定语料 `csc5051-guide-v1`（367 段）和题集 `holdout-v2`（40 题）。V0–V4 共保存 200 条输出。模型通过硅基流动调用，API 模型 ID 为 `deepseek-ai/DeepSeek-V4.1-Flash`。五组使用 `temperature=0`、`max_tokens=1024`、`enable_thinking=false` 和 JSON 对象输出。每题调用数依次为 1、1、1、2、3，延迟与调用预算随配置变化。V2 在本次自动词面评分中的通过数最高，为 22/40。 [C 的实验汇总](eval/c-results/formal-v2-summary.txt)
-
-### 离线复算主表
-
-从干净克隆的仓库根目录运行。命令直接读取保存的 gzip 输出，使用冻结金标评分，适用于 PowerShell 和 Bash。输出文件名须尚未使用。
-
-```shell
-python -B -m evaluation.formal --gold evaluation/holdout-v2.gold.json --predictions eval/c-results/formal-v2-siliconflow.jsonl.gz --report reproduced-scores.json
-python -B -c "import gzip, json; from pathlib import Path; actual = json.loads(Path('reproduced-scores.json').read_bytes()); expected = json.loads(gzip.decompress(Path('eval/c-results/formal-v2-scores.json.gz').read_bytes())); assert actual == expected, 'Scores differ'; print({name: run['summary']['passed_count'] for name, run in actual['runs'].items()})"
-```
-
-通过时会打印 `{'v0': 19, 'v1': 20, 'v2': 22, 'v3': 19, 'v4': 19}`，并核对完整逐题评分、延迟及其他指标。离线复算只使用仓库中的数据，无需 API Key。证据支撑度和引用正确性是词面评分代理指标，语义复核见 [18 条盲审小结](eval/c-results/formal-v2-blind-summary.txt)。
-
-### 重新生成答案
-
-在本机配置 `SILICONFLOW_API_KEY` 环境变量或用户目录下的 `~/.d10-agentic-rag/siliconflow-api-key.txt`，再选择硅基流动。下方命令将发起约 320 次模型调用，结果写到新的 JSONL 文件。
+离线校验用 `python -B -m scripts.verify_release`。两轮只需同一份 DeepSeek 官方密钥。在线重跑会产生费用，请使用新输出位置。
 
 ```powershell
-$env:D10_API_PROVIDER = 'siliconflow'
+$env:D10_API_PROVIDER = 'deepseek'
+$env:PYTHONHASHSEED = '0'
 python -B -m scripts.run_answer_experiments --questions evaluation/holdout-v2.questions.json --out formal-v2-new-run.jsonl
+python -B -m evaluation.formal --predictions formal-v2-new-run.jsonl --report reproduced-scores.json
 ```
 
-在 Bash 中，使用 `export D10_API_PROVIDER=siliconflow` 设置服务商。
-
-## 中间阶段分析与评分误判
-
-从仓库根目录运行以下命令，使用 Python 标准库和归档数据。测试中的模型服务由本地模拟响应替代。
-
-```shell
-python -B -X utf8 -m evaluation.paired
-python -B -m unittest discover -v
-```
-
-五个版本分别生成初稿。V2 和 V3 的最终通过数相差 3 题，其中 V3 初稿已比 V2 少通过 2 题。下表在同一条记录内固定题目和检索结果，只替换对应阶段的答案或引用。引用列使用正确条数 / 总条数。
-
-| 阶段 | 通过数变化 | 新增通过 | 由通过转为失败 | 引用变化 |
-|---|---|---|---|---|
-| V3 草稿 → 审阅 | 20 → 19 | 0 | holdout-13 | 27/50 → 27/53 |
-| V4 草稿 → 审阅 | 20 → 19 | 0 | holdout-13 | 26/50 → 26/50 |
-| V4 审阅 → 引用修复 | 19 → 19 | 0 | 无 | 26/50 → 26/50 |
-
-V3 和 V4 各发生 7 次审阅修改。holdout-13 的草稿已说明 README 的两项内容，审阅又把仓库的环境和模型版本要求加进了 README。V4 引用修复改变 5 份引用列表，40 题的通过状态均保持一致。此分析复用归档的阶段输出，只能描述本轮配对变化。
-
-盲审隐藏了配置标签，三种题型各抽 6 条。18 条中自动通过 9 条、复核通过 13 条、判断一致 14 条。4 条分歧均为自动漏判。配对脚本使用原有顺序和随机种子 5051 恢复盲审编号，逐条输出双方理由。
-
-| 题号 | 配置 | 漏判原因 |
-|---|---|---|
-| holdout-07 | V3 | 三项分数正确，标点及连接词差异导致完整短语未命中 |
-| holdout-18 | V1 | P351 与额外的 P067 均支持答案，金标只列 P351 |
-| holdout-22 | V3 | P353 支持补充内容，但该引用未匹配到金标要点 |
-| holdout-30 | V2 | P356 支持资源预算，金标使用 P362 |
-
-评分器按词面和标注证据 ID 检查。不可答题只检查拒答标志及空引用，正文是否包含臆造细节仍需语义复核。小样本用于定位评分局限，主表保留原始自动分。
+补充实验按[图实验命令](docs/GraphRAG-stage4.md)运行。新生成的答案可能有波动。
 
 ## 批跑校验、重试与续跑
 
-新批次每行保存题集版本、题干 SHA-256 和配置 SHA-256。配置包括检索预设、规划参数、阶段提示词、服务商、模型和请求参数。正式评分还检查阶段顺序、模型与调用数、段落 ID、耗时及最终答案与中间记录的一致性。旧版正式归档使用整批内容和金标的固定摘要验证。请保留原有行序。
+新批次每行保存题集版本、题干 SHA-256 和配置 SHA-256。配置包括检索预设、规划参数、阶段提示词、服务商、模型和请求参数。正式评分还检查阶段顺序、模型与调用数、段落 ID、耗时及最终答案与中间记录的一致性。
 
 网络超时、连接中断或 HTTP 408、429、500、502、503、504 时，单个模型阶段最多尝试 3 次，间隔 1 秒和 2 秒。成功阶段的 `request_attempts` 记录请求尝试数，`model_calls` 统计逻辑模型阶段数。等待时间计入延迟。认证错误直接停止。
 

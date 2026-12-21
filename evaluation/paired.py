@@ -1,14 +1,12 @@
-"""Re-score archived stages and reconcile the 18 blinded judgments offline."""
+"""Re-score archived stages offline."""
 
 import json
-import random
 from pathlib import Path
 
 from evaluation.formal import (
-    ARCHIVE_HASH, DEFAULT_CORPUS, DEFAULT_GOLD, load_jsonl, prepare, score_formal,
+    DEFAULT_CORPUS, DEFAULT_GOLD, load_jsonl, prepare, score_formal,
 )
 from evaluation.run import score_batch
-from rag.experiment import digest
 
 RESULTS = Path(__file__).resolve().parents[1] / "eval" / "c-results"
 
@@ -50,41 +48,11 @@ def paired_scores(gold, corpus, rows, runs):
     return results
 
 
-def blind_audit(rows, runs):
-    # Review IDs depend on the original line order and seed.
-    if digest(rows) != ARCHIVE_HASH:
-        raise ValueError("The archived judgments only apply to the original predictions.")
-    shuffled = list(rows)
-    random.Random(5051).shuffle(shuffled)
-    key = {f"review-{n:03}": row for n, row in enumerate(shuffled, 1)}
-    judgments = json.loads((RESULTS / "formal-v2-blind-confirmed.json").read_bytes())["judgments"]
-    automatic = {(config, q["question_id"]): q for config, run in runs.items() for q in run["questions"]}
-    disagreements = []
-    accepted = 0
-    for review_id, judgment in judgments.items():
-        row = key[review_id]
-        result = automatic[row["config"], row["question_id"]]
-        accepted += result["passed"]
-        if result["passed"] != judgment["passed"]:
-            disagreements.append({
-                "review_id": review_id, "question_id": row["question_id"], "config": row["config"],
-                "automatic": result["passed"], "reviewed": judgment["passed"],
-                "automatic_reason": result["reason"], "review_reason": judgment["reason"],
-            })
-    return {
-        "sample": len(judgments), "automatic_passes": accepted,
-        "review_passes": sum(item["passed"] for item in judgments.values()),
-        "agreements": len(judgments) - len(disagreements), "disagreements": disagreements,
-    }
-
-
 def main():
     dataset, gold, corpus = prepare(DEFAULT_GOLD, DEFAULT_CORPUS)
-    rows = load_jsonl(RESULTS / "formal-v2-siliconflow.jsonl.gz")
+    rows = load_jsonl(RESULTS / "formal-v2-deepseek.jsonl.gz")
     runs = score_formal(dataset, gold, corpus, rows)["runs"]
-    analysis = paired_scores(gold, corpus, rows, runs)
-    analysis["blind_audit"] = blind_audit(rows, runs)
-    print(json.dumps(analysis, ensure_ascii=False, indent=2))
+    print(json.dumps(paired_scores(gold, corpus, rows, runs), indent=2))
 
 
 if __name__ == "__main__":

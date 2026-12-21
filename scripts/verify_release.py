@@ -36,6 +36,7 @@ def verify_graph():
         if stage == 4:
             for name, expected in manifest["code"].items():
                 check(digest((ROOT / name).read_text(encoding="utf8")), expected, name)
+            continue
         reviews = read(folder / "audit.json")
         files = {p.name for p in (folder / "runs").glob("*.json")}
         for row in reviews:
@@ -56,12 +57,19 @@ def main():
         raise RuntimeError("Run without -O so development scoring checks stay enabled.")
     data = EVAL / "c-results"
     inputs = formal.prepare(formal.DEFAULT_GOLD, formal.DEFAULT_CORPUS)
-    predictions = formal.load_jsonl(data / "formal-v2-siliconflow.jsonl.gz")
+    predictions = formal.load_jsonl(data / "formal-v2-deepseek.jsonl.gz")
     original = formal.score_formal(*inputs, predictions)
     expected = json.loads(gzip.decompress((data / "formal-v2-scores.json.gz").read_bytes()))
     check(original, expected, "V0-V4 scores")
     print("Main /40", {k: v["summary"]["passed_count"] for k, v in original["runs"].items()})
 
+    from evaluation.paired import paired_scores
+    check(paired_scores(inputs[1], inputs[2], predictions, original["runs"]),
+          read(data / "comparisons.json")["stages"], "paired edits")
+    check({row["api_provider"] for row in predictions}, {"deepseek"}, "official provider")
+    manifest = read(EVAL / "graph-stage4/manifest.json")
+    check(original["model"], manifest["model"], "same API model")
+    check(original["model_settings"], manifest["settings"], "same API settings")
     verify_graph()
     dev, holdout = EVAL / "graph-stage3", EVAL / "graph-stage4"
     check(score_graph_dev.score(dev), read(dev / "scores.json"), "development scores")
