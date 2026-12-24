@@ -1,3 +1,3 @@
 D10 | DeepSeek 官方 API 统一复测
-资料目录内含报告、海报、答辩稿。打开 eval/graph-stage4/compare.html 可离线查看 360 份结果。
+资料目录内含报告、海报、Overleaf 源文件和项目手册。打开 eval/graph-stage4/compare.html 可离线查看 360 份结果。
 在仓库根目录使用 Python 3.12 执行 python -B -m scripts.verify_release 验证评分。复现细节见 README.md。

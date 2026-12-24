@@ -21,10 +21,7 @@ venv/
 # Reproduction outputs and uncompressed model responses
 /reproduced-scores*.json
 /formal-v2-*.jsonl
-/eval/b-check/retrieval/
-/eval/b-check/retrieval.jsonl
 /eval/graph-stage*/cache/
-/eval/b-check/generation/dev-smoke*.jsonl
 
 # 忽略历史原型的本地副本
 prototype/
@@ -36,3 +33,16 @@ prototype/
 /资料/D10-Poster-Technical-v*
 /资料/D10-Poster-A2.pdf
 /资料/D10-Poster-Overleaf.zip
+
+# Local planning, handoffs, trial runs and defense notes
+/D10-Agentic-RAG-项目计划书.md
+/docs/A-corpus-candidates.md
+/docs/A-handoff.md
+/docs/B-handoff.md
+/docs/C-handoff.md
+/eval/b-check/
+/eval/results/
+/handoff/
+/logs/
+/资料/D10-Defense.md
+/资料/D10-Defense.pdf
